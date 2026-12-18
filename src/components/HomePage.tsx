@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { CLUBS } from "@/data/clubs";
 import { PLAYERS } from "@/data/players";
+import { CAREER_PLAYERS } from "@/lib/careerGame";
 import { formatNumberTR } from "@/lib/geo";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -18,7 +19,8 @@ import { Card } from "@/components/ui/card";
 interface HomePageProps {
   clubBestScore: number;
   playerBestScore: number;
-  onSelectGame: (game: "logo-quiz" | "player-quiz") => void;
+  careerBestScore: number;
+  onSelectGame: (game: "logo-quiz" | "player-quiz" | "career-chain") => void;
 }
 
 const SHOWCASE_CLUB_IDS = [
@@ -41,14 +43,6 @@ const UPCOMING_GAMES = [
     icon: Building2,
   },
   {
-    id: "transfer-chain",
-    title: "Transfer Zinciri",
-    description:
-      "Kariyerinde forma giydiği kulüplerin kronolojisinden gizli futbolcuyu adım adım çöz.",
-    tag: "Kariyer İzleme",
-    icon: ArrowLeftRight,
-  },
-  {
     id: "kit-quiz",
     title: "Forma Bilmece",
     description:
@@ -66,12 +60,19 @@ const UPCOMING_GAMES = [
   },
 ] as const;
 
+const CAREER_PREVIEW_IDS = ["sporting-cp", "manchester-united", "real-madrid"] as const;
+
 export function HomePage({
   clubBestScore,
   playerBestScore,
+  careerBestScore,
   onSelectGame,
 }: HomePageProps) {
   const showcaseClubs = SHOWCASE_CLUB_IDS.map((id) =>
+    CLUBS.find((c) => c.id === id),
+  ).filter((c): c is NonNullable<typeof c> => Boolean(c));
+
+  const careerPreviewClubs = CAREER_PREVIEW_IDS.map((id) =>
     CLUBS.find((c) => c.id === id),
   ).filter((c): c is NonNullable<typeof c> => Boolean(c));
 
@@ -117,9 +118,20 @@ export function HomePage({
             variant="outline"
             size="lg"
             onClick={() => onSelectGame("player-quiz")}
-            className="h-12 px-7 text-sm bg-card"
+            className="h-12 px-6 text-sm bg-card"
           >
             <span>Futbolcu Bilmece</span>
+          </Button>
+
+          <Button
+            type="button"
+            variant="outline"
+            size="lg"
+            onClick={() => onSelectGame("career-chain")}
+            className="h-12 px-6 text-sm bg-card"
+          >
+            <ArrowLeftRight className="h-4 w-4 text-primary" aria-hidden="true" />
+            <span>Kariyer Zinciri</span>
           </Button>
         </div>
 
@@ -315,7 +327,74 @@ export function HomePage({
             </div>
           </Card>
 
-          {/* CARDS 3–6: UPCOMING GAMES ("Yakında") */}
+          {/* CARD 3: KARİYER ZİNCİRİ (ACTIVE) */}
+          <Card className="group flex flex-col justify-between overflow-hidden p-6 transition-transform duration-200 hover:-translate-y-0.5">
+            <div>
+              {/* Visual Career Chain Preview Stage */}
+              <div className="relative flex h-44 items-center justify-center gap-2.5 overflow-hidden rounded-2xl bg-surface-well p-5">
+                {careerPreviewClubs.map((club, idx) => (
+                  <div key={club.id} className="flex items-center gap-2.5">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-card p-2.5 shadow-xs transition-transform duration-300 group-hover:scale-105">
+                      <img
+                        src={club.logoPath}
+                        alt=""
+                        width={44}
+                        height={44}
+                        className="h-11 w-11 object-contain"
+                      />
+                    </div>
+                    {idx < careerPreviewClubs.length - 1 && (
+                      <ArrowRight
+                        className="h-4 w-4 shrink-0 text-muted-foreground/70"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </div>
+                ))}
+                <Badge variant="accent" className="absolute top-3 left-3 text-[11px]">
+                  Yeni · Oynanabilir
+                </Badge>
+              </div>
+
+              <div className="mt-5 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-display text-xl font-bold tracking-tight text-foreground">
+                    Kariyer Zinciri
+                  </h3>
+                  <span className="font-mono-num text-xs font-medium text-muted-foreground">
+                    {CAREER_PLAYERS.length} kariyer
+                  </span>
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Kariyerinde forma giydiği kulüplerin kronolojisinden gizli futbolcuyu 5 hakta
+                  bul; her tahminle ülke, lig ve yaş ipuçlarını değerlendir.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 flex items-center justify-between gap-3 pt-4 border-t border-border/70">
+              <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                <Trophy className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                <span>
+                  En yüksek:{" "}
+                  <strong className="font-mono-num text-foreground">
+                    {formatNumberTR(careerBestScore)}
+                  </strong>
+                </span>
+              </div>
+              <Button
+                type="button"
+                size="sm"
+                onClick={() => onSelectGame("career-chain")}
+                className="px-5"
+              >
+                <span>Oyna</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Button>
+            </div>
+          </Card>
+
+          {/* CARDS 4–6: UPCOMING GAMES ("Yakında") */}
           {UPCOMING_GAMES.map((game) => {
             const Icon = game.icon;
             return (

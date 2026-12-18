@@ -51,6 +51,7 @@ export type GeoRegion =
 export type LeagueKey =
   | 'super_lig'
   | 'premier_league'
+  | 'championship'
   | 'laliga'
   | 'serie_a'
   | 'bundesliga'
@@ -100,7 +101,8 @@ export const CLUBS: readonly Club[] = [
       "gs",
       "cimbom"
     ],
-    "logoPath": "/logos/galatasaray.png"
+    "logoPath": "/logos/galatasaray.png",
+    "zoomLogoPath": "/logos-zoom/galatasaray.png"
   },
   {
     "id": "fenerbahce",
@@ -141,7 +143,8 @@ export const CLUBS: readonly Club[] = [
       "bjk",
       "kartal"
     ],
-    "logoPath": "/logos/besiktas.png"
+    "logoPath": "/logos/besiktas.png",
+    "zoomLogoPath": "/logos-zoom/besiktas.png"
   },
   {
     "id": "trabzonspor",
@@ -161,7 +164,8 @@ export const CLUBS: readonly Club[] = [
       "ts",
       "trabzon"
     ],
-    "logoPath": "/logos/trabzonspor.png"
+    "logoPath": "/logos/trabzonspor.png",
+    "zoomLogoPath": "/logos-zoom/trabzonspor.png"
   },
   {
     "id": "basaksehir",
@@ -221,7 +225,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "samsun"
     ],
-    "logoPath": "/logos/samsunspor.png"
+    "logoPath": "/logos/samsunspor.png",
+    "zoomLogoPath": "/logos-zoom/samsunspor.png"
   },
   {
     "id": "konyaspor",
@@ -240,7 +245,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "konya"
     ],
-    "logoPath": "/logos/konyaspor.png"
+    "logoPath": "/logos/konyaspor.png",
+    "zoomLogoPath": "/logos-zoom/konyaspor.png"
   },
   {
     "id": "antalyaspor",
@@ -259,7 +265,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "antalya"
     ],
-    "logoPath": "/logos/antalyaspor.png"
+    "logoPath": "/logos/antalyaspor.png",
+    "zoomLogoPath": "/logos-zoom/antalyaspor.png"
   },
   {
     "id": "kayserispor",
@@ -297,7 +304,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "sivas"
     ],
-    "logoPath": "/logos/sivasspor.png"
+    "logoPath": "/logos/sivasspor.png",
+    "zoomLogoPath": "/logos-zoom/sivasspor.png"
   },
   {
     "id": "kasimpasa",
@@ -316,7 +324,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "kasimpasa"
     ],
-    "logoPath": "/logos/kasimpasa.png"
+    "logoPath": "/logos/kasimpasa.png",
+    "zoomLogoPath": "/logos-zoom/kasimpasa.png"
   },
   {
     "id": "alanyaspor",
@@ -335,7 +344,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "alanya"
     ],
-    "logoPath": "/logos/alanyaspor.png"
+    "logoPath": "/logos/alanyaspor.png",
+    "zoomLogoPath": "/logos-zoom/alanyaspor.png"
   },
   {
     "id": "rizespor",
@@ -375,7 +385,8 @@ export const CLUBS: readonly Club[] = [
       "gaziantep",
       "antep"
     ],
-    "logoPath": "/logos/gaziantep-fk.png"
+    "logoPath": "/logos/gaziantep-fk.png",
+    "zoomLogoPath": "/logos-zoom/gaziantep-fk.png"
   },
   {
     "id": "eyupspor",
@@ -394,7 +405,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "eyup"
     ],
-    "logoPath": "/logos/eyupspor.png"
+    "logoPath": "/logos/eyupspor.png",
+    "zoomLogoPath": "/logos-zoom/eyupspor.png"
   },
   {
     "id": "genclerbirligi",
@@ -413,7 +425,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "gencler"
     ],
-    "logoPath": "/logos/genclerbirligi.png"
+    "logoPath": "/logos/genclerbirligi.png",
+    "zoomLogoPath": "/logos-zoom/genclerbirligi.png"
   },
   {
     "id": "kocaelispor",
@@ -432,7 +445,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "kocaeli"
     ],
-    "logoPath": "/logos/kocaelispor.png"
+    "logoPath": "/logos/kocaelispor.png",
+    "zoomLogoPath": "/logos-zoom/kocaelispor.png"
   },
   {
     "id": "adana-demirspor",
@@ -510,7 +524,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "erzurum"
     ],
-    "logoPath": "/logos/erzurumspor.png"
+    "logoPath": "/logos/erzurumspor.png",
+    "zoomLogoPath": "/logos-zoom/erzurumspor.png"
   },
   {
     "id": "corum-fk",
@@ -529,7 +544,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "corum"
     ],
-    "logoPath": "/logos/corum-fk.png"
+    "logoPath": "/logos/corum-fk.png",
+    "zoomLogoPath": "/logos-zoom/corum-fk.png"
   },
   {
     "id": "arsenal",
@@ -569,7 +585,8 @@ export const CLUBS: readonly Club[] = [
       "villa",
       "avfc"
     ],
-    "logoPath": "/logos/aston-villa.png"
+    "logoPath": "/logos/aston-villa.png",
+    "zoomLogoPath": "/logos-zoom/aston-villa.png"
   },
   {
     "id": "bournemouth",
@@ -588,7 +605,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "bournemouth"
     ],
-    "logoPath": "/logos/bournemouth.png"
+    "logoPath": "/logos/bournemouth.png",
+    "zoomLogoPath": "/logos-zoom/bournemouth.png"
   },
   {
     "id": "brentford",
@@ -607,7 +625,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "bees"
     ],
-    "logoPath": "/logos/brentford.png"
+    "logoPath": "/logos/brentford.png",
+    "zoomLogoPath": "/logos-zoom/brentford.png"
   },
   {
     "id": "brighton",
@@ -626,7 +645,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "brighton"
     ],
-    "logoPath": "/logos/brighton.png"
+    "logoPath": "/logos/brighton.png",
+    "zoomLogoPath": "/logos-zoom/brighton.png"
   },
   {
     "id": "burnley",
@@ -634,8 +654,8 @@ export const CLUBS: readonly Club[] = [
     "country": "İngiltere",
     "countryCode": "GB",
     "region": "british_isles",
-    "league": "Premier League",
-    "leagueKey": "premier_league",
+    "league": "Championship",
+    "leagueKey": "championship",
     "founded": 1882,
     "stadium": "Turf Moor",
     "capacity": 21944,
@@ -645,7 +665,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "clarets"
     ],
-    "logoPath": "/logos/burnley.png"
+    "logoPath": "/logos/burnley.png",
+    "zoomLogoPath": "/logos-zoom/burnley.png"
   },
   {
     "id": "chelsea",
@@ -664,7 +685,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "blues"
     ],
-    "logoPath": "/logos/chelsea.png"
+    "logoPath": "/logos/chelsea.png",
+    "zoomLogoPath": "/logos-zoom/chelsea.png"
   },
   {
     "id": "coventry",
@@ -683,7 +705,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "coventry"
     ],
-    "logoPath": "/logos/coventry.png"
+    "logoPath": "/logos/coventry.png",
+    "zoomLogoPath": "/logos-zoom/coventry.png"
   },
   {
     "id": "crystal-palace",
@@ -702,7 +725,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "palace"
     ],
-    "logoPath": "/logos/crystal-palace.png"
+    "logoPath": "/logos/crystal-palace.png",
+    "zoomLogoPath": "/logos-zoom/crystal-palace.png"
   },
   {
     "id": "everton",
@@ -721,7 +745,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "toffees"
     ],
-    "logoPath": "/logos/everton.png"
+    "logoPath": "/logos/everton.png",
+    "zoomLogoPath": "/logos-zoom/everton.png"
   },
   {
     "id": "fulham",
@@ -740,7 +765,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "cottagers"
     ],
-    "logoPath": "/logos/fulham.png"
+    "logoPath": "/logos/fulham.png",
+    "zoomLogoPath": "/logos-zoom/fulham.png"
   },
   {
     "id": "hull-city",
@@ -759,7 +785,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "hull"
     ],
-    "logoPath": "/logos/hull-city.png"
+    "logoPath": "/logos/hull-city.png",
+    "zoomLogoPath": "/logos-zoom/hull-city.png"
   },
   {
     "id": "ipswich-town",
@@ -778,7 +805,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "ipswich"
     ],
-    "logoPath": "/logos/ipswich-town.png"
+    "logoPath": "/logos/ipswich-town.png",
+    "zoomLogoPath": "/logos-zoom/ipswich-town.png"
   },
   {
     "id": "leeds",
@@ -797,7 +825,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "leeds"
     ],
-    "logoPath": "/logos/leeds.png"
+    "logoPath": "/logos/leeds.png",
+    "zoomLogoPath": "/logos-zoom/leeds.png"
   },
   {
     "id": "leicester",
@@ -805,8 +834,8 @@ export const CLUBS: readonly Club[] = [
     "country": "İngiltere",
     "countryCode": "GB",
     "region": "british_isles",
-    "league": "Premier League",
-    "leagueKey": "premier_league",
+    "league": "Championship",
+    "leagueKey": "championship",
     "founded": 1884,
     "stadium": "King Power Stadium",
     "capacity": 32262,
@@ -816,7 +845,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "leicester"
     ],
-    "logoPath": "/logos/leicester.png"
+    "logoPath": "/logos/leicester.png",
+    "zoomLogoPath": "/logos-zoom/leicester.png"
   },
   {
     "id": "liverpool",
@@ -836,7 +866,8 @@ export const CLUBS: readonly Club[] = [
       "lfc",
       "reds"
     ],
-    "logoPath": "/logos/liverpool.png"
+    "logoPath": "/logos/liverpool.png",
+    "zoomLogoPath": "/logos-zoom/liverpool.png"
   },
   {
     "id": "manchester-city",
@@ -928,8 +959,8 @@ export const CLUBS: readonly Club[] = [
     "country": "İngiltere",
     "countryCode": "GB",
     "region": "british_isles",
-    "league": "Premier League",
-    "leagueKey": "premier_league",
+    "league": "Championship",
+    "leagueKey": "championship",
     "founded": 1885,
     "stadium": "St Mary's Stadium",
     "capacity": 32384,
@@ -939,7 +970,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "saints"
     ],
-    "logoPath": "/logos/southampton.png"
+    "logoPath": "/logos/southampton.png",
+    "zoomLogoPath": "/logos-zoom/southampton.png"
   },
   {
     "id": "sunderland",
@@ -958,7 +990,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "black cats"
     ],
-    "logoPath": "/logos/sunderland.png"
+    "logoPath": "/logos/sunderland.png",
+    "zoomLogoPath": "/logos-zoom/sunderland.png"
   },
   {
     "id": "tottenham",
@@ -986,8 +1019,8 @@ export const CLUBS: readonly Club[] = [
     "country": "İngiltere",
     "countryCode": "GB",
     "region": "british_isles",
-    "league": "Premier League",
-    "leagueKey": "premier_league",
+    "league": "Championship",
+    "leagueKey": "championship",
     "founded": 1895,
     "stadium": "London Stadium",
     "capacity": 62500,
@@ -997,7 +1030,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "west ham"
     ],
-    "logoPath": "/logos/west-ham.png"
+    "logoPath": "/logos/west-ham.png",
+    "zoomLogoPath": "/logos-zoom/west-ham.png"
   },
   {
     "id": "wolves",
@@ -1005,8 +1039,8 @@ export const CLUBS: readonly Club[] = [
     "country": "İngiltere",
     "countryCode": "GB",
     "region": "british_isles",
-    "league": "Premier League",
-    "leagueKey": "premier_league",
+    "league": "Championship",
+    "leagueKey": "championship",
     "founded": 1877,
     "stadium": "Molineux Stadium",
     "capacity": 31750,
@@ -1017,7 +1051,393 @@ export const CLUBS: readonly Club[] = [
       "wolves",
       "wolverhampton"
     ],
-    "logoPath": "/logos/wolves.png"
+    "logoPath": "/logos/wolves.png",
+    "zoomLogoPath": "/logos-zoom/wolves.png"
+  },
+  {
+    "id": "birmingham-city",
+    "name": "Birmingham City",
+    "country": "İngiltere",
+    "countryCode": "GB",
+    "region": "british_isles",
+    "league": "Championship",
+    "leagueKey": "championship",
+    "founded": 1875,
+    "stadium": "St Andrew's",
+    "capacity": 29409,
+    "city": "Birmingham",
+    "lat": 52.4757,
+    "lng": -1.8682,
+    "logoPath": "/logos/birmingham-city.png",
+    "aliases": [
+      "birmingham"
+    ]
+  },
+  {
+    "id": "blackburn-rovers",
+    "name": "Blackburn Rovers",
+    "country": "İngiltere",
+    "countryCode": "GB",
+    "region": "british_isles",
+    "league": "Championship",
+    "leagueKey": "championship",
+    "founded": 1875,
+    "stadium": "Ewood Park",
+    "capacity": 31367,
+    "city": "Blackburn",
+    "lat": 53.7286,
+    "lng": -2.4892,
+    "logoPath": "/logos/blackburn-rovers.png",
+    "aliases": [
+      "blackburn"
+    ]
+  },
+  {
+    "id": "bolton-wanderers",
+    "name": "Bolton Wanderers",
+    "country": "İngiltere",
+    "countryCode": "GB",
+    "region": "british_isles",
+    "league": "Championship",
+    "leagueKey": "championship",
+    "founded": 1874,
+    "stadium": "Toughsheet Community Stadium",
+    "capacity": 28723,
+    "city": "Bolton",
+    "lat": 53.5806,
+    "lng": -2.5356,
+    "logoPath": "/logos/bolton-wanderers.png",
+    "zoomLogoPath": "/logos-zoom/bolton-wanderers.png",
+    "aliases": [
+      "bolton"
+    ]
+  },
+  {
+    "id": "bristol-city",
+    "name": "Bristol City",
+    "country": "İngiltere",
+    "countryCode": "GB",
+    "region": "british_isles",
+    "league": "Championship",
+    "leagueKey": "championship",
+    "founded": 1894,
+    "stadium": "Ashton Gate",
+    "capacity": 27000,
+    "city": "Bristol",
+    "lat": 51.44,
+    "lng": -2.6203,
+    "logoPath": "/logos/bristol-city.png",
+    "aliases": [
+      "bristol"
+    ]
+  },
+  {
+    "id": "cardiff-city",
+    "name": "Cardiff City",
+    "country": "İngiltere",
+    "countryCode": "GB",
+    "region": "british_isles",
+    "league": "Championship",
+    "leagueKey": "championship",
+    "founded": 1899,
+    "stadium": "Cardiff City Stadium",
+    "capacity": 33280,
+    "city": "Cardiff",
+    "lat": 51.4728,
+    "lng": -3.2031,
+    "logoPath": "/logos/cardiff-city.png",
+    "aliases": [
+      "cardiff"
+    ]
+  },
+  {
+    "id": "charlton-athletic",
+    "name": "Charlton Athletic",
+    "country": "İngiltere",
+    "countryCode": "GB",
+    "region": "british_isles",
+    "league": "Championship",
+    "leagueKey": "championship",
+    "founded": 1905,
+    "stadium": "The Valley",
+    "capacity": 27111,
+    "city": "Londra",
+    "lat": 51.4864,
+    "lng": 0.0365,
+    "logoPath": "/logos/charlton-athletic.png",
+    "aliases": [
+      "charlton"
+    ]
+  },
+  {
+    "id": "derby-county",
+    "name": "Derby County",
+    "country": "İngiltere",
+    "countryCode": "GB",
+    "region": "british_isles",
+    "league": "Championship",
+    "leagueKey": "championship",
+    "founded": 1884,
+    "stadium": "Pride Park",
+    "capacity": 33597,
+    "city": "Derby",
+    "lat": 52.915,
+    "lng": -1.4472,
+    "logoPath": "/logos/derby-county.png",
+    "aliases": [
+      "derby"
+    ]
+  },
+  {
+    "id": "lincoln-city",
+    "name": "Lincoln City",
+    "country": "İngiltere",
+    "countryCode": "GB",
+    "region": "british_isles",
+    "league": "Championship",
+    "leagueKey": "championship",
+    "founded": 1884,
+    "stadium": "Sincil Bank",
+    "capacity": 10669,
+    "city": "Lincoln",
+    "lat": 53.2183,
+    "lng": -0.5408,
+    "logoPath": "/logos/lincoln-city.png",
+    "aliases": [
+      "lincoln"
+    ]
+  },
+  {
+    "id": "middlesbrough",
+    "name": "Middlesbrough",
+    "country": "İngiltere",
+    "countryCode": "GB",
+    "region": "british_isles",
+    "league": "Championship",
+    "leagueKey": "championship",
+    "founded": 1876,
+    "stadium": "Riverside Stadium",
+    "capacity": 34742,
+    "city": "Middlesbrough",
+    "lat": 54.5783,
+    "lng": -1.2169,
+    "logoPath": "/logos/middlesbrough.png",
+    "aliases": [
+      "boro"
+    ]
+  },
+  {
+    "id": "millwall",
+    "name": "Millwall",
+    "country": "İngiltere",
+    "countryCode": "GB",
+    "region": "british_isles",
+    "league": "Championship",
+    "leagueKey": "championship",
+    "founded": 1885,
+    "stadium": "The Den",
+    "capacity": 20146,
+    "city": "Londra",
+    "lat": 51.4859,
+    "lng": -0.0509,
+    "logoPath": "/logos/millwall.png",
+    "aliases": [
+      "millwall"
+    ]
+  },
+  {
+    "id": "norwich-city",
+    "name": "Norwich City",
+    "country": "İngiltere",
+    "countryCode": "GB",
+    "region": "british_isles",
+    "league": "Championship",
+    "leagueKey": "championship",
+    "founded": 1902,
+    "stadium": "Carrow Road",
+    "capacity": 27359,
+    "city": "Norwich",
+    "lat": 52.6222,
+    "lng": 1.3092,
+    "logoPath": "/logos/norwich-city.png",
+    "zoomLogoPath": "/logos-zoom/norwich-city.png",
+    "aliases": [
+      "norwich"
+    ]
+  },
+  {
+    "id": "portsmouth",
+    "name": "Portsmouth",
+    "country": "İngiltere",
+    "countryCode": "GB",
+    "region": "british_isles",
+    "league": "Championship",
+    "leagueKey": "championship",
+    "founded": 1898,
+    "stadium": "Fratton Park",
+    "capacity": 20899,
+    "city": "Portsmouth",
+    "lat": 50.7964,
+    "lng": -1.0639,
+    "logoPath": "/logos/portsmouth.png",
+    "aliases": [
+      "pompey"
+    ]
+  },
+  {
+    "id": "preston-north-end",
+    "name": "Preston North End",
+    "country": "İngiltere",
+    "countryCode": "GB",
+    "region": "british_isles",
+    "league": "Championship",
+    "leagueKey": "championship",
+    "founded": 1880,
+    "stadium": "Deepdale",
+    "capacity": 23404,
+    "city": "Preston",
+    "lat": 53.7722,
+    "lng": -2.6881,
+    "logoPath": "/logos/preston-north-end.png",
+    "aliases": [
+      "preston",
+      "pne"
+    ]
+  },
+  {
+    "id": "qpr",
+    "name": "Queens Park Rangers",
+    "country": "İngiltere",
+    "countryCode": "GB",
+    "region": "british_isles",
+    "league": "Championship",
+    "leagueKey": "championship",
+    "founded": 1882,
+    "stadium": "Loftus Road",
+    "capacity": 18439,
+    "city": "Londra",
+    "lat": 51.5092,
+    "lng": -0.2322,
+    "logoPath": "/logos/qpr.png",
+    "aliases": [
+      "qpr"
+    ]
+  },
+  {
+    "id": "sheffield-united",
+    "name": "Sheffield United",
+    "country": "İngiltere",
+    "countryCode": "GB",
+    "region": "british_isles",
+    "league": "Championship",
+    "leagueKey": "championship",
+    "founded": 1889,
+    "stadium": "Bramall Lane",
+    "capacity": 32050,
+    "city": "Sheffield",
+    "lat": 53.3703,
+    "lng": -1.4708,
+    "logoPath": "/logos/sheffield-united.png",
+    "aliases": [
+      "sheffield utd",
+      "blades"
+    ]
+  },
+  {
+    "id": "stoke-city",
+    "name": "Stoke City",
+    "country": "İngiltere",
+    "countryCode": "GB",
+    "region": "british_isles",
+    "league": "Championship",
+    "leagueKey": "championship",
+    "founded": 1863,
+    "stadium": "bet365 Stadium",
+    "capacity": 30089,
+    "city": "Stoke-on-Trent",
+    "lat": 52.9883,
+    "lng": -2.1756,
+    "logoPath": "/logos/stoke-city.png",
+    "aliases": [
+      "stoke"
+    ]
+  },
+  {
+    "id": "swansea-city",
+    "name": "Swansea City",
+    "country": "İngiltere",
+    "countryCode": "GB",
+    "region": "british_isles",
+    "league": "Championship",
+    "leagueKey": "championship",
+    "founded": 1912,
+    "stadium": "Swansea.com Stadium",
+    "capacity": 21088,
+    "city": "Swansea",
+    "lat": 51.6428,
+    "lng": -3.9347,
+    "logoPath": "/logos/swansea-city.png",
+    "aliases": [
+      "swansea"
+    ]
+  },
+  {
+    "id": "watford",
+    "name": "Watford",
+    "country": "İngiltere",
+    "countryCode": "GB",
+    "region": "british_isles",
+    "league": "Championship",
+    "leagueKey": "championship",
+    "founded": 1881,
+    "stadium": "Vicarage Road",
+    "capacity": 22200,
+    "city": "Watford",
+    "lat": 51.6498,
+    "lng": -0.4015,
+    "logoPath": "/logos/watford.png",
+    "aliases": [
+      "watford"
+    ]
+  },
+  {
+    "id": "west-brom",
+    "name": "West Bromwich Albion",
+    "country": "İngiltere",
+    "countryCode": "GB",
+    "region": "british_isles",
+    "league": "Championship",
+    "leagueKey": "championship",
+    "founded": 1878,
+    "stadium": "The Hawthorns",
+    "capacity": 26688,
+    "city": "West Bromwich",
+    "lat": 52.5092,
+    "lng": -1.9639,
+    "logoPath": "/logos/west-brom.png",
+    "aliases": [
+      "wba",
+      "west brom"
+    ]
+  },
+  {
+    "id": "wrexham",
+    "name": "Wrexham",
+    "country": "İngiltere",
+    "countryCode": "GB",
+    "region": "british_isles",
+    "league": "Championship",
+    "leagueKey": "championship",
+    "founded": 1864,
+    "stadium": "Racecourse Ground",
+    "capacity": 13341,
+    "city": "Wrexham",
+    "lat": 53.052,
+    "lng": -3.0038,
+    "logoPath": "/logos/wrexham.png",
+    "aliases": [
+      "wrexham"
+    ]
   },
   {
     "id": "alaves",
@@ -1036,7 +1456,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "alaves"
     ],
-    "logoPath": "/logos/alaves.png"
+    "logoPath": "/logos/alaves.png",
+    "zoomLogoPath": "/logos-zoom/alaves.png"
   },
   {
     "id": "athletic-bilbao",
@@ -1056,7 +1477,8 @@ export const CLUBS: readonly Club[] = [
       "athletic club",
       "bilbao"
     ],
-    "logoPath": "/logos/athletic-bilbao.png"
+    "logoPath": "/logos/athletic-bilbao.png",
+    "zoomLogoPath": "/logos-zoom/athletic-bilbao.png"
   },
   {
     "id": "atletico-madrid",
@@ -1076,7 +1498,8 @@ export const CLUBS: readonly Club[] = [
       "atletico",
       "atm"
     ],
-    "logoPath": "/logos/atletico-madrid.png"
+    "logoPath": "/logos/atletico-madrid.png",
+    "zoomLogoPath": "/logos-zoom/atletico-madrid.png"
   },
   {
     "id": "barcelona",
@@ -1096,7 +1519,8 @@ export const CLUBS: readonly Club[] = [
       "barca",
       "fcb"
     ],
-    "logoPath": "/logos/barcelona.png"
+    "logoPath": "/logos/barcelona.png",
+    "zoomLogoPath": "/logos-zoom/barcelona.png"
   },
   {
     "id": "celta-vigo",
@@ -1115,7 +1539,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "celta"
     ],
-    "logoPath": "/logos/celta-vigo.png"
+    "logoPath": "/logos/celta-vigo.png",
+    "zoomLogoPath": "/logos-zoom/celta-vigo.png"
   },
   {
     "id": "deportivo",
@@ -1134,7 +1559,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "deportivo"
     ],
-    "logoPath": "/logos/deportivo.png"
+    "logoPath": "/logos/deportivo.png",
+    "zoomLogoPath": "/logos-zoom/deportivo.png"
   },
   {
     "id": "elche",
@@ -1153,7 +1579,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "elche cf"
     ],
-    "logoPath": "/logos/elche.png"
+    "logoPath": "/logos/elche.png",
+    "zoomLogoPath": "/logos-zoom/elche.png"
   },
   {
     "id": "espanyol",
@@ -1172,7 +1599,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "rcd espanyol"
     ],
-    "logoPath": "/logos/espanyol.png"
+    "logoPath": "/logos/espanyol.png",
+    "zoomLogoPath": "/logos-zoom/espanyol.png"
   },
   {
     "id": "getafe",
@@ -1191,7 +1619,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "getafe cf"
     ],
-    "logoPath": "/logos/getafe.png"
+    "logoPath": "/logos/getafe.png",
+    "zoomLogoPath": "/logos-zoom/getafe.png"
   },
   {
     "id": "girona",
@@ -1210,7 +1639,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "girona fc"
     ],
-    "logoPath": "/logos/girona.png"
+    "logoPath": "/logos/girona.png",
+    "zoomLogoPath": "/logos-zoom/girona.png"
   },
   {
     "id": "las-palmas",
@@ -1229,7 +1659,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "ud las palmas"
     ],
-    "logoPath": "/logos/las-palmas.png"
+    "logoPath": "/logos/las-palmas.png",
+    "zoomLogoPath": "/logos-zoom/las-palmas.png"
   },
   {
     "id": "levante",
@@ -1248,7 +1679,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "levante ud"
     ],
-    "logoPath": "/logos/levante.png"
+    "logoPath": "/logos/levante.png",
+    "zoomLogoPath": "/logos-zoom/levante.png"
   },
   {
     "id": "malaga",
@@ -1286,7 +1718,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "rcd mallorca"
     ],
-    "logoPath": "/logos/mallorca.png"
+    "logoPath": "/logos/mallorca.png",
+    "zoomLogoPath": "/logos-zoom/mallorca.png"
   },
   {
     "id": "osasuna",
@@ -1305,7 +1738,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "ca osasuna"
     ],
-    "logoPath": "/logos/osasuna.png"
+    "logoPath": "/logos/osasuna.png",
+    "zoomLogoPath": "/logos-zoom/osasuna.png"
   },
   {
     "id": "racing-santander",
@@ -1324,7 +1758,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "racing"
     ],
-    "logoPath": "/logos/racing-santander.png"
+    "logoPath": "/logos/racing-santander.png",
+    "zoomLogoPath": "/logos-zoom/racing-santander.png"
   },
   {
     "id": "rayo-vallecano",
@@ -1343,7 +1778,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "rayo"
     ],
-    "logoPath": "/logos/rayo-vallecano.png"
+    "logoPath": "/logos/rayo-vallecano.png",
+    "zoomLogoPath": "/logos-zoom/rayo-vallecano.png"
   },
   {
     "id": "real-betis",
@@ -1362,7 +1798,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "betis"
     ],
-    "logoPath": "/logos/real-betis.png"
+    "logoPath": "/logos/real-betis.png",
+    "zoomLogoPath": "/logos-zoom/real-betis.png"
   },
   {
     "id": "real-madrid",
@@ -1383,7 +1820,8 @@ export const CLUBS: readonly Club[] = [
       "madrid",
       "rma"
     ],
-    "logoPath": "/logos/real-madrid.png"
+    "logoPath": "/logos/real-madrid.png",
+    "zoomLogoPath": "/logos-zoom/real-madrid.png"
   },
   {
     "id": "real-sociedad",
@@ -1402,7 +1840,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "sociedad"
     ],
-    "logoPath": "/logos/real-sociedad.png"
+    "logoPath": "/logos/real-sociedad.png",
+    "zoomLogoPath": "/logos-zoom/real-sociedad.png"
   },
   {
     "id": "sevilla",
@@ -1421,7 +1860,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "sevilla fc"
     ],
-    "logoPath": "/logos/sevilla.png"
+    "logoPath": "/logos/sevilla.png",
+    "zoomLogoPath": "/logos-zoom/sevilla.png"
   },
   {
     "id": "valencia",
@@ -1440,7 +1880,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "valencia cf"
     ],
-    "logoPath": "/logos/valencia.png"
+    "logoPath": "/logos/valencia.png",
+    "zoomLogoPath": "/logos-zoom/valencia.png"
   },
   {
     "id": "villarreal",
@@ -1459,7 +1900,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "villarreal cf"
     ],
-    "logoPath": "/logos/villarreal.png"
+    "logoPath": "/logos/villarreal.png",
+    "zoomLogoPath": "/logos-zoom/villarreal.png"
   },
   {
     "id": "ac-milan",
@@ -1478,7 +1920,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "milan"
     ],
-    "logoPath": "/logos/ac-milan.png"
+    "logoPath": "/logos/ac-milan.png",
+    "zoomLogoPath": "/logos-zoom/ac-milan.png"
   },
   {
     "id": "as-roma",
@@ -1497,7 +1940,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "roma"
     ],
-    "logoPath": "/logos/as-roma.png"
+    "logoPath": "/logos/as-roma.png",
+    "zoomLogoPath": "/logos-zoom/as-roma.png"
   },
   {
     "id": "atalanta",
@@ -1516,7 +1960,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "bergamo"
     ],
-    "logoPath": "/logos/atalanta.png"
+    "logoPath": "/logos/atalanta.png",
+    "zoomLogoPath": "/logos-zoom/atalanta.png"
   },
   {
     "id": "bologna",
@@ -1535,7 +1980,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "bologna fc"
     ],
-    "logoPath": "/logos/bologna.png"
+    "logoPath": "/logos/bologna.png",
+    "zoomLogoPath": "/logos-zoom/bologna.png"
   },
   {
     "id": "cagliari",
@@ -1554,7 +2000,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "cagliari calcio"
     ],
-    "logoPath": "/logos/cagliari.png"
+    "logoPath": "/logos/cagliari.png",
+    "zoomLogoPath": "/logos-zoom/cagliari.png"
   },
   {
     "id": "como",
@@ -1573,7 +2020,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "como 1907"
     ],
-    "logoPath": "/logos/como.png"
+    "logoPath": "/logos/como.png",
+    "zoomLogoPath": "/logos-zoom/como.png"
   },
   {
     "id": "fiorentina",
@@ -1592,7 +2040,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "viola"
     ],
-    "logoPath": "/logos/fiorentina.png"
+    "logoPath": "/logos/fiorentina.png",
+    "zoomLogoPath": "/logos-zoom/fiorentina.png"
   },
   {
     "id": "frosinone",
@@ -1611,7 +2060,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "frosinone calcio"
     ],
-    "logoPath": "/logos/frosinone.png"
+    "logoPath": "/logos/frosinone.png",
+    "zoomLogoPath": "/logos-zoom/frosinone.png"
   },
   {
     "id": "genoa",
@@ -1630,7 +2080,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "genoa cfc"
     ],
-    "logoPath": "/logos/genoa.png"
+    "logoPath": "/logos/genoa.png",
+    "zoomLogoPath": "/logos-zoom/genoa.png"
   },
   {
     "id": "inter",
@@ -1650,7 +2101,8 @@ export const CLUBS: readonly Club[] = [
       "internazionale",
       "inter milan"
     ],
-    "logoPath": "/logos/inter.png"
+    "logoPath": "/logos/inter.png",
+    "zoomLogoPath": "/logos-zoom/inter.png"
   },
   {
     "id": "juventus",
@@ -1669,7 +2121,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "juve"
     ],
-    "logoPath": "/logos/juventus.png"
+    "logoPath": "/logos/juventus.png",
+    "zoomLogoPath": "/logos-zoom/juventus.png"
   },
   {
     "id": "lazio",
@@ -1688,7 +2141,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "ss lazio"
     ],
-    "logoPath": "/logos/lazio.png"
+    "logoPath": "/logos/lazio.png",
+    "zoomLogoPath": "/logos-zoom/lazio.png"
   },
   {
     "id": "lecce",
@@ -1707,7 +2161,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "us lecce"
     ],
-    "logoPath": "/logos/lecce.png"
+    "logoPath": "/logos/lecce.png",
+    "zoomLogoPath": "/logos-zoom/lecce.png"
   },
   {
     "id": "monza",
@@ -1726,7 +2181,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "ac monza"
     ],
-    "logoPath": "/logos/monza.png"
+    "logoPath": "/logos/monza.png",
+    "zoomLogoPath": "/logos-zoom/monza.png"
   },
   {
     "id": "napoli",
@@ -1745,7 +2201,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "ssc napoli"
     ],
-    "logoPath": "/logos/napoli.png"
+    "logoPath": "/logos/napoli.png",
+    "zoomLogoPath": "/logos-zoom/napoli.png"
   },
   {
     "id": "parma",
@@ -1764,7 +2221,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "parma calcio"
     ],
-    "logoPath": "/logos/parma.png"
+    "logoPath": "/logos/parma.png",
+    "zoomLogoPath": "/logos-zoom/parma.png"
   },
   {
     "id": "sassuolo",
@@ -1783,7 +2241,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "us sassuolo"
     ],
-    "logoPath": "/logos/sassuolo.png"
+    "logoPath": "/logos/sassuolo.png",
+    "zoomLogoPath": "/logos-zoom/sassuolo.png"
   },
   {
     "id": "torino",
@@ -1802,7 +2261,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "torino fc"
     ],
-    "logoPath": "/logos/torino.png"
+    "logoPath": "/logos/torino.png",
+    "zoomLogoPath": "/logos-zoom/torino.png"
   },
   {
     "id": "udinese",
@@ -1821,7 +2281,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "udinese calcio"
     ],
-    "logoPath": "/logos/udinese.png"
+    "logoPath": "/logos/udinese.png",
+    "zoomLogoPath": "/logos-zoom/udinese.png"
   },
   {
     "id": "venezia",
@@ -1840,7 +2301,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "venezia fc"
     ],
-    "logoPath": "/logos/venezia.png"
+    "logoPath": "/logos/venezia.png",
+    "zoomLogoPath": "/logos-zoom/venezia.png"
   },
   {
     "id": "union-berlin",
@@ -1878,7 +2340,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "augsburg"
     ],
-    "logoPath": "/logos/augsburg.png"
+    "logoPath": "/logos/augsburg.png",
+    "zoomLogoPath": "/logos-zoom/augsburg.png"
   },
   {
     "id": "bayer-leverkusen",
@@ -1897,7 +2360,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "leverkusen"
     ],
-    "logoPath": "/logos/bayer-leverkusen.png"
+    "logoPath": "/logos/bayer-leverkusen.png",
+    "zoomLogoPath": "/logos-zoom/bayer-leverkusen.png"
   },
   {
     "id": "bayern-munich",
@@ -1938,7 +2402,8 @@ export const CLUBS: readonly Club[] = [
       "bvb",
       "dortmund"
     ],
-    "logoPath": "/logos/borussia-dortmund.png"
+    "logoPath": "/logos/borussia-dortmund.png",
+    "zoomLogoPath": "/logos-zoom/borussia-dortmund.png"
   },
   {
     "id": "monchengladbach",
@@ -1958,7 +2423,8 @@ export const CLUBS: readonly Club[] = [
       "gladbach",
       "bmg"
     ],
-    "logoPath": "/logos/monchengladbach.png"
+    "logoPath": "/logos/monchengladbach.png",
+    "zoomLogoPath": "/logos-zoom/monchengladbach.png"
   },
   {
     "id": "eintracht-frankfurt",
@@ -1978,7 +2444,8 @@ export const CLUBS: readonly Club[] = [
       "frankfurt",
       "sge"
     ],
-    "logoPath": "/logos/eintracht-frankfurt.png"
+    "logoPath": "/logos/eintracht-frankfurt.png",
+    "zoomLogoPath": "/logos-zoom/eintracht-frankfurt.png"
   },
   {
     "id": "fc-koln",
@@ -1998,7 +2465,8 @@ export const CLUBS: readonly Club[] = [
       "cologne",
       "koln"
     ],
-    "logoPath": "/logos/fc-koln.png"
+    "logoPath": "/logos/fc-koln.png",
+    "zoomLogoPath": "/logos-zoom/fc-koln.png"
   },
   {
     "id": "hamburger-sv",
@@ -2018,7 +2486,8 @@ export const CLUBS: readonly Club[] = [
       "hsv",
       "hamburg"
     ],
-    "logoPath": "/logos/hamburger-sv.png"
+    "logoPath": "/logos/hamburger-sv.png",
+    "zoomLogoPath": "/logos-zoom/hamburger-sv.png"
   },
   {
     "id": "mainz-05",
@@ -2037,7 +2506,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "mainz"
     ],
-    "logoPath": "/logos/mainz-05.png"
+    "logoPath": "/logos/mainz-05.png",
+    "zoomLogoPath": "/logos-zoom/mainz-05.png"
   },
   {
     "id": "rb-leipzig",
@@ -2057,7 +2527,8 @@ export const CLUBS: readonly Club[] = [
       "leipzig",
       "rbl"
     ],
-    "logoPath": "/logos/rb-leipzig.png"
+    "logoPath": "/logos/rb-leipzig.png",
+    "zoomLogoPath": "/logos-zoom/rb-leipzig.png"
   },
   {
     "id": "sc-freiburg",
@@ -2076,7 +2547,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "freiburg"
     ],
-    "logoPath": "/logos/sc-freiburg.png"
+    "logoPath": "/logos/sc-freiburg.png",
+    "zoomLogoPath": "/logos-zoom/sc-freiburg.png"
   },
   {
     "id": "paderborn",
@@ -2095,7 +2567,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "paderborn"
     ],
-    "logoPath": "/logos/paderborn.png"
+    "logoPath": "/logos/paderborn.png",
+    "zoomLogoPath": "/logos-zoom/paderborn.png"
   },
   {
     "id": "elversberg",
@@ -2114,7 +2587,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "elversberg"
     ],
-    "logoPath": "/logos/elversberg.png"
+    "logoPath": "/logos/elversberg.png",
+    "zoomLogoPath": "/logos-zoom/elversberg.png"
   },
   {
     "id": "schalke-04",
@@ -2134,7 +2608,8 @@ export const CLUBS: readonly Club[] = [
       "schalke",
       "s04"
     ],
-    "logoPath": "/logos/schalke-04.png"
+    "logoPath": "/logos/schalke-04.png",
+    "zoomLogoPath": "/logos-zoom/schalke-04.png"
   },
   {
     "id": "hoffenheim",
@@ -2153,7 +2628,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "hoffenheim"
     ],
-    "logoPath": "/logos/hoffenheim.png"
+    "logoPath": "/logos/hoffenheim.png",
+    "zoomLogoPath": "/logos-zoom/hoffenheim.png"
   },
   {
     "id": "vfb-stuttgart",
@@ -2172,7 +2648,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "stuttgart"
     ],
-    "logoPath": "/logos/vfb-stuttgart.png"
+    "logoPath": "/logos/vfb-stuttgart.png",
+    "zoomLogoPath": "/logos-zoom/vfb-stuttgart.png"
   },
   {
     "id": "wolfsburg",
@@ -2191,7 +2668,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "wolfsburg"
     ],
-    "logoPath": "/logos/wolfsburg.png"
+    "logoPath": "/logos/wolfsburg.png",
+    "zoomLogoPath": "/logos-zoom/wolfsburg.png"
   },
   {
     "id": "werder-bremen",
@@ -2211,7 +2689,8 @@ export const CLUBS: readonly Club[] = [
       "bremen",
       "werder"
     ],
-    "logoPath": "/logos/werder-bremen.png"
+    "logoPath": "/logos/werder-bremen.png",
+    "zoomLogoPath": "/logos-zoom/werder-bremen.png"
   },
   {
     "id": "auxerre",
@@ -2230,7 +2709,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "auxerre"
     ],
-    "logoPath": "/logos/auxerre.png"
+    "logoPath": "/logos/auxerre.png",
+    "zoomLogoPath": "/logos-zoom/auxerre.png"
   },
   {
     "id": "monaco",
@@ -2249,7 +2729,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "monaco"
     ],
-    "logoPath": "/logos/monaco.png"
+    "logoPath": "/logos/monaco.png",
+    "zoomLogoPath": "/logos-zoom/monaco.png"
   },
   {
     "id": "angers",
@@ -2268,7 +2749,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "angers"
     ],
-    "logoPath": "/logos/angers.png"
+    "logoPath": "/logos/angers.png",
+    "zoomLogoPath": "/logos-zoom/angers.png"
   },
   {
     "id": "brest",
@@ -2287,7 +2769,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "brest"
     ],
-    "logoPath": "/logos/brest.png"
+    "logoPath": "/logos/brest.png",
+    "zoomLogoPath": "/logos-zoom/brest.png"
   },
   {
     "id": "le-havre",
@@ -2306,7 +2789,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "le havre"
     ],
-    "logoPath": "/logos/le-havre.png"
+    "logoPath": "/logos/le-havre.png",
+    "zoomLogoPath": "/logos-zoom/le-havre.png"
   },
   {
     "id": "le-mans",
@@ -2325,7 +2809,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "le mans"
     ],
-    "logoPath": "/logos/le-mans.png"
+    "logoPath": "/logos/le-mans.png",
+    "zoomLogoPath": "/logos-zoom/le-mans.png"
   },
   {
     "id": "lens",
@@ -2344,7 +2829,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "lens"
     ],
-    "logoPath": "/logos/lens.png"
+    "logoPath": "/logos/lens.png",
+    "zoomLogoPath": "/logos-zoom/lens.png"
   },
   {
     "id": "lille",
@@ -2363,7 +2849,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "losc"
     ],
-    "logoPath": "/logos/lille.png"
+    "logoPath": "/logos/lille.png",
+    "zoomLogoPath": "/logos-zoom/lille.png"
   },
   {
     "id": "lorient",
@@ -2382,7 +2869,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "lorient"
     ],
-    "logoPath": "/logos/lorient.png"
+    "logoPath": "/logos/lorient.png",
+    "zoomLogoPath": "/logos-zoom/lorient.png"
   },
   {
     "id": "lyon",
@@ -2402,7 +2890,8 @@ export const CLUBS: readonly Club[] = [
       "ol",
       "lyon"
     ],
-    "logoPath": "/logos/lyon.png"
+    "logoPath": "/logos/lyon.png",
+    "zoomLogoPath": "/logos-zoom/lyon.png"
   },
   {
     "id": "marseille",
@@ -2423,7 +2912,8 @@ export const CLUBS: readonly Club[] = [
       "marseille",
       "marsilya"
     ],
-    "logoPath": "/logos/marseille.png"
+    "logoPath": "/logos/marseille.png",
+    "zoomLogoPath": "/logos-zoom/marseille.png"
   },
   {
     "id": "nice",
@@ -2442,7 +2932,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "nice"
     ],
-    "logoPath": "/logos/nice.png"
+    "logoPath": "/logos/nice.png",
+    "zoomLogoPath": "/logos-zoom/nice.png"
   },
   {
     "id": "paris-fc",
@@ -2461,7 +2952,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "pfc"
     ],
-    "logoPath": "/logos/paris-fc.png"
+    "logoPath": "/logos/paris-fc.png",
+    "zoomLogoPath": "/logos-zoom/paris-fc.png"
   },
   {
     "id": "psg",
@@ -2501,7 +2993,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "rennes"
     ],
-    "logoPath": "/logos/rennes.png"
+    "logoPath": "/logos/rennes.png",
+    "zoomLogoPath": "/logos-zoom/rennes.png"
   },
   {
     "id": "strasbourg",
@@ -2520,7 +3013,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "strasbourg"
     ],
-    "logoPath": "/logos/strasbourg.png"
+    "logoPath": "/logos/strasbourg.png",
+    "zoomLogoPath": "/logos-zoom/strasbourg.png"
   },
   {
     "id": "toulouse",
@@ -2539,7 +3033,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "toulouse"
     ],
-    "logoPath": "/logos/toulouse.png"
+    "logoPath": "/logos/toulouse.png",
+    "zoomLogoPath": "/logos-zoom/toulouse.png"
   },
   {
     "id": "troyes",
@@ -2558,7 +3053,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "troyes"
     ],
-    "logoPath": "/logos/troyes.png"
+    "logoPath": "/logos/troyes.png",
+    "zoomLogoPath": "/logos-zoom/troyes.png"
   },
   {
     "id": "ado-den-haag",
@@ -2577,7 +3073,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "ado"
     ],
-    "logoPath": "/logos/ado-den-haag.png"
+    "logoPath": "/logos/ado-den-haag.png",
+    "zoomLogoPath": "/logos-zoom/ado-den-haag.png"
   },
   {
     "id": "az-alkmaar",
@@ -2596,7 +3093,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "az"
     ],
-    "logoPath": "/logos/az-alkmaar.png"
+    "logoPath": "/logos/az-alkmaar.png",
+    "zoomLogoPath": "/logos-zoom/az-alkmaar.png"
   },
   {
     "id": "ajax",
@@ -2635,7 +3133,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "excelsior"
     ],
-    "logoPath": "/logos/excelsior.png"
+    "logoPath": "/logos/excelsior.png",
+    "zoomLogoPath": "/logos-zoom/excelsior.png"
   },
   {
     "id": "groningen",
@@ -2673,7 +3172,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "twente"
     ],
-    "logoPath": "/logos/twente.png"
+    "logoPath": "/logos/twente.png",
+    "zoomLogoPath": "/logos-zoom/twente.png"
   },
   {
     "id": "utrecht",
@@ -2692,7 +3192,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "utrecht"
     ],
-    "logoPath": "/logos/utrecht.png"
+    "logoPath": "/logos/utrecht.png",
+    "zoomLogoPath": "/logos-zoom/utrecht.png"
   },
   {
     "id": "feyenoord",
@@ -2711,7 +3212,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "rotterdam"
     ],
-    "logoPath": "/logos/feyenoord.png"
+    "logoPath": "/logos/feyenoord.png",
+    "zoomLogoPath": "/logos-zoom/feyenoord.png"
   },
   {
     "id": "fortuna-sittard",
@@ -2730,7 +3232,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "fortuna"
     ],
-    "logoPath": "/logos/fortuna-sittard.png"
+    "logoPath": "/logos/fortuna-sittard.png",
+    "zoomLogoPath": "/logos-zoom/fortuna-sittard.png"
   },
   {
     "id": "go-ahead-eagles",
@@ -2749,7 +3252,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "eagles"
     ],
-    "logoPath": "/logos/go-ahead-eagles.png"
+    "logoPath": "/logos/go-ahead-eagles.png",
+    "zoomLogoPath": "/logos-zoom/go-ahead-eagles.png"
   },
   {
     "id": "heerenveen",
@@ -2768,7 +3272,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "heerenveen"
     ],
-    "logoPath": "/logos/heerenveen.png"
+    "logoPath": "/logos/heerenveen.png",
+    "zoomLogoPath": "/logos-zoom/heerenveen.png"
   },
   {
     "id": "nec-nijmegen",
@@ -2806,7 +3311,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "zwolle"
     ],
-    "logoPath": "/logos/pec-zwolle.png"
+    "logoPath": "/logos/pec-zwolle.png",
+    "zoomLogoPath": "/logos-zoom/pec-zwolle.png"
   },
   {
     "id": "psv",
@@ -2826,7 +3332,8 @@ export const CLUBS: readonly Club[] = [
       "psv",
       "eindhoven"
     ],
-    "logoPath": "/logos/psv.png"
+    "logoPath": "/logos/psv.png",
+    "zoomLogoPath": "/logos-zoom/psv.png"
   },
   {
     "id": "cambuur",
@@ -2883,7 +3390,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "telstar"
     ],
-    "logoPath": "/logos/telstar.png"
+    "logoPath": "/logos/telstar.png",
+    "zoomLogoPath": "/logos-zoom/telstar.png"
   },
   {
     "id": "willem-ii",
@@ -2902,7 +3410,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "willem"
     ],
-    "logoPath": "/logos/willem-ii.png"
+    "logoPath": "/logos/willem-ii.png",
+    "zoomLogoPath": "/logos-zoom/willem-ii.png"
   },
   {
     "id": "academico-viseu",
@@ -2921,7 +3430,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "viseu"
     ],
-    "logoPath": "/logos/academico-viseu.png"
+    "logoPath": "/logos/academico-viseu.png",
+    "zoomLogoPath": "/logos-zoom/academico-viseu.png"
   },
   {
     "id": "alverca",
@@ -2940,7 +3450,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "alverca"
     ],
-    "logoPath": "/logos/alverca.png"
+    "logoPath": "/logos/alverca.png",
+    "zoomLogoPath": "/logos-zoom/alverca.png"
   },
   {
     "id": "arouca",
@@ -2959,7 +3470,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "arouca"
     ],
-    "logoPath": "/logos/arouca.png"
+    "logoPath": "/logos/arouca.png",
+    "zoomLogoPath": "/logos-zoom/arouca.png"
   },
   {
     "id": "benfica",
@@ -2978,7 +3490,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "sl benfica"
     ],
-    "logoPath": "/logos/benfica.png"
+    "logoPath": "/logos/benfica.png",
+    "zoomLogoPath": "/logos-zoom/benfica.png"
   },
   {
     "id": "braga",
@@ -3016,7 +3529,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "nacional"
     ],
-    "logoPath": "/logos/nacional.png"
+    "logoPath": "/logos/nacional.png",
+    "zoomLogoPath": "/logos-zoom/nacional.png"
   },
   {
     "id": "casa-pia",
@@ -3035,7 +3549,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "casa pia ac"
     ],
-    "logoPath": "/logos/casa-pia.png"
+    "logoPath": "/logos/casa-pia.png",
+    "zoomLogoPath": "/logos-zoom/casa-pia.png"
   },
   {
     "id": "estoril",
@@ -3054,7 +3569,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "estoril"
     ],
-    "logoPath": "/logos/estoril.png"
+    "logoPath": "/logos/estoril.png",
+    "zoomLogoPath": "/logos-zoom/estoril.png"
   },
   {
     "id": "estrela",
@@ -3073,7 +3589,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "estrela"
     ],
-    "logoPath": "/logos/estrela.png"
+    "logoPath": "/logos/estrela.png",
+    "zoomLogoPath": "/logos-zoom/estrela.png"
   },
   {
     "id": "famalicao",
@@ -3092,7 +3609,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "famalicao"
     ],
-    "logoPath": "/logos/famalicao.png"
+    "logoPath": "/logos/famalicao.png",
+    "zoomLogoPath": "/logos-zoom/famalicao.png"
   },
   {
     "id": "porto",
@@ -3111,7 +3629,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "porto"
     ],
-    "logoPath": "/logos/porto.png"
+    "logoPath": "/logos/porto.png",
+    "zoomLogoPath": "/logos-zoom/porto.png"
   },
   {
     "id": "gil-vicente",
@@ -3130,7 +3649,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "gil vicente fc"
     ],
-    "logoPath": "/logos/gil-vicente.png"
+    "logoPath": "/logos/gil-vicente.png",
+    "zoomLogoPath": "/logos-zoom/gil-vicente.png"
   },
   {
     "id": "maritimo",
@@ -3149,7 +3669,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "maritimo"
     ],
-    "logoPath": "/logos/maritimo.png"
+    "logoPath": "/logos/maritimo.png",
+    "zoomLogoPath": "/logos-zoom/maritimo.png"
   },
   {
     "id": "moreirense",
@@ -3168,7 +3689,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "moreirense fc"
     ],
-    "logoPath": "/logos/moreirense.png"
+    "logoPath": "/logos/moreirense.png",
+    "zoomLogoPath": "/logos-zoom/moreirense.png"
   },
   {
     "id": "rio-ave",
@@ -3187,7 +3709,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "rio ave fc"
     ],
-    "logoPath": "/logos/rio-ave.png"
+    "logoPath": "/logos/rio-ave.png",
+    "zoomLogoPath": "/logos-zoom/rio-ave.png"
   },
   {
     "id": "santa-clara",
@@ -3206,7 +3729,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "cd santa clara"
     ],
-    "logoPath": "/logos/santa-clara.png"
+    "logoPath": "/logos/santa-clara.png",
+    "zoomLogoPath": "/logos-zoom/santa-clara.png"
   },
   {
     "id": "sporting-cp",
@@ -3226,7 +3750,8 @@ export const CLUBS: readonly Club[] = [
       "sporting",
       "sporting lizbon"
     ],
-    "logoPath": "/logos/sporting-cp.png"
+    "logoPath": "/logos/sporting-cp.png",
+    "zoomLogoPath": "/logos-zoom/sporting-cp.png"
   },
   {
     "id": "vitoria-guimaraes",
@@ -3246,7 +3771,8 @@ export const CLUBS: readonly Club[] = [
       "guimaraes",
       "vitoria sc"
     ],
-    "logoPath": "/logos/vitoria-guimaraes.png"
+    "logoPath": "/logos/vitoria-guimaraes.png",
+    "zoomLogoPath": "/logos-zoom/vitoria-guimaraes.png"
   },
   {
     "id": "anderlecht",
@@ -3265,7 +3791,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "rsc anderlecht"
     ],
-    "logoPath": "/logos/anderlecht.png"
+    "logoPath": "/logos/anderlecht.png",
+    "zoomLogoPath": "/logos-zoom/anderlecht.png"
   },
   {
     "id": "antwerp",
@@ -3284,7 +3811,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "antwerp"
     ],
-    "logoPath": "/logos/antwerp.png"
+    "logoPath": "/logos/antwerp.png",
+    "zoomLogoPath": "/logos-zoom/antwerp.png"
   },
   {
     "id": "cercle-brugge",
@@ -3303,7 +3831,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "cercle"
     ],
-    "logoPath": "/logos/cercle-brugge.png"
+    "logoPath": "/logos/cercle-brugge.png",
+    "zoomLogoPath": "/logos-zoom/cercle-brugge.png"
   },
   {
     "id": "club-brugge",
@@ -3322,7 +3851,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "brugge"
     ],
-    "logoPath": "/logos/club-brugge.png"
+    "logoPath": "/logos/club-brugge.png",
+    "zoomLogoPath": "/logos-zoom/club-brugge.png"
   },
   {
     "id": "kaa-gent",
@@ -3398,7 +3928,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "westerlo"
     ],
-    "logoPath": "/logos/westerlo.png"
+    "logoPath": "/logos/westerlo.png",
+    "zoomLogoPath": "/logos-zoom/westerlo.png"
   },
   {
     "id": "lommel",
@@ -3417,7 +3948,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "lommel"
     ],
-    "logoPath": "/logos/lommel.png"
+    "logoPath": "/logos/lommel.png",
+    "zoomLogoPath": "/logos-zoom/lommel.png"
   },
   {
     "id": "oh-leuven",
@@ -3456,7 +3988,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "la louviere"
     ],
-    "logoPath": "/logos/la-louviere.png"
+    "logoPath": "/logos/la-louviere.png",
+    "zoomLogoPath": "/logos-zoom/la-louviere.png"
   },
   {
     "id": "genk",
@@ -3475,7 +4008,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "genk"
     ],
-    "logoPath": "/logos/genk.png"
+    "logoPath": "/logos/genk.png",
+    "zoomLogoPath": "/logos-zoom/genk.png"
   },
   {
     "id": "charleroi",
@@ -3494,7 +4028,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "charleroi"
     ],
-    "logoPath": "/logos/charleroi.png"
+    "logoPath": "/logos/charleroi.png",
+    "zoomLogoPath": "/logos-zoom/charleroi.png"
   },
   {
     "id": "sint-truiden",
@@ -3513,7 +4048,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "stvv"
     ],
-    "logoPath": "/logos/sint-truiden.png"
+    "logoPath": "/logos/sint-truiden.png",
+    "zoomLogoPath": "/logos-zoom/sint-truiden.png"
   },
   {
     "id": "standard-liege",
@@ -3532,7 +4068,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "standard"
     ],
-    "logoPath": "/logos/standard-liege.png"
+    "logoPath": "/logos/standard-liege.png",
+    "zoomLogoPath": "/logos-zoom/standard-liege.png"
   },
   {
     "id": "union-sg",
@@ -3552,7 +4089,8 @@ export const CLUBS: readonly Club[] = [
       "usg",
       "union"
     ],
-    "logoPath": "/logos/union-sg.png"
+    "logoPath": "/logos/union-sg.png",
+    "zoomLogoPath": "/logos-zoom/union-sg.png"
   },
   {
     "id": "beveren",
@@ -3571,7 +4109,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "beveren"
     ],
-    "logoPath": "/logos/beveren.png"
+    "logoPath": "/logos/beveren.png",
+    "zoomLogoPath": "/logos-zoom/beveren.png"
   },
   {
     "id": "zulte-waregem",
@@ -3590,7 +4129,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "waregem"
     ],
-    "logoPath": "/logos/zulte-waregem.png"
+    "logoPath": "/logos/zulte-waregem.png",
+    "zoomLogoPath": "/logos-zoom/zulte-waregem.png"
   },
   {
     "id": "aberdeen",
@@ -3609,7 +4149,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "dons"
     ],
-    "logoPath": "/logos/aberdeen.png"
+    "logoPath": "/logos/aberdeen.png",
+    "zoomLogoPath": "/logos-zoom/aberdeen.png"
   },
   {
     "id": "celtic",
@@ -3628,7 +4169,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "celtic fc"
     ],
-    "logoPath": "/logos/celtic.png"
+    "logoPath": "/logos/celtic.png",
+    "zoomLogoPath": "/logos-zoom/celtic.png"
   },
   {
     "id": "dundee",
@@ -3647,7 +4189,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "dundee fc"
     ],
-    "logoPath": "/logos/dundee.png"
+    "logoPath": "/logos/dundee.png",
+    "zoomLogoPath": "/logos-zoom/dundee.png"
   },
   {
     "id": "dundee-united",
@@ -3666,7 +4209,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "dundee utd"
     ],
-    "logoPath": "/logos/dundee-united.png"
+    "logoPath": "/logos/dundee-united.png",
+    "zoomLogoPath": "/logos-zoom/dundee-united.png"
   },
   {
     "id": "falkirk",
@@ -3704,7 +4248,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "hearts"
     ],
-    "logoPath": "/logos/hearts.png"
+    "logoPath": "/logos/hearts.png",
+    "zoomLogoPath": "/logos-zoom/hearts.png"
   },
   {
     "id": "hibernian",
@@ -3723,7 +4268,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "hibs"
     ],
-    "logoPath": "/logos/hibernian.png"
+    "logoPath": "/logos/hibernian.png",
+    "zoomLogoPath": "/logos-zoom/hibernian.png"
   },
   {
     "id": "kilmarnock",
@@ -3742,7 +4288,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "killie"
     ],
-    "logoPath": "/logos/kilmarnock.png"
+    "logoPath": "/logos/kilmarnock.png",
+    "zoomLogoPath": "/logos-zoom/kilmarnock.png"
   },
   {
     "id": "motherwell",
@@ -3761,7 +4308,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "motherwell fc"
     ],
-    "logoPath": "/logos/motherwell.png"
+    "logoPath": "/logos/motherwell.png",
+    "zoomLogoPath": "/logos-zoom/motherwell.png"
   },
   {
     "id": "rangers",
@@ -3780,7 +4328,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "glasgow rangers"
     ],
-    "logoPath": "/logos/rangers.png"
+    "logoPath": "/logos/rangers.png",
+    "zoomLogoPath": "/logos-zoom/rangers.png"
   },
   {
     "id": "st-johnstone",
@@ -3799,7 +4348,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "saints"
     ],
-    "logoPath": "/logos/st-johnstone.png"
+    "logoPath": "/logos/st-johnstone.png",
+    "zoomLogoPath": "/logos-zoom/st-johnstone.png"
   },
   {
     "id": "st-mirren",
@@ -3818,7 +4368,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "st mirren fc"
     ],
-    "logoPath": "/logos/st-mirren.png"
+    "logoPath": "/logos/st-mirren.png",
+    "zoomLogoPath": "/logos-zoom/st-mirren.png"
   },
   {
     "id": "aek-athens",
@@ -3838,160 +4389,8 @@ export const CLUBS: readonly Club[] = [
       "aek",
       "aek athens"
     ],
-    "logoPath": "/logos/aek-athens.png"
-  },
-  {
-    "id": "aris",
-    "name": "Aris Selanik",
-    "country": "Yunanistan",
-    "countryCode": "GR",
-    "region": "turkey_balkans",
-    "league": "Super League",
-    "leagueKey": "other",
-    "founded": 1914,
-    "stadium": "Kleanthis Vikelidis",
-    "capacity": 22800,
-    "city": "Selanik",
-    "lat": 40.6003,
-    "lng": 22.9694,
-    "aliases": [
-      "aris"
-    ],
-    "logoPath": "/logos/aris.png"
-  },
-  {
-    "id": "asteras-tripoli",
-    "name": "Asteras Tripolis",
-    "country": "Yunanistan",
-    "countryCode": "GR",
-    "region": "turkey_balkans",
-    "league": "Super League",
-    "leagueKey": "other",
-    "founded": 1931,
-    "stadium": "Theodoros Kolokotronis",
-    "capacity": 7442,
-    "city": "Tripoli",
-    "lat": 37.5081,
-    "lng": 22.3878,
-    "aliases": [
-      "asteras"
-    ],
-    "logoPath": "/logos/asteras-tripoli.png"
-  },
-  {
-    "id": "atromitos",
-    "name": "Atromitos",
-    "country": "Yunanistan",
-    "countryCode": "GR",
-    "region": "turkey_balkans",
-    "league": "Super League",
-    "leagueKey": "other",
-    "founded": 1923,
-    "stadium": "Peristeri Stadyumu",
-    "capacity": 9050,
-    "city": "Atina",
-    "lat": 38.0056,
-    "lng": 23.6947,
-    "aliases": [
-      "atromitos fc"
-    ],
-    "logoPath": "/logos/atromitos.png"
-  },
-  {
-    "id": "iraklis",
-    "name": "Iraklis",
-    "country": "Yunanistan",
-    "countryCode": "GR",
-    "region": "turkey_balkans",
-    "league": "Super League",
-    "leagueKey": "other",
-    "founded": 1908,
-    "stadium": "Kaftanzoglio Stadyumu",
-    "capacity": 27770,
-    "city": "Selanik",
-    "lat": 40.6253,
-    "lng": 22.9669,
-    "aliases": [
-      "iraklis fc"
-    ],
-    "logoPath": "/logos/iraklis.png"
-  },
-  {
-    "id": "kalamata",
-    "name": "Kalamata",
-    "country": "Yunanistan",
-    "countryCode": "GR",
-    "region": "turkey_balkans",
-    "league": "Super League",
-    "leagueKey": "other",
-    "founded": 1967,
-    "stadium": "Kalamata Belediye Stadyumu",
-    "capacity": 4496,
-    "city": "Kalamata",
-    "lat": 37.0297,
-    "lng": 22.1264,
-    "aliases": [
-      "kalamata fc"
-    ],
-    "logoPath": "/logos/kalamata.png"
-  },
-  {
-    "id": "kifisia",
-    "name": "Kifisia",
-    "country": "Yunanistan",
-    "countryCode": "GR",
-    "region": "turkey_balkans",
-    "league": "Super League",
-    "leagueKey": "other",
-    "founded": 2012,
-    "stadium": "Zirineio Stadyumu",
-    "capacity": 4851,
-    "city": "Atina",
-    "lat": 38.075,
-    "lng": 23.8167,
-    "aliases": [
-      "kifisia fc"
-    ],
-    "logoPath": "/logos/kifisia.png"
-  },
-  {
-    "id": "levadiakos",
-    "name": "Levadiakos",
-    "country": "Yunanistan",
-    "countryCode": "GR",
-    "region": "turkey_balkans",
-    "league": "Super League",
-    "leagueKey": "other",
-    "founded": 1961,
-    "stadium": "Livadia Stadyumu",
-    "capacity": 5915,
-    "city": "Livadia",
-    "lat": 38.4422,
-    "lng": 22.8781,
-    "aliases": [
-      "levadiakos fc"
-    ],
-    "logoPath": "/logos/levadiakos.png"
-  },
-  {
-    "id": "ofi-crete",
-    "name": "OFI Girit",
-    "country": "Yunanistan",
-    "countryCode": "GR",
-    "region": "turkey_balkans",
-    "league": "Super League",
-    "leagueKey": "other",
-    "founded": 1925,
-    "stadium": "Theodoros Vardinogiannis",
-    "capacity": 9088,
-    "city": "Kandiye",
-    "lat": 35.3358,
-    "lng": 25.1258,
-    "aliases": [
-      "ofi",
-      "ofi crete"
-    ],
-    "logoPath": "/logos/ofi-crete.png"
+    "logoPath": "/logos/aek-athens.png",
+    "zoomLogoPath": "/logos-zoom/aek-athens.png"
   },
   {
     "id": "olympiacos",
@@ -4013,25 +4412,6 @@ export const CLUBS: readonly Club[] = [
     "logoPath": "/logos/olympiacos.png"
   },
   {
-    "id": "paok",
-    "name": "PAOK",
-    "country": "Yunanistan",
-    "countryCode": "GR",
-    "region": "turkey_balkans",
-    "league": "Super League",
-    "leagueKey": "other",
-    "founded": 1926,
-    "stadium": "Toumba Stadyumu",
-    "capacity": 28703,
-    "city": "Selanik",
-    "lat": 40.6139,
-    "lng": 22.9722,
-    "aliases": [
-      "paok selanik"
-    ],
-    "logoPath": "/logos/paok.png"
-  },
-  {
     "id": "panathinaikos",
     "name": "Panathinaikos",
     "country": "Yunanistan",
@@ -4048,45 +4428,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "pao"
     ],
-    "logoPath": "/logos/panathinaikos.png"
-  },
-  {
-    "id": "panetolikos",
-    "name": "Panetolikos",
-    "country": "Yunanistan",
-    "countryCode": "GR",
-    "region": "turkey_balkans",
-    "league": "Super League",
-    "leagueKey": "other",
-    "founded": 1926,
-    "stadium": "Panetolikos Stadyumu",
-    "capacity": 7321,
-    "city": "Agrinio",
-    "lat": 38.6281,
-    "lng": 21.4142,
-    "aliases": [
-      "panetolikos fc"
-    ],
-    "logoPath": "/logos/panetolikos.png"
-  },
-  {
-    "id": "volos",
-    "name": "Volos NFC",
-    "country": "Yunanistan",
-    "countryCode": "GR",
-    "region": "turkey_balkans",
-    "league": "Super League",
-    "leagueKey": "other",
-    "founded": 2017,
-    "stadium": "Panthessaliko Stadyumu",
-    "capacity": 22700,
-    "city": "Volos",
-    "lat": 39.3878,
-    "lng": 22.9311,
-    "aliases": [
-      "volos"
-    ],
-    "logoPath": "/logos/volos.png"
+    "logoPath": "/logos/panathinaikos.png",
+    "zoomLogoPath": "/logos-zoom/panathinaikos.png"
   },
   {
     "id": "shakhtar-donetsk",
@@ -4105,7 +4448,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "shakhtar"
     ],
-    "logoPath": "/logos/shakhtar-donetsk.png"
+    "logoPath": "/logos/shakhtar-donetsk.png",
+    "zoomLogoPath": "/logos-zoom/shakhtar-donetsk.png"
   },
   {
     "id": "dinamo-zagreb",
@@ -4124,7 +4468,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "zagreb"
     ],
-    "logoPath": "/logos/dinamo-zagreb.png"
+    "logoPath": "/logos/dinamo-zagreb.png",
+    "zoomLogoPath": "/logos-zoom/dinamo-zagreb.png"
   },
   {
     "id": "corinthians",
@@ -4143,7 +4488,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "timao"
     ],
-    "logoPath": "/logos/corinthians.png"
+    "logoPath": "/logos/corinthians.png",
+    "zoomLogoPath": "/logos-zoom/corinthians.png"
   },
   {
     "id": "flamengo",
@@ -4163,7 +4509,8 @@ export const CLUBS: readonly Club[] = [
       "mengao",
       "fla"
     ],
-    "logoPath": "/logos/flamengo.png"
+    "logoPath": "/logos/flamengo.png",
+    "zoomLogoPath": "/logos-zoom/flamengo.png"
   },
   {
     "id": "palmeiras",
@@ -4182,7 +4529,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "verdao"
     ],
-    "logoPath": "/logos/palmeiras.png"
+    "logoPath": "/logos/palmeiras.png",
+    "zoomLogoPath": "/logos-zoom/palmeiras.png"
   },
   {
     "id": "santos-br",
@@ -4202,7 +4550,8 @@ export const CLUBS: readonly Club[] = [
       "santos fc",
       "peixe"
     ],
-    "logoPath": "/logos/santos-br.png"
+    "logoPath": "/logos/santos-br.png",
+    "zoomLogoPath": "/logos-zoom/santos-br.png"
   },
   {
     "id": "sao-paulo",
@@ -4222,7 +4571,8 @@ export const CLUBS: readonly Club[] = [
       "spfc",
       "sao paulo"
     ],
-    "logoPath": "/logos/sao-paulo.png"
+    "logoPath": "/logos/sao-paulo.png",
+    "zoomLogoPath": "/logos-zoom/sao-paulo.png"
   },
   {
     "id": "boca-juniors",
@@ -4242,7 +4592,8 @@ export const CLUBS: readonly Club[] = [
       "boca",
       "cabj"
     ],
-    "logoPath": "/logos/boca-juniors.png"
+    "logoPath": "/logos/boca-juniors.png",
+    "zoomLogoPath": "/logos-zoom/boca-juniors.png"
   },
   {
     "id": "independiente",
@@ -4261,7 +4612,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "cai"
     ],
-    "logoPath": "/logos/independiente.png"
+    "logoPath": "/logos/independiente.png",
+    "zoomLogoPath": "/logos-zoom/independiente.png"
   },
   {
     "id": "racing-club",
@@ -4280,7 +4632,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "racing avellaneda"
     ],
-    "logoPath": "/logos/racing-club.png"
+    "logoPath": "/logos/racing-club.png",
+    "zoomLogoPath": "/logos-zoom/racing-club.png"
   },
   {
     "id": "river-plate",
@@ -4300,7 +4653,8 @@ export const CLUBS: readonly Club[] = [
       "river",
       "carp"
     ],
-    "logoPath": "/logos/river-plate.png"
+    "logoPath": "/logos/river-plate.png",
+    "zoomLogoPath": "/logos-zoom/river-plate.png"
   },
   {
     "id": "san-lorenzo",
@@ -4319,7 +4673,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "casla"
     ],
-    "logoPath": "/logos/san-lorenzo.png"
+    "logoPath": "/logos/san-lorenzo.png",
+    "zoomLogoPath": "/logos-zoom/san-lorenzo.png"
   },
   {
     "id": "inter-miami",
@@ -4338,7 +4693,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "miami"
     ],
-    "logoPath": "/logos/inter-miami.png"
+    "logoPath": "/logos/inter-miami.png",
+    "zoomLogoPath": "/logos-zoom/inter-miami.png"
   },
   {
     "id": "la-galaxy",
@@ -4357,7 +4713,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "galaxy"
     ],
-    "logoPath": "/logos/la-galaxy.png"
+    "logoPath": "/logos/la-galaxy.png",
+    "zoomLogoPath": "/logos-zoom/la-galaxy.png"
   },
   {
     "id": "lafc",
@@ -4376,7 +4733,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "los angeles fc"
     ],
-    "logoPath": "/logos/lafc.png"
+    "logoPath": "/logos/lafc.png",
+    "zoomLogoPath": "/logos-zoom/lafc.png"
   },
   {
     "id": "nycfc",
@@ -4395,7 +4753,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "nycfc"
     ],
-    "logoPath": "/logos/nycfc.png"
+    "logoPath": "/logos/nycfc.png",
+    "zoomLogoPath": "/logos-zoom/nycfc.png"
   },
   {
     "id": "seattle-sounders",
@@ -4414,7 +4773,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "seattle"
     ],
-    "logoPath": "/logos/seattle-sounders.png"
+    "logoPath": "/logos/seattle-sounders.png",
+    "zoomLogoPath": "/logos-zoom/seattle-sounders.png"
   },
   {
     "id": "qarabag",
@@ -4434,7 +4794,8 @@ export const CLUBS: readonly Club[] = [
       "karabag",
       "qarabag"
     ],
-    "logoPath": "/logos/qarabag.png"
+    "logoPath": "/logos/qarabag.png",
+    "zoomLogoPath": "/logos-zoom/qarabag.png"
   },
   {
     "id": "neftci-baku",
@@ -4454,7 +4815,8 @@ export const CLUBS: readonly Club[] = [
       "neftci",
       "neftchi"
     ],
-    "logoPath": "/logos/neftci-baku.png"
+    "logoPath": "/logos/neftci-baku.png",
+    "zoomLogoPath": "/logos-zoom/neftci-baku.png"
   },
   {
     "id": "sabah-fk",
@@ -4473,7 +4835,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "sabah"
     ],
-    "logoPath": "/logos/sabah-fk.png"
+    "logoPath": "/logos/sabah-fk.png",
+    "zoomLogoPath": "/logos-zoom/sabah-fk.png"
   },
   {
     "id": "club-america",
@@ -4492,7 +4855,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "america"
     ],
-    "logoPath": "/logos/club-america.png"
+    "logoPath": "/logos/club-america.png",
+    "zoomLogoPath": "/logos-zoom/club-america.png"
   },
   {
     "id": "cruz-azul",
@@ -4511,7 +4875,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "cruz azul"
     ],
-    "logoPath": "/logos/cruz-azul.png"
+    "logoPath": "/logos/cruz-azul.png",
+    "zoomLogoPath": "/logos-zoom/cruz-azul.png"
   },
   {
     "id": "chivas",
@@ -4531,7 +4896,8 @@ export const CLUBS: readonly Club[] = [
       "guadalajara",
       "chivas"
     ],
-    "logoPath": "/logos/chivas.png"
+    "logoPath": "/logos/chivas.png",
+    "zoomLogoPath": "/logos-zoom/chivas.png"
   },
   {
     "id": "pumas-unam",
@@ -4550,7 +4916,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "pumas"
     ],
-    "logoPath": "/logos/pumas-unam.png"
+    "logoPath": "/logos/pumas-unam.png",
+    "zoomLogoPath": "/logos-zoom/pumas-unam.png"
   },
   {
     "id": "tigres-uanl",
@@ -4569,7 +4936,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "tigres"
     ],
-    "logoPath": "/logos/tigres-uanl.png"
+    "logoPath": "/logos/tigres-uanl.png",
+    "zoomLogoPath": "/logos-zoom/tigres-uanl.png"
   },
   {
     "id": "al-hilal",
@@ -4588,7 +4956,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "hilal"
     ],
-    "logoPath": "/logos/al-hilal.png"
+    "logoPath": "/logos/al-hilal.png",
+    "zoomLogoPath": "/logos-zoom/al-hilal.png"
   },
   {
     "id": "al-nassr",
@@ -4607,7 +4976,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "nassr"
     ],
-    "logoPath": "/logos/al-nassr.png"
+    "logoPath": "/logos/al-nassr.png",
+    "zoomLogoPath": "/logos-zoom/al-nassr.png"
   },
   {
     "id": "al-ittihad",
@@ -4645,7 +5015,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "ahli"
     ],
-    "logoPath": "/logos/al-ahli-ksa.png"
+    "logoPath": "/logos/al-ahli-ksa.png",
+    "zoomLogoPath": "/logos-zoom/al-ahli-ksa.png"
   },
   {
     "id": "al-shabab",
@@ -4683,7 +5054,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "ettifaq"
     ],
-    "logoPath": "/logos/al-ettifaq.png"
+    "logoPath": "/logos/al-ettifaq.png",
+    "zoomLogoPath": "/logos-zoom/al-ettifaq.png"
   },
   {
     "id": "al-qadsiah",
@@ -4721,7 +5093,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "taawoun"
     ],
-    "logoPath": "/logos/al-taawoun.png"
+    "logoPath": "/logos/al-taawoun.png",
+    "zoomLogoPath": "/logos-zoom/al-taawoun.png"
   },
   {
     "id": "al-fateh",
@@ -4740,7 +5113,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "fateh"
     ],
-    "logoPath": "/logos/al-fateh.png"
+    "logoPath": "/logos/al-fateh.png",
+    "zoomLogoPath": "/logos-zoom/al-fateh.png"
   },
   {
     "id": "al-fayha",
@@ -4778,7 +5152,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "khaleej"
     ],
-    "logoPath": "/logos/al-khaleej.png"
+    "logoPath": "/logos/al-khaleej.png",
+    "zoomLogoPath": "/logos-zoom/al-khaleej.png"
   },
   {
     "id": "al-riyadh",
@@ -4797,6 +5172,7 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "riyadh"
     ],
-    "logoPath": "/logos/al-riyadh.png"
+    "logoPath": "/logos/al-riyadh.png",
+    "zoomLogoPath": "/logos-zoom/al-riyadh.png"
   }
 ] as const;

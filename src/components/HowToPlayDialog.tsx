@@ -79,6 +79,9 @@ export function HowToPlayDialog({ open, onOpenChange }: HowToPlayDialogProps) {
               <li>
                 <strong className="text-foreground">Futbolcu Bilmece:</strong> Ülke, mevki, yaş, boy (cm) ve mevcut kulüp/lig ipuçları verilir.
               </li>
+              <li>
+                <strong className="text-foreground">Kariyer Zinciri:</strong> Forma giydiği kulüplerin kronolojisi listelenir; kulüp geçmişine ve sağdaki tahmin tablosuna göre futbolcuyu bulursun.
+              </li>
               <li className="flex items-center gap-1.5 flex-wrap">
                 <strong className="text-foreground">Oklar:</strong>
                 <span className="inline-flex items-center gap-0.5 text-foreground font-medium">

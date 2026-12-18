@@ -5,8 +5,10 @@ import { Card } from "@/components/ui/card";
 import { getPotentialPoints, MAX_ATTEMPTS } from "@/lib/geo";
 import { cn } from "@/lib/utils";
 
+import type { RoundStatus } from "@/lib/quizSession";
+
 export type RevealMode = "pixel" | "zoom";
-export type RoundStatus = "playing" | "won" | "lost" | "skipped";
+export type { RoundStatus };
 
 // 5-stage difficulty curves (true area-averaged mosaic matching futbolquiz palette feel)
 const LOGO_PIXEL_LEVELS = [5, 8, 12, 17, 24] as const;

@@ -17,6 +17,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { CLUBS, type Club, type LeagueKey } from "@/data/clubs";
+import { useQuizSession } from "@/hooks/useQuizSession";
 import {
   evaluateGuess,
   formatNumberTR,
@@ -26,8 +27,9 @@ import {
   TOTAL_ROUNDS,
   type GuessEvaluation,
 } from "@/lib/geo";
-import { playSound } from "@/lib/sound";
+import type { GameMode } from "@/lib/quizSession";
 import { BrandMark } from "@/components/BrandMark";
+import { CareerChainView } from "@/components/CareerChainView";
 import { ClubCombobox } from "@/components/ClubCombobox";
 import { CountryFlag } from "@/components/CountryFlag";
 import { DeductionTable } from "@/components/DeductionTable";
@@ -37,10 +39,9 @@ import { HowToPlayDialog } from "@/components/HowToPlayDialog";
 import {
   OpticalCrestVault,
   type RevealMode,
-  type RoundStatus,
 } from "@/components/OpticalCrestVault";
 import { PlayerQuizView } from "@/components/PlayerQuizView";
-import { RoundRail, type CompletedRound } from "@/components/RoundRail";
+import { RoundRail } from "@/components/RoundRail";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -52,14 +53,14 @@ import {
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
-type ActivePage = "home" | "logo-quiz" | "player-quiz";
+type ActivePage = "home" | "logo-quiz" | "player-quiz" | "career-chain";
 type PoolFilter = "all" | LeagueKey;
-type GameMode = "classic" | "endless";
 
 const LEAGUE_FILTERS: ReadonlyArray<{ key: PoolFilter; label: string }> = [
   { key: "all", label: "Tümü" },
   { key: "super_lig", label: "Süper Lig" },
   { key: "premier_league", label: "Premier League" },
+  { key: "championship", label: "Championship" },
   { key: "laliga", label: "LaLiga" },
   { key: "serie_a", label: "Serie A" },
   { key: "bundesliga", label: "Bundesliga" },
@@ -73,25 +74,28 @@ const LEAGUE_FILTERS: ReadonlyArray<{ key: PoolFilter; label: string }> = [
 ];
 
 const POOL_LABELS: Record<PoolFilter, string> = {
-  all: "Tüm Dünya 1. Ligleri",
+  all: "Tüm Dünya Ligleri",
   super_lig: "Süper Lig",
   premier_league: "Premier League",
+  championship: "İngiltere Championship (2. Lig)",
   laliga: "LaLiga",
   serie_a: "Serie A",
   bundesliga: "Bundesliga",
   ligue_1: "Ligue 1",
   brazil: "Brezilya Série A",
   argentina: "Arjantin Liga Profesional",
-  mls: "ABD & Kanada MLS",
+  mls: "ABD MLS",
   azerbaijan: "Azerbaycan Premyer Liqa",
   world: "Meksika & Suudi Pro Lig",
-  other: "Diğer Avrupa 1. Ligleri",
+  other: "Diğer Avrupa Ligleri",
 };
 
 const STORAGE_CLUB_BEST = "arma_best_score_v1";
 const STORAGE_CLUB_STREAK = "arma_best_streak_v1";
 const STORAGE_PLAYER_BEST = "arma_player_best_score_v1";
 const STORAGE_PLAYER_STREAK = "arma_player_best_streak_v1";
+const STORAGE_CAREER_BEST = "arma_career_best_score_v1";
+const STORAGE_CAREER_STREAK = "arma_career_best_streak_v1";
 const STORAGE_THEME = "arma_theme_v2";
 const STORAGE_SOUND = "arma_sound_v1";
 
@@ -141,7 +145,7 @@ export function App() {
     }
   });
 
-  // Personal records (Club Quiz + Player Quiz)
+  // Personal records (Club Quiz + Player Quiz + Career Chain)
   const [clubBestScore, setClubBestScore] = useState<number>(() =>
     readNumberStorage(STORAGE_CLUB_BEST),
   );
@@ -154,24 +158,66 @@ export function App() {
   const [playerBestStreak, setPlayerBestStreak] = useState<number>(() =>
     readNumberStorage(STORAGE_PLAYER_STREAK),
   );
+  const [careerBestScore, setCareerBestScore] = useState<number>(() =>
+    readNumberStorage(STORAGE_CAREER_BEST),
+  );
+  const [careerBestStreak, setCareerBestStreak] = useState<number>(() =>
+    readNumberStorage(STORAGE_CAREER_STREAK),
+  );
   const [playerLiveScore, setPlayerLiveScore] = useState(0);
-
-  // Club Quiz state
-  const poolClubs = useMemo(() => getPoolClubs(pool), [pool]);
-  const [deck, setDeck] = useState<Club[]>(() => shuffleClubs(getPoolClubs("all")));
-  const [roundIndex, setRoundIndex] = useState(0);
-  const [guesses, setGuesses] = useState<GuessEvaluation[]>([]);
-  const [hintsUsed, setHintsUsed] = useState(0);
-  const [roundStatus, setRoundStatus] = useState<RoundStatus>("playing");
-  const [roundPoints, setRoundPoints] = useState(0);
-  const [totalScore, setTotalScore] = useState(0);
-  const [streak, setStreak] = useState(0);
-  const [sessionMaxStreak, setSessionMaxStreak] = useState(0);
-  const [history, setHistory] = useState<CompletedRound[]>([]);
+  const [careerLiveScore, setCareerLiveScore] = useState(0);
 
   const [helpOpen, setHelpOpen] = useState(false);
-  const [summaryOpen, setSummaryOpen] = useState(false);
   const [announcement, setAnnouncement] = useState("");
+
+  const poolClubs = useMemo(() => getPoolClubs(pool), [pool]);
+
+  const handleClubBestScore = useCallback((score: number) => {
+    setClubBestScore(score);
+    writeStorage(STORAGE_CLUB_BEST, String(score));
+  }, []);
+
+  const handleClubBestStreak = useCallback((st: number) => {
+    setClubBestStreak(st);
+    writeStorage(STORAGE_CLUB_STREAK, String(st));
+  }, []);
+
+  const {
+    session: clubSession,
+    metrics: clubMetrics,
+    guessedIds,
+    summaryOpen,
+    setSummaryOpen,
+    startFresh: startClubSessionRaw,
+    submitGuess: submitClubGuess,
+    revealHint: revealClubHint,
+    skipRound: handleSkipRound,
+    nextRound: nextClubRound,
+  } = useQuizSession<Club, GuessEvaluation>({
+    initialDeck: shuffleClubs(getPoolClubs("all")),
+    initialMode: mode,
+    soundEnabled,
+    bestScore: clubBestScore,
+    bestStreak: clubBestStreak,
+    getId: (c) => c.id,
+    getEvalId: (ev) => ev.guess.id,
+    evaluate: evaluateGuess,
+    isCorrectEval: (ev) => ev.isCorrect,
+    buildHistory: (target, roundIndex, outcome, attemptsUsed, points) => ({
+      roundIndex,
+      itemId: target.id,
+      title: target.name,
+      subtitle: `${target.league} · ${target.founded}`,
+      imagePath: target.logoPath,
+      countryCode: target.countryCode,
+      outcome,
+      attemptsUsed,
+      points,
+    }),
+    onBestScoreUpdate: handleClubBestScore,
+    onBestStreakUpdate: handleClubBestStreak,
+    onAnnounce: setAnnouncement,
+  });
 
   useEffect(() => {
     const root = document.documentElement;
@@ -190,151 +236,45 @@ export function App() {
         ? "Arma — Futbol Bilgi Oyunları"
         : activePage === "logo-quiz"
           ? "Arma Bilmece — Kulüp Logosu Oyunu"
-          : "Futbolcu Bilmece — Yüzden İsim Tahmini";
+          : activePage === "player-quiz"
+            ? "Futbolcu Bilmece — Yüzden İsim Tahmini"
+            : "Kariyer Zinciri — Transfer Geçmişinden Bul";
   }, [activePage]);
 
-  const targetClub = deck[roundIndex % deck.length] ?? poolClubs[0];
-  const attemptsUsed = guesses.length + hintsUsed;
-  const focusLevel = Math.min(MAX_ATTEMPTS, attemptsUsed + 1);
-  const canRevealHint = roundStatus === "playing" && focusLevel < MAX_ATTEMPTS;
-  const isFinalClassicRound = mode === "classic" && roundIndex >= TOTAL_ROUNDS - 1;
-  const isRevealed = roundStatus !== "playing";
+  const targetClub = clubMetrics.target ?? poolClubs[0];
 
-  const guessedIds = useMemo(() => new Set(guesses.map((g) => g.guess.id)), [guesses]);
-
-  const startFreshClubSession = useCallback((nextPool: PoolFilter, nextMode: GameMode) => {
-    const nextClubs = shuffleClubs(getPoolClubs(nextPool));
-    setPool(nextPool);
-    setMode(nextMode);
-    setDeck(nextClubs);
-    setRoundIndex(0);
-    setGuesses([]);
-    setHintsUsed(0);
-    setRoundStatus("playing");
-    setRoundPoints(0);
-    setTotalScore(0);
-    setStreak(0);
-    setSessionMaxStreak(0);
-    setHistory([]);
-    setSummaryOpen(false);
-    setAnnouncement(
-      `Yeni oyun başladı. ${POOL_LABELS[nextPool]}, ${nextMode === "classic" ? "10 tur" : "sınırsız mod"}.`,
-    );
-  }, []);
-
-  const recordClubOutcome = useCallback(
-    (outcome: "won" | "lost" | "skipped", usedCount: number, earned: number) => {
-      setRoundStatus(outcome);
-      setRoundPoints(earned);
-
-      const nextTotal = totalScore + earned;
-      setTotalScore(nextTotal);
-      if (nextTotal > clubBestScore) {
-        setClubBestScore(nextTotal);
-        writeStorage(STORAGE_CLUB_BEST, String(nextTotal));
-      }
-
-      const nextStreak = outcome === "won" ? streak + 1 : 0;
-      setStreak(nextStreak);
-      setSessionMaxStreak((prev) => Math.max(prev, nextStreak));
-      if (nextStreak > clubBestStreak) {
-        setClubBestStreak(nextStreak);
-        writeStorage(STORAGE_CLUB_STREAK, String(nextStreak));
-      }
-
-      setHistory((prev) => [
-        ...prev,
-        {
-          roundIndex,
-          itemId: targetClub.id,
-          title: targetClub.name,
-          subtitle: `${targetClub.league} · ${targetClub.founded}`,
-          imagePath: targetClub.logoPath,
-          countryCode: targetClub.countryCode,
-          outcome,
-          attemptsUsed: usedCount,
-          points: earned,
-        },
-      ]);
+  const startFreshClubSession = useCallback(
+    (nextPool: PoolFilter, nextMode: GameMode) => {
+      const nextClubs = shuffleClubs(getPoolClubs(nextPool));
+      setPool(nextPool);
+      setMode(nextMode);
+      startClubSessionRaw(
+        nextClubs,
+        nextMode,
+        `Yeni oyun başladı. ${POOL_LABELS[nextPool]}, ${nextMode === "classic" ? "10 tur" : "sınırsız mod"}.`,
+      );
     },
-    [clubBestScore, clubBestStreak, roundIndex, streak, targetClub, totalScore],
+    [startClubSessionRaw],
   );
 
-  function handleGuessClub(club: Club) {
-    if (roundStatus !== "playing" || guessedIds.has(club.id)) return;
+  const handleGuessClub = useCallback(
+    (club: Club) => {
+      submitClubGuess(club, (guess, ev, rem) => {
+        const dirMsg = ev.compass ? `${ev.compass.label} yönünde` : "";
+        return `${guess.name}: ${ev.distanceKm} km ${dirMsg}. Kalan hak ${rem}.`;
+      });
+    },
+    [submitClubGuess],
+  );
 
-    const evaluation = evaluateGuess(club, targetClub);
-    const nextGuesses = [...guesses, evaluation];
-    const nextAttemptsUsed = nextGuesses.length + hintsUsed;
-
-    setGuesses(nextGuesses);
-
-    if (evaluation.isCorrect) {
-      const earned = getPotentialPoints(attemptsUsed);
-      playSound("win", soundEnabled);
-      recordClubOutcome("won", nextAttemptsUsed, earned);
-      setAnnouncement(
-        `Doğru tahmin! ${targetClub.name}. ${earned} puan kazandın. Devam etmek için Sonraki Logo butonuna tıkla.`,
-      );
-      return;
-    }
-
-    if (nextAttemptsUsed >= MAX_ATTEMPTS) {
-      playSound("fail", soundEnabled);
-      recordClubOutcome("lost", nextAttemptsUsed, 0);
-      setAnnouncement(`Tahmin hakkı doldu. Doğru cevap ${targetClub.name}.`);
-      return;
-    }
-
-    playSound("guess", soundEnabled);
-    const dirMsg = evaluation.compass ? `${evaluation.compass.label} yönünde` : "";
-    setAnnouncement(
-      `${club.name}: ${evaluation.distanceKm} km ${dirMsg}. Kalan hak ${MAX_ATTEMPTS - nextAttemptsUsed}.`,
-    );
-  }
-
-  function handleRevealHint() {
-    if (!canRevealHint) return;
-    const nextHints = hintsUsed + 1;
-    setHintsUsed(nextHints);
-    playSound("hint", soundEnabled);
-    setAnnouncement(
-      `Görsel netleştirildi. Görünürlük ${Math.min(MAX_ATTEMPTS, guesses.length + nextHints + 1)} / ${MAX_ATTEMPTS}.`,
-    );
-  }
-
-  function handleSkipRound() {
-    if (roundStatus !== "playing") return;
-    playSound("fail", soundEnabled);
-    recordClubOutcome("skipped", attemptsUsed, 0);
-    setAnnouncement(`Tur pas geçildi. Doğru cevap ${targetClub.name}.`);
-  }
+  const handleRevealHint = useCallback(() => {
+    const nextLvl = Math.min(MAX_ATTEMPTS, clubMetrics.attemptsUsed + 2);
+    revealClubHint(`Görsel netleştirildi. Görünürlük ${nextLvl} / ${MAX_ATTEMPTS}.`);
+  }, [clubMetrics.attemptsUsed, revealClubHint]);
 
   const handleNextClubRound = useCallback(() => {
-    if (roundStatus === "playing") return;
-
-    if (mode === "classic" && roundIndex >= TOTAL_ROUNDS - 1) {
-      setSummaryOpen(true);
-      return;
-    }
-
-    const nextIdx = roundIndex + 1;
-    if (nextIdx >= deck.length) {
-      const lastId = targetClub.id;
-      const fresh = shuffleClubs(poolClubs);
-      if (fresh.length > 1 && fresh[0].id === lastId) {
-        [fresh[0], fresh[1]] = [fresh[1], fresh[0]];
-      }
-      setDeck((prev) => [...prev, ...fresh]);
-    }
-
-    setRoundIndex(nextIdx);
-    setGuesses([]);
-    setHintsUsed(0);
-    setRoundStatus("playing");
-    setRoundPoints(0);
-    setAnnouncement(`${nextIdx + 1}. tur başladı.`);
-  }, [deck.length, mode, poolClubs, roundIndex, roundStatus, targetClub.id]);
+    nextClubRound(`${clubSession.roundIndex + 2}. tur başladı.`);
+  }, [clubSession.roundIndex, nextClubRound]);
 
   const handlePlayerBestScore = useCallback((score: number) => {
     setPlayerBestScore(score);
@@ -346,7 +286,22 @@ export function App() {
     writeStorage(STORAGE_PLAYER_STREAK, String(st));
   }, []);
 
-  const headerScore = activePage === "player-quiz" ? playerLiveScore : totalScore;
+  const handleCareerBestScore = useCallback((score: number) => {
+    setCareerBestScore(score);
+    writeStorage(STORAGE_CAREER_BEST, String(score));
+  }, []);
+
+  const handleCareerBestStreak = useCallback((st: number) => {
+    setCareerBestStreak(st);
+    writeStorage(STORAGE_CAREER_STREAK, String(st));
+  }, []);
+
+  const headerScore =
+    activePage === "player-quiz"
+      ? playerLiveScore
+      : activePage === "career-chain"
+        ? careerLiveScore
+        : clubSession.totalScore;
 
   return (
     <TooltipProvider delayDuration={180}>
@@ -382,13 +337,14 @@ export function App() {
             {/* Primary Apple Navigation Pills */}
             <nav
               aria-label="Ana gezinme"
-              className="order-3 flex w-full items-center justify-center rounded-full bg-surface-well p-1 sm:order-2 sm:w-auto"
+              className="order-3 flex w-full items-center justify-start sm:justify-center overflow-x-auto rounded-full bg-surface-well p-1 sm:order-2 sm:w-auto"
             >
               {(
                 [
                   { key: "home", label: "Ana Sayfa", icon: Home },
                   { key: "logo-quiz", label: "Arma Bilmece", icon: null },
                   { key: "player-quiz", label: "Futbolcu Bilmece", icon: null },
+                  { key: "career-chain", label: "Kariyer Zinciri", icon: null },
                 ] as const
               ).map(({ key, label, icon: Icon }) => {
                 const active = activePage === key;
@@ -580,6 +536,7 @@ export function App() {
             <HomePage
               clubBestScore={clubBestScore}
               playerBestScore={playerBestScore}
+              careerBestScore={careerBestScore}
               onSelectGame={(game) => {
                 setActivePage(game);
                 window.scrollTo({ top: 0 });
@@ -590,10 +547,10 @@ export function App() {
           {activePage === "logo-quiz" && (
             <div className="mx-auto flex w-full max-w-[1160px] flex-1 flex-col gap-5 px-4 py-6 sm:px-6 sm:py-7">
               <RoundRail
-                mode={mode}
-                currentRoundIndex={roundIndex}
-                history={history}
-                streak={streak}
+                mode={clubSession.mode}
+                currentRoundIndex={clubSession.roundIndex}
+                history={clubSession.history}
+                streak={clubSession.streak}
               />
 
               <div className="grid flex-1 grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch">
@@ -611,14 +568,14 @@ export function App() {
                     revealMode={revealMode}
                     onRevealModeChange={setRevealMode}
                     isDarkTheme={theme === "dark"}
-                    attemptsUsed={attemptsUsed}
-                    focusLevel={focusLevel}
-                    roundStatus={roundStatus}
-                    roundNumber={roundIndex + 1}
-                    totalRounds={mode === "classic" ? TOTAL_ROUNDS : null}
-                    pointsAwarded={roundPoints}
-                    canRevealHint={canRevealHint}
-                    nextPointsIfHint={getPotentialPoints(attemptsUsed + 1)}
+                    attemptsUsed={clubMetrics.attemptsUsed}
+                    focusLevel={clubMetrics.focusLevel}
+                    roundStatus={clubSession.roundStatus}
+                    roundNumber={clubSession.roundIndex + 1}
+                    totalRounds={clubSession.mode === "classic" ? TOTAL_ROUNDS : null}
+                    pointsAwarded={clubSession.roundPoints}
+                    canRevealHint={clubMetrics.canRevealHint}
+                    nextPointsIfHint={getPotentialPoints(clubMetrics.attemptsUsed + 1)}
                     onRevealHint={handleRevealHint}
                     onSkipRound={handleSkipRound}
                   />
@@ -629,7 +586,7 @@ export function App() {
                   aria-label="Tahmin paneli ve ipuçları"
                   className="lg:col-span-7 flex flex-col gap-5"
                 >
-                  {!isRevealed ? (
+                  {!clubMetrics.isRevealed ? (
                     <Card className="p-4 sm:p-5">
                       <ClubCombobox
                         clubs={poolClubs}
@@ -642,19 +599,19 @@ export function App() {
                     <Card
                       className={cn(
                         "p-6 animate-row-enter",
-                        roundStatus === "won" && "ring-2 ring-status-exact/35",
-                        roundStatus === "lost" && "ring-2 ring-status-fail/30",
+                        clubSession.roundStatus === "won" && "ring-2 ring-status-exact/35",
+                        clubSession.roundStatus === "lost" && "ring-2 ring-status-fail/30",
                       )}
                     >
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                         <div className="space-y-2 min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            {roundStatus === "won" ? (
+                            {clubSession.roundStatus === "won" ? (
                               <Badge variant="exact" className="font-mono-num">
                                 <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                                Doğru · +{roundPoints} puan
+                                Doğru · +{clubSession.roundPoints} puan
                               </Badge>
-                            ) : roundStatus === "skipped" ? (
+                            ) : clubSession.roundStatus === "skipped" ? (
                               <Badge variant="secondary">
                                 <SkipForward className="h-3.5 w-3.5" aria-hidden="true" />
                                 Pas geçildi
@@ -699,7 +656,7 @@ export function App() {
                           onClick={handleNextClubRound}
                           className="h-12 px-7 shrink-0"
                         >
-                          {isFinalClassicRound ? (
+                          {clubMetrics.isFinalClassicRound ? (
                             <>
                               <Sparkles className="h-4 w-4" aria-hidden="true" />
                               <span>Skor Kartını Gör</span>
@@ -715,7 +672,7 @@ export function App() {
                     </Card>
                   )}
 
-                  <DeductionTable guesses={guesses} hintsUsed={hintsUsed} />
+                  <DeductionTable guesses={clubSession.guesses} hintsUsed={clubSession.hintsUsed} />
                 </section>
               </div>
 
@@ -741,7 +698,7 @@ export function App() {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  {mode === "classic" && history.length === TOTAL_ROUNDS && (
+                  {clubSession.mode === "classic" && clubSession.history.length === TOTAL_ROUNDS && (
                     <Button
                       type="button"
                       variant="secondary"
@@ -784,6 +741,20 @@ export function App() {
               onAnnounce={setAnnouncement}
             />
           )}
+
+          {activePage === "career-chain" && (
+            <CareerChainView
+              key={`career-${mode}`}
+              mode={mode}
+              soundEnabled={soundEnabled}
+              bestScore={careerBestScore}
+              bestStreak={careerBestStreak}
+              onBestScoreUpdate={handleCareerBestScore}
+              onBestStreakUpdate={handleCareerBestStreak}
+              onScoreChange={setCareerLiveScore}
+              onAnnounce={setAnnouncement}
+            />
+          )}
         </main>
 
         {/* Minimal Global Footer on Home */}
@@ -804,10 +775,10 @@ export function App() {
           open={summaryOpen}
           onOpenChange={setSummaryOpen}
           gameTitle="Arma Bilmece"
-          history={history}
-          totalScore={totalScore}
+          history={clubSession.history}
+          totalScore={clubSession.totalScore}
           bestScore={clubBestScore}
-          maxStreak={sessionMaxStreak}
+          maxStreak={clubSession.sessionMaxStreak}
           poolLabel={POOL_LABELS[pool]}
           onRestart={() => startFreshClubSession(pool, mode)}
         />

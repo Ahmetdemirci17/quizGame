@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback } from "react";
 import {
   ArrowRight,
   CheckCircle2,
@@ -10,6 +10,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { PLAYERS, type Player } from "@/data/players";
+import { useQuizSession } from "@/hooks/useQuizSession";
 import {
   formatNumberTR,
   getPotentialPoints,
@@ -22,24 +23,23 @@ import {
   getPlayerAge,
   type PlayerGuessEvaluation,
 } from "@/lib/playerGame";
-import { playSound } from "@/lib/sound";
+import type { GameMode } from "@/lib/quizSession";
 import { CountryFlag } from "@/components/CountryFlag";
 import { GameSummaryDialog } from "@/components/GameSummaryDialog";
 import {
   OpticalCrestVault,
   type RevealMode,
-  type RoundStatus,
 } from "@/components/OpticalCrestVault";
 import { PlayerCombobox } from "@/components/PlayerCombobox";
 import { PlayerDeductionTable } from "@/components/PlayerDeductionTable";
-import { RoundRail, type CompletedRound } from "@/components/RoundRail";
+import { RoundRail } from "@/components/RoundRail";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 interface PlayerQuizViewProps {
-  mode: "classic" | "endless";
+  mode: GameMode;
   revealMode: RevealMode;
   onRevealModeChange: (mode: RevealMode) => void;
   isDarkTheme: boolean;
@@ -65,167 +65,79 @@ export function PlayerQuizView({
   onScoreChange,
   onAnnounce,
 }: PlayerQuizViewProps) {
-  const [deck, setDeck] = useState<Player[]>(() => shuffleClubs(PLAYERS));
-  const [roundIndex, setRoundIndex] = useState(0);
-  const [guesses, setGuesses] = useState<PlayerGuessEvaluation[]>([]);
-  const [hintsUsed, setHintsUsed] = useState(0);
-  const [roundStatus, setRoundStatus] = useState<RoundStatus>("playing");
-  const [roundPoints, setRoundPoints] = useState(0);
-  const [totalScore, setTotalScore] = useState(0);
-  const [streak, setStreak] = useState(0);
-  const [sessionMaxStreak, setSessionMaxStreak] = useState(0);
-  const [history, setHistory] = useState<CompletedRound[]>([]);
-  const [summaryOpen, setSummaryOpen] = useState(false);
-
-  const targetPlayer = deck[roundIndex % deck.length] ?? PLAYERS[0];
-  const attemptsUsed = guesses.length + hintsUsed;
-  const focusLevel = Math.min(MAX_ATTEMPTS, attemptsUsed + 1);
-  const canRevealHint = roundStatus === "playing" && focusLevel < MAX_ATTEMPTS;
-  const isFinalClassicRound = mode === "classic" && roundIndex >= TOTAL_ROUNDS - 1;
-  const isRevealed = roundStatus !== "playing";
-
-  const guessedIds = useMemo(() => new Set(guesses.map((g) => g.guess.id)), [guesses]);
-
-  const startFresh = useCallback(() => {
-    setDeck(shuffleClubs(PLAYERS));
-    setRoundIndex(0);
-    setGuesses([]);
-    setHintsUsed(0);
-    setRoundStatus("playing");
-    setRoundPoints(0);
-    setTotalScore(0);
-    onScoreChange(0);
-    setStreak(0);
-    setSessionMaxStreak(0);
-    setHistory([]);
-    setSummaryOpen(false);
-    onAnnounce("Yeni Futbolcu Bilmece oyunu başladı.");
-  }, [onAnnounce, onScoreChange]);
-
-  const recordOutcome = useCallback(
-    (outcome: "won" | "lost" | "skipped", usedCount: number, earned: number) => {
-      setRoundStatus(outcome);
-      setRoundPoints(earned);
-
-      const nextTotal = totalScore + earned;
-      setTotalScore(nextTotal);
-      onScoreChange(nextTotal);
-      if (nextTotal > bestScore) {
-        onBestScoreUpdate(nextTotal);
-      }
-
-      const nextStreak = outcome === "won" ? streak + 1 : 0;
-      setStreak(nextStreak);
-      setSessionMaxStreak((prev) => Math.max(prev, nextStreak));
-      if (nextStreak > bestStreak) {
-        onBestStreakUpdate(nextStreak);
-      }
-
-      setHistory((prev) => [
-        ...prev,
-        {
-          roundIndex,
-          itemId: targetPlayer.id,
-          title: targetPlayer.name,
-          subtitle: `${targetPlayer.club} · ${targetPlayer.position}`,
-          imagePath: targetPlayer.photoPath,
-          isPortrait: true,
-          countryCode: targetPlayer.countryCode,
-          outcome,
-          attemptsUsed: usedCount,
-          points: earned,
-        },
-      ]);
-    },
-    [
-      bestScore,
-      bestStreak,
-      onBestScoreUpdate,
-      onBestStreakUpdate,
-      onScoreChange,
+  const {
+    session,
+    metrics,
+    guessedIds,
+    summaryOpen,
+    setSummaryOpen,
+    startFresh,
+    submitGuess,
+    revealHint,
+    skipRound,
+    nextRound,
+  } = useQuizSession<Player, PlayerGuessEvaluation>({
+    initialDeck: shuffleClubs(PLAYERS),
+    initialMode: mode,
+    soundEnabled,
+    bestScore,
+    bestStreak,
+    getId: (p) => p.id,
+    getEvalId: (ev) => ev.guess.id,
+    evaluate: evaluatePlayerGuess,
+    isCorrectEval: (ev) => ev.isCorrect,
+    buildHistory: (target, roundIndex, outcome, attemptsUsed, points) => ({
       roundIndex,
-      streak,
-      targetPlayer,
-      totalScore,
-    ],
+      itemId: target.id,
+      title: target.name,
+      subtitle: `${target.club} · ${target.position}`,
+      imagePath: target.photoPath,
+      isPortrait: true,
+      countryCode: target.countryCode,
+      outcome,
+      attemptsUsed,
+      points,
+    }),
+    onScoreChange,
+    onBestScoreUpdate,
+    onBestStreakUpdate,
+    onAnnounce,
+  });
+
+  const targetPlayer = metrics.target ?? PLAYERS[0];
+
+  const handleRestart = useCallback(() => {
+    startFresh(shuffleClubs(PLAYERS), mode, "Yeni Futbolcu Bilmece oyunu başladı.");
+  }, [mode, startFresh]);
+
+  const handleGuessPlayer = useCallback(
+    (player: Player) => {
+      submitGuess(
+        player,
+        (guess, _ev, rem) =>
+          `${guess.name} (${guess.country}, ${guess.position}). Kalan hak ${rem}.`,
+      );
+    },
+    [submitGuess],
   );
 
-  function handleGuessPlayer(player: Player) {
-    if (roundStatus !== "playing" || guessedIds.has(player.id)) return;
-
-    const evaluation = evaluatePlayerGuess(player, targetPlayer);
-    const nextGuesses = [...guesses, evaluation];
-    const nextAttemptsUsed = nextGuesses.length + hintsUsed;
-
-    setGuesses(nextGuesses);
-
-    if (evaluation.isCorrect) {
-      const earned = getPotentialPoints(attemptsUsed);
-      playSound("win", soundEnabled);
-      recordOutcome("won", nextAttemptsUsed, earned);
-      onAnnounce(`Doğru tahmin! ${targetPlayer.name}. ${earned} puan kazandın.`);
-      return;
-    }
-
-    if (nextAttemptsUsed >= MAX_ATTEMPTS) {
-      playSound("fail", soundEnabled);
-      recordOutcome("lost", nextAttemptsUsed, 0);
-      onAnnounce(`Tahmin hakkı doldu. Doğru cevap ${targetPlayer.name}.`);
-      return;
-    }
-
-    playSound("guess", soundEnabled);
-    onAnnounce(
-      `${player.name} (${player.country}, ${player.position}). Kalan hak ${MAX_ATTEMPTS - nextAttemptsUsed}.`,
-    );
-  }
-
-  function handleRevealHint() {
-    if (!canRevealHint) return;
-    setHintsUsed((h) => h + 1);
-    playSound("hint", soundEnabled);
-  }
-
-  function handleSkipRound() {
-    if (roundStatus !== "playing") return;
-    playSound("fail", soundEnabled);
-    recordOutcome("skipped", attemptsUsed, 0);
-    onAnnounce(`Tur pas geçildi. Doğru cevap ${targetPlayer.name}.`);
-  }
+  const handleRevealHint = useCallback(() => {
+    const nextLvl = Math.min(MAX_ATTEMPTS, metrics.attemptsUsed + 2);
+    revealHint(`Portre netleştirildi. Görünürlük ${nextLvl} / ${MAX_ATTEMPTS}.`);
+  }, [metrics.attemptsUsed, revealHint]);
 
   const handleNextRound = useCallback(() => {
-    if (roundStatus === "playing") return;
-
-    if (mode === "classic" && roundIndex >= TOTAL_ROUNDS - 1) {
-      setSummaryOpen(true);
-      return;
-    }
-
-    const nextIdx = roundIndex + 1;
-    if (nextIdx >= deck.length) {
-      const lastId = targetPlayer.id;
-      const fresh = shuffleClubs(PLAYERS);
-      if (fresh.length > 1 && fresh[0].id === lastId) {
-        [fresh[0], fresh[1]] = [fresh[1], fresh[0]];
-      }
-      setDeck((prev) => [...prev, ...fresh]);
-    }
-
-    setRoundIndex(nextIdx);
-    setGuesses([]);
-    setHintsUsed(0);
-    setRoundStatus("playing");
-    setRoundPoints(0);
-  }, [deck.length, mode, roundIndex, roundStatus, targetPlayer.id]);
+    nextRound();
+  }, [nextRound]);
 
   return (
     <>
       <div className="mx-auto flex w-full max-w-[1160px] flex-1 flex-col gap-5 px-4 py-6 sm:px-6 sm:py-7">
         <RoundRail
-          mode={mode}
-          currentRoundIndex={roundIndex}
-          history={history}
-          streak={streak}
+          mode={session.mode}
+          currentRoundIndex={session.roundIndex}
+          history={session.history}
+          streak={session.streak}
         />
 
         <div className="grid flex-1 grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch">
@@ -242,16 +154,16 @@ export function PlayerQuizView({
               revealMode={revealMode}
               onRevealModeChange={onRevealModeChange}
               isDarkTheme={isDarkTheme}
-              attemptsUsed={attemptsUsed}
-              focusLevel={focusLevel}
-              roundStatus={roundStatus}
-              roundNumber={roundIndex + 1}
-              totalRounds={mode === "classic" ? TOTAL_ROUNDS : null}
-              pointsAwarded={roundPoints}
-              canRevealHint={canRevealHint}
-              nextPointsIfHint={getPotentialPoints(attemptsUsed + 1)}
+              attemptsUsed={metrics.attemptsUsed}
+              focusLevel={metrics.focusLevel}
+              roundStatus={session.roundStatus}
+              roundNumber={session.roundIndex + 1}
+              totalRounds={session.mode === "classic" ? TOTAL_ROUNDS : null}
+              pointsAwarded={session.roundPoints}
+              canRevealHint={metrics.canRevealHint}
+              nextPointsIfHint={getPotentialPoints(metrics.attemptsUsed + 1)}
               onRevealHint={handleRevealHint}
-              onSkipRound={handleSkipRound}
+              onSkipRound={skipRound}
             />
           </section>
 
@@ -260,7 +172,7 @@ export function PlayerQuizView({
             aria-label="Futbolcu tahmin paneli"
             className="lg:col-span-7 flex flex-col gap-5"
           >
-            {!isRevealed ? (
+            {!metrics.isRevealed ? (
               <Card className="p-4 sm:p-5">
                 <PlayerCombobox
                   players={PLAYERS}
@@ -273,19 +185,19 @@ export function PlayerQuizView({
               <Card
                 className={cn(
                   "p-6 animate-row-enter",
-                  roundStatus === "won" && "ring-2 ring-status-exact/35",
-                  roundStatus === "lost" && "ring-2 ring-status-fail/30",
+                  session.roundStatus === "won" && "ring-2 ring-status-exact/35",
+                  session.roundStatus === "lost" && "ring-2 ring-status-fail/30",
                 )}
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                   <div className="space-y-2 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      {roundStatus === "won" ? (
+                      {session.roundStatus === "won" ? (
                         <Badge variant="exact" className="font-mono-num">
                           <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                          Doğru · +{roundPoints} puan
+                          Doğru · +{session.roundPoints} puan
                         </Badge>
-                      ) : roundStatus === "skipped" ? (
+                      ) : session.roundStatus === "skipped" ? (
                         <Badge variant="secondary">
                           <SkipForward className="h-3.5 w-3.5" aria-hidden="true" />
                           Pas geçildi
@@ -332,7 +244,7 @@ export function PlayerQuizView({
                     onClick={handleNextRound}
                     className="h-12 px-7 shrink-0"
                   >
-                    {isFinalClassicRound ? (
+                    {metrics.isFinalClassicRound ? (
                       <>
                         <Sparkles className="h-4 w-4" aria-hidden="true" />
                         <span>Skor Kartını Gör</span>
@@ -348,7 +260,7 @@ export function PlayerQuizView({
               </Card>
             )}
 
-            <PlayerDeductionTable guesses={guesses} hintsUsed={hintsUsed} />
+            <PlayerDeductionTable guesses={session.guesses} hintsUsed={session.hintsUsed} />
           </section>
         </div>
 
@@ -374,7 +286,7 @@ export function PlayerQuizView({
           </div>
 
           <div className="flex items-center gap-2">
-            {mode === "classic" && history.length === TOTAL_ROUNDS && (
+            {session.mode === "classic" && session.history.length === TOTAL_ROUNDS && (
               <Button
                 type="button"
                 variant="secondary"
@@ -390,7 +302,7 @@ export function PlayerQuizView({
               type="button"
               variant="outline"
               size="sm"
-              onClick={startFresh}
+              onClick={handleRestart}
               className="h-8 text-xs"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
@@ -404,12 +316,12 @@ export function PlayerQuizView({
         open={summaryOpen}
         onOpenChange={setSummaryOpen}
         gameTitle="Futbolcu Bilmece"
-        history={history}
-        totalScore={totalScore}
+        history={session.history}
+        totalScore={session.totalScore}
         bestScore={bestScore}
-        maxStreak={sessionMaxStreak}
+        maxStreak={session.sessionMaxStreak}
         poolLabel="Dünya & Süper Lig"
-        onRestart={startFresh}
+        onRestart={handleRestart}
       />
     </>
   );

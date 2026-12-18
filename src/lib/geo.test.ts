@@ -3,7 +3,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { CLUBS } from "../data/clubs.ts";
+import { CAREER_PATHS } from "../data/careers.ts";
 import { PLAYERS } from "../data/players.ts";
+import {
+  CAREER_PLAYERS,
+  getCareerClues,
+  getMaskedPlayerInitials,
+  resolveCareerClubLogo,
+} from "./careerGame.ts";
 import {
   bearingToCompass,
   evaluateGuess,
@@ -20,6 +27,14 @@ import {
   getPlayerAge,
   searchPlayers,
 } from "./playerGame.ts";
+import {
+  advanceQuizRound,
+  applyQuizGuess,
+  applyQuizHint,
+  applyQuizSkip,
+  createQuizSession,
+  getSessionMetrics,
+} from "./quizSession.ts";
 
 describe("Arma core quiz engine, geo telemetry & world datasets", () => {
   it("awards 500 -> 400 -> 300 -> 200 -> 100 -> 0 across 5 attempts", () => {
@@ -130,8 +145,11 @@ describe("Arma core quiz engine, geo telemetry & world datasets", () => {
     assert.equal(formatCapacityCompact(35000), "35k");
   });
 
-  it("verifies all 245 world clubs have valid metadata, Americas top-5 limits, and verified local PNG logos", () => {
-    assert.equal(CLUBS.length, 245, `Expected 245 clubs, got ${CLUBS.length}`);
+  it("verifies all 254 world clubs have valid metadata, league limits, and verified local PNG logos", () => {
+    assert.equal(CLUBS.length, 254, `Expected 254 clubs, got ${CLUBS.length}`);
+    assert.equal(CLUBS.filter((c) => c.leagueKey === "premier_league").length, 20);
+    assert.equal(CLUBS.filter((c) => c.leagueKey === "championship").length, 25);
+    assert.equal(CLUBS.filter((c) => c.countryCode === "GR").length, 3);
     assert.equal(CLUBS.filter((c) => c.leagueKey === "brazil").length, 5);
     assert.equal(CLUBS.filter((c) => c.leagueKey === "argentina").length, 5);
     assert.equal(CLUBS.filter((c) => c.countryCode === "MX").length, 5);
@@ -165,7 +183,131 @@ describe("Arma core quiz engine, geo telemetry & world datasets", () => {
       }
     }
 
-    assert.equal(zoomVariantCount, 9, `Expected 9 verified text-free Zoom-Out logos, got ${zoomVariantCount}`);
+    assert.equal(zoomVariantCount, 211, `Expected 211 verified Zoom-Out logos, got ${zoomVariantCount}`);
+  });
+
+  it("verifies CareerChain dataset integrity, clubId links, and progressive clues", () => {
+    assert.ok(CAREER_PLAYERS.length >= 45, `Expected >= 45 career players, got ${CAREER_PLAYERS.length}`);
+    const playerIds = new Set(PLAYERS.map((p) => p.id));
+    const clubIds = new Set(CLUBS.map((c) => c.id));
+
+    for (const [pid, stops] of Object.entries(CAREER_PATHS)) {
+      assert.ok(playerIds.has(pid), `Career player ${pid} missing from PLAYERS`);
+      assert.ok(stops.length >= 3, `Expected >= 3 stops for ${pid}, got ${stops.length}`);
+      for (const stop of stops) {
+        assert.ok(stop.clubName.trim().length > 0, `Empty clubName in ${pid}`);
+        assert.ok(stop.years.trim().length > 0, `Empty years in ${pid}`);
+        if (stop.clubId) {
+          assert.ok(clubIds.has(stop.clubId), `Invalid clubId '${stop.clubId}' in ${pid}`);
+          assert.ok(resolveCareerClubLogo(stop.clubId), `Could not resolve logo for ${stop.clubId}`);
+        }
+      }
+    }
+
+    const arda = PLAYERS.find((p) => p.id === "arda-guler")!;
+    assert.equal(getMaskedPlayerInitials("Hakan Çalhanoğlu"), "H•••• Ç•••••••••");
+
+    const lvl1 = getCareerClues(arda, 1, false);
+    assert.equal(lvl1.position, null);
+    assert.equal(lvl1.country, null);
+    assert.equal(lvl1.age, null);
+    assert.equal(lvl1.initials, null);
+
+    const lvl3 = getCareerClues(arda, 3, false);
+    assert.equal(lvl3.position, "Orta Saha");
+    assert.equal(lvl3.country?.code, "TR");
+    assert.equal(lvl3.age, null);
+
+    const revealed = getCareerClues(arda, 1, true);
+    assert.equal(revealed.initials, "A••• G••••");
+  });
+
+  it("enforces QuizSession scoring, hint bounds, duplicate rejection, and click-to-continue invariants", () => {
+    const deck = CAREER_PLAYERS.slice(0, 12);
+    let session = createQuizSession<typeof deck[number], ReturnType<typeof evaluatePlayerGuess>>(
+      deck,
+      "classic",
+    );
+    const buildHistory = (
+      t: typeof deck[number],
+      idx: number,
+      outcome: "won" | "lost" | "skipped",
+      used: number,
+      pts: number,
+    ) => ({
+      roundIndex: idx,
+      itemId: t.id,
+      title: t.name,
+      subtitle: t.club,
+      imagePath: t.photoPath,
+      isPortrait: true,
+      countryCode: t.countryCode,
+      outcome,
+      attemptsUsed: used,
+      points: pts,
+    });
+
+    // Click-to-continue invariant: advancing while playing must be a no-op
+    assert.equal(advanceQuizRound(session).finishedClassic, false);
+    assert.equal(advanceQuizRound(session).state.roundIndex, 0);
+
+    // Hint consumes 1 attempt and drops potential score 500 -> 400
+    const hintRes = applyQuizHint(session);
+    assert.equal(hintRes.applied, true);
+    session = hintRes.state;
+    assert.equal(getSessionMetrics(session).potentialPoints, 400);
+
+    // Wrong guess consumes 1 more attempt (score now 300), duplicate is rejected
+    const wrong = deck[1];
+    const g1 = applyQuizGuess(
+      session,
+      wrong,
+      (p) => p.id,
+      (ev) => ev.guess.id,
+      evaluatePlayerGuess,
+      (ev) => ev.isCorrect,
+      buildHistory,
+    );
+    assert.equal(g1.accepted, true);
+    assert.equal(g1.outcome, "playing");
+    session = g1.state;
+
+    const dup = applyQuizGuess(
+      session,
+      wrong,
+      (p) => p.id,
+      (ev) => ev.guess.id,
+      evaluatePlayerGuess,
+      (ev) => ev.isCorrect,
+      buildHistory,
+    );
+    assert.equal(dup.accepted, false);
+
+    // Solving on 3rd total attempt (1 hint + 1 wrong guess + correct) awards 300 points
+    const win = applyQuizGuess(
+      session,
+      deck[0],
+      (p) => p.id,
+      (ev) => ev.guess.id,
+      evaluatePlayerGuess,
+      (ev) => ev.isCorrect,
+      buildHistory,
+    );
+    assert.equal(win.accepted, true);
+    assert.equal(win.outcome, "won");
+    assert.equal(win.earned, 300);
+    session = win.state;
+    assert.equal(session.streak, 1);
+
+    // Advance cleanly to round 2 and test skip resetting streak
+    const adv = advanceQuizRound(session);
+    assert.equal(adv.finishedClassic, false);
+    session = adv.state;
+    assert.equal(session.roundIndex, 1);
+    const skipped = applyQuizSkip(session, buildHistory);
+    assert.equal(skipped.applied, true);
+    assert.equal(skipped.state.streak, 0);
+    assert.equal(skipped.state.history.at(-1)?.outcome, "skipped");
   });
 
   it("verifies all footballer portraits exist locally with valid image headers", () => {
