@@ -77,6 +77,7 @@ export interface Club {
   lat: number;
   lng: number;
   logoPath: string;
+  zoomLogoPath?: string;
   aliases: string[];
 }
 
@@ -119,7 +120,8 @@ export const CLUBS: readonly Club[] = [
       "fb",
       "fener"
     ],
-    "logoPath": "/logos/fenerbahce.png"
+    "logoPath": "/logos/fenerbahce.png",
+    "zoomLogoPath": "/logos-zoom/fenerbahce.png"
   },
   {
     "id": "besiktas",
@@ -179,7 +181,8 @@ export const CLUBS: readonly Club[] = [
       "basaksehir",
       "ibfk"
     ],
-    "logoPath": "/logos/basaksehir.png"
+    "logoPath": "/logos/basaksehir.png",
+    "zoomLogoPath": "/logos-zoom/basaksehir.png"
   },
   {
     "id": "goztepe",
@@ -198,7 +201,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "gozgoz"
     ],
-    "logoPath": "/logos/goztepe.png"
+    "logoPath": "/logos/goztepe.png",
+    "zoomLogoPath": "/logos-zoom/goztepe.png"
   },
   {
     "id": "samsunspor",
@@ -544,7 +548,8 @@ export const CLUBS: readonly Club[] = [
     "aliases": [
       "gunners"
     ],
-    "logoPath": "/logos/arsenal.png"
+    "logoPath": "/logos/arsenal.png",
+    "zoomLogoPath": "/logos-zoom/arsenal.png"
   },
   {
     "id": "aston-villa",
@@ -852,7 +857,8 @@ export const CLUBS: readonly Club[] = [
       "mcfc",
       "city"
     ],
-    "logoPath": "/logos/manchester-city.png"
+    "logoPath": "/logos/manchester-city.png",
+    "zoomLogoPath": "/logos-zoom/manchester-city.png"
   },
   {
     "id": "manchester-united",
@@ -873,7 +879,8 @@ export const CLUBS: readonly Club[] = [
       "man utd",
       "mufc"
     ],
-    "logoPath": "/logos/manchester-united.png"
+    "logoPath": "/logos/manchester-united.png",
+    "zoomLogoPath": "/logos-zoom/manchester-united.png"
   },
   {
     "id": "newcastle",
@@ -893,7 +900,8 @@ export const CLUBS: readonly Club[] = [
       "newcastle",
       "nufc"
     ],
-    "logoPath": "/logos/newcastle.png"
+    "logoPath": "/logos/newcastle.png",
+    "zoomLogoPath": "/logos-zoom/newcastle.png"
   },
   {
     "id": "nottingham-forest",
@@ -1909,7 +1917,8 @@ export const CLUBS: readonly Club[] = [
       "bayern",
       "bayern munich"
     ],
-    "logoPath": "/logos/bayern-munich.png"
+    "logoPath": "/logos/bayern-munich.png",
+    "zoomLogoPath": "/logos-zoom/bayern-munich.png"
   },
   {
     "id": "borussia-dortmund",
@@ -2472,7 +2481,8 @@ export const CLUBS: readonly Club[] = [
       "psg",
       "paris"
     ],
-    "logoPath": "/logos/psg.png"
+    "logoPath": "/logos/psg.png",
+    "zoomLogoPath": "/logos-zoom/psg.png"
   },
   {
     "id": "rennes",
@@ -4117,103 +4127,6 @@ export const CLUBS: readonly Club[] = [
     "logoPath": "/logos/dinamo-zagreb.png"
   },
   {
-    "id": "athletico-pr",
-    "name": "Athletico Paranaense",
-    "country": "Brezilya",
-    "countryCode": "BR",
-    "region": "south_america",
-    "league": "Brasileirão",
-    "leagueKey": "brazil",
-    "founded": 1924,
-    "stadium": "Ligga Arena",
-    "capacity": 42372,
-    "city": "Curitiba",
-    "lat": -25.4483,
-    "lng": -49.2769,
-    "aliases": [
-      "athletico pr",
-      "furacao"
-    ],
-    "logoPath": "/logos/athletico-pr.png"
-  },
-  {
-    "id": "atletico-mg",
-    "name": "Atlético Mineiro",
-    "country": "Brezilya",
-    "countryCode": "BR",
-    "region": "south_america",
-    "league": "Brasileirão",
-    "leagueKey": "brazil",
-    "founded": 1908,
-    "stadium": "Arena MRV",
-    "capacity": 44892,
-    "city": "Belo Horizonte",
-    "lat": -19.9301,
-    "lng": -44.0139,
-    "aliases": [
-      "galo",
-      "atletico mg"
-    ],
-    "logoPath": "/logos/atletico-mg.png"
-  },
-  {
-    "id": "bahia",
-    "name": "Bahia",
-    "country": "Brezilya",
-    "countryCode": "BR",
-    "region": "south_america",
-    "league": "Brasileirão",
-    "leagueKey": "brazil",
-    "founded": 1931,
-    "stadium": "Arena Fonte Nova",
-    "capacity": 47907,
-    "city": "Salvador",
-    "lat": -12.9788,
-    "lng": -38.5044,
-    "aliases": [
-      "ec bahia"
-    ],
-    "logoPath": "/logos/bahia.png"
-  },
-  {
-    "id": "botafogo",
-    "name": "Botafogo",
-    "country": "Brezilya",
-    "countryCode": "BR",
-    "region": "south_america",
-    "league": "Brasileirão",
-    "leagueKey": "brazil",
-    "founded": 1904,
-    "stadium": "Estádio Nilton Santos",
-    "capacity": 44661,
-    "city": "Rio de Janeiro",
-    "lat": -22.8933,
-    "lng": -43.2923,
-    "aliases": [
-      "botafogo fr"
-    ],
-    "logoPath": "/logos/botafogo.png"
-  },
-  {
-    "id": "chapecoense",
-    "name": "Chapecoense",
-    "country": "Brezilya",
-    "countryCode": "BR",
-    "region": "south_america",
-    "league": "Brasileirão",
-    "leagueKey": "brazil",
-    "founded": 1973,
-    "stadium": "Arena Condá",
-    "capacity": 20089,
-    "city": "Chapecó",
-    "lat": -27.104,
-    "lng": -52.6074,
-    "aliases": [
-      "chape"
-    ],
-    "logoPath": "/logos/chapecoense.png"
-  },
-  {
     "id": "corinthians",
     "name": "Corinthians",
     "country": "Brezilya",
@@ -4231,44 +4144,6 @@ export const CLUBS: readonly Club[] = [
       "timao"
     ],
     "logoPath": "/logos/corinthians.png"
-  },
-  {
-    "id": "coritiba",
-    "name": "Coritiba",
-    "country": "Brezilya",
-    "countryCode": "BR",
-    "region": "south_america",
-    "league": "Brasileirão",
-    "leagueKey": "brazil",
-    "founded": 1909,
-    "stadium": "Couto Pereira",
-    "capacity": 40502,
-    "city": "Curitiba",
-    "lat": -25.4211,
-    "lng": -49.2594,
-    "aliases": [
-      "coxa"
-    ],
-    "logoPath": "/logos/coritiba.png"
-  },
-  {
-    "id": "cruzeiro",
-    "name": "Cruzeiro",
-    "country": "Brezilya",
-    "countryCode": "BR",
-    "region": "south_america",
-    "league": "Brasileirão",
-    "leagueKey": "brazil",
-    "founded": 1921,
-    "stadium": "Mineirão",
-    "capacity": 61927,
-    "city": "Belo Horizonte",
-    "lat": -19.8659,
-    "lng": -43.9711,
-    "aliases": [
-      "cruzeiro ec"
-    ],
-    "logoPath": "/logos/cruzeiro.png"
   },
   {
     "id": "flamengo",
@@ -4291,82 +4166,6 @@ export const CLUBS: readonly Club[] = [
     "logoPath": "/logos/flamengo.png"
   },
   {
-    "id": "fluminense",
-    "name": "Fluminense",
-    "country": "Brezilya",
-    "countryCode": "BR",
-    "region": "south_america",
-    "league": "Brasileirão",
-    "leagueKey": "brazil",
-    "founded": 1902,
-    "stadium": "Maracanã",
-    "capacity": 78838,
-    "city": "Rio de Janeiro",
-    "lat": -22.9121,
-    "lng": -43.2302,
-    "aliases": [
-      "flu"
-    ],
-    "logoPath": "/logos/fluminense.png"
-  },
-  {
-    "id": "gremio",
-    "name": "Grêmio",
-    "country": "Brezilya",
-    "countryCode": "BR",
-    "region": "south_america",
-    "league": "Brasileirão",
-    "leagueKey": "brazil",
-    "founded": 1903,
-    "stadium": "Arena do Grêmio",
-    "capacity": 55662,
-    "city": "Porto Alegre",
-    "lat": -29.9739,
-    "lng": -51.1947,
-    "aliases": [
-      "gremio"
-    ],
-    "logoPath": "/logos/gremio.png"
-  },
-  {
-    "id": "internacional",
-    "name": "Internacional",
-    "country": "Brezilya",
-    "countryCode": "BR",
-    "region": "south_america",
-    "league": "Brasileirão",
-    "leagueKey": "brazil",
-    "founded": 1909,
-    "stadium": "Estádio Beira-Rio",
-    "capacity": 50842,
-    "city": "Porto Alegre",
-    "lat": -30.0656,
-    "lng": -51.2358,
-    "aliases": [
-      "inter porto alegre"
-    ],
-    "logoPath": "/logos/internacional.png"
-  },
-  {
-    "id": "mirassol",
-    "name": "Mirassol",
-    "country": "Brezilya",
-    "countryCode": "BR",
-    "region": "south_america",
-    "league": "Brasileirão",
-    "leagueKey": "brazil",
-    "founded": 1925,
-    "stadium": "Estádio Campos Maia",
-    "capacity": 15000,
-    "city": "Mirassol",
-    "lat": -20.8169,
-    "lng": -49.5094,
-    "aliases": [
-      "mirassol fc"
-    ],
-    "logoPath": "/logos/mirassol.png"
-  },
-  {
     "id": "palmeiras",
     "name": "Palmeiras",
     "country": "Brezilya",
@@ -4384,44 +4183,6 @@ export const CLUBS: readonly Club[] = [
       "verdao"
     ],
     "logoPath": "/logos/palmeiras.png"
-  },
-  {
-    "id": "rb-bragantino",
-    "name": "Red Bull Bragantino",
-    "country": "Brezilya",
-    "countryCode": "BR",
-    "region": "south_america",
-    "league": "Brasileirão",
-    "leagueKey": "brazil",
-    "founded": 1928,
-    "stadium": "Nabi Abi Chedid",
-    "capacity": 15010,
-    "city": "Bragança Paulista",
-    "lat": -22.9614,
-    "lng": -46.5356,
-    "aliases": [
-      "bragantino"
-    ],
-    "logoPath": "/logos/rb-bragantino.png"
-  },
-  {
-    "id": "remo",
-    "name": "Clube do Remo",
-    "country": "Brezilya",
-    "countryCode": "BR",
-    "region": "south_america",
-    "league": "Brasileirão",
-    "leagueKey": "brazil",
-    "founded": 1905,
-    "stadium": "Baenão",
-    "capacity": 13792,
-    "city": "Belém",
-    "lat": -1.4453,
-    "lng": -48.4686,
-    "aliases": [
-      "remo"
-    ],
-    "logoPath": "/logos/remo.png"
   },
   {
     "id": "santos-br",
@@ -4464,158 +4225,6 @@ export const CLUBS: readonly Club[] = [
     "logoPath": "/logos/sao-paulo.png"
   },
   {
-    "id": "vasco-da-gama",
-    "name": "Vasco da Gama",
-    "country": "Brezilya",
-    "countryCode": "BR",
-    "region": "south_america",
-    "league": "Brasileirão",
-    "leagueKey": "brazil",
-    "founded": 1898,
-    "stadium": "São Januário",
-    "capacity": 21880,
-    "city": "Rio de Janeiro",
-    "lat": -22.8908,
-    "lng": -43.2281,
-    "aliases": [
-      "vasco"
-    ],
-    "logoPath": "/logos/vasco-da-gama.png"
-  },
-  {
-    "id": "vitoria-br",
-    "name": "Vitória",
-    "country": "Brezilya",
-    "countryCode": "BR",
-    "region": "south_america",
-    "league": "Brasileirão",
-    "leagueKey": "brazil",
-    "founded": 1899,
-    "stadium": "Barradão",
-    "capacity": 30793,
-    "city": "Salvador",
-    "lat": -12.9194,
-    "lng": -38.4275,
-    "aliases": [
-      "ec vitoria"
-    ],
-    "logoPath": "/logos/vitoria-br.png"
-  },
-  {
-    "id": "aldosivi",
-    "name": "Aldosivi",
-    "country": "Arjantin",
-    "countryCode": "AR",
-    "region": "south_america",
-    "league": "Liga Profesional",
-    "leagueKey": "argentina",
-    "founded": 1913,
-    "stadium": "José María Minella",
-    "capacity": 35180,
-    "city": "Mar del Plata",
-    "lat": -38.0178,
-    "lng": -57.5822,
-    "aliases": [
-      "aldosivi"
-    ],
-    "logoPath": "/logos/aldosivi.png"
-  },
-  {
-    "id": "argentinos-juniors",
-    "name": "Argentinos Juniors",
-    "country": "Arjantin",
-    "countryCode": "AR",
-    "region": "south_america",
-    "league": "Liga Profesional",
-    "leagueKey": "argentina",
-    "founded": 1904,
-    "stadium": "Diego Armando Maradona",
-    "capacity": 24000,
-    "city": "Buenos Aires",
-    "lat": -34.6061,
-    "lng": -58.4725,
-    "aliases": [
-      "argentinos"
-    ],
-    "logoPath": "/logos/argentinos-juniors.png"
-  },
-  {
-    "id": "atletico-tucuman",
-    "name": "Atlético Tucumán",
-    "country": "Arjantin",
-    "countryCode": "AR",
-    "region": "south_america",
-    "league": "Liga Profesional",
-    "leagueKey": "argentina",
-    "founded": 1902,
-    "stadium": "Monumental José Fierro",
-    "capacity": 35200,
-    "city": "San Miguel de Tucumán",
-    "lat": -26.8128,
-    "lng": -65.1992,
-    "aliases": [
-      "tucuman"
-    ],
-    "logoPath": "/logos/atletico-tucuman.png"
-  },
-  {
-    "id": "banfield",
-    "name": "Banfield",
-    "country": "Arjantin",
-    "countryCode": "AR",
-    "region": "south_america",
-    "league": "Liga Profesional",
-    "leagueKey": "argentina",
-    "founded": 1896,
-    "stadium": "Florencio Sola",
-    "capacity": 34900,
-    "city": "Banfield",
-    "lat": -34.7506,
-    "lng": -58.3875,
-    "aliases": [
-      "ca banfield"
-    ],
-    "logoPath": "/logos/banfield.png"
-  },
-  {
-    "id": "barracas-central",
-    "name": "Barracas Central",
-    "country": "Arjantin",
-    "countryCode": "AR",
-    "region": "south_america",
-    "league": "Liga Profesional",
-    "leagueKey": "argentina",
-    "founded": 1904,
-    "stadium": "Claudio Chiqui Tapia",
-    "capacity": 18000,
-    "city": "Buenos Aires",
-    "lat": -34.6489,
-    "lng": -58.3936,
-    "aliases": [
-      "barracas"
-    ],
-    "logoPath": "/logos/barracas-central.png"
-  },
-  {
-    "id": "belgrano",
-    "name": "Belgrano",
-    "country": "Arjantin",
-    "countryCode": "AR",
-    "region": "south_america",
-    "league": "Liga Profesional",
-    "leagueKey": "argentina",
-    "founded": 1905,
-    "stadium": "Julio César Villagra",
-    "capacity": 34830,
-    "city": "Córdoba",
-    "lat": -31.4036,
-    "lng": -64.2061,
-    "aliases": [
-      "belgrano cordoba"
-    ],
-    "logoPath": "/logos/belgrano.png"
-  },
-  {
     "id": "boca-juniors",
     "name": "Boca Juniors",
     "country": "Arjantin",
@@ -4636,158 +4245,6 @@ export const CLUBS: readonly Club[] = [
     "logoPath": "/logos/boca-juniors.png"
   },
   {
-    "id": "central-cordoba",
-    "name": "Central Córdoba",
-    "country": "Arjantin",
-    "countryCode": "AR",
-    "region": "south_america",
-    "league": "Liga Profesional",
-    "leagueKey": "argentina",
-    "founded": 1919,
-    "stadium": "Madre de Ciudades",
-    "capacity": 30000,
-    "city": "Santiago del Estero",
-    "lat": -27.7689,
-    "lng": -64.2625,
-    "aliases": [
-      "central cordoba"
-    ],
-    "logoPath": "/logos/central-cordoba.png"
-  },
-  {
-    "id": "defensa-y-justicia",
-    "name": "Defensa y Justicia",
-    "country": "Arjantin",
-    "countryCode": "AR",
-    "region": "south_america",
-    "league": "Liga Profesional",
-    "leagueKey": "argentina",
-    "founded": 1935,
-    "stadium": "Norberto Tomaghello",
-    "capacity": 20000,
-    "city": "Florencio Varela",
-    "lat": -34.8217,
-    "lng": -58.2864,
-    "aliases": [
-      "defensa"
-    ],
-    "logoPath": "/logos/defensa-y-justicia.png"
-  },
-  {
-    "id": "deportivo-riestra",
-    "name": "Deportivo Riestra",
-    "country": "Arjantin",
-    "countryCode": "AR",
-    "region": "south_america",
-    "league": "Liga Profesional",
-    "leagueKey": "argentina",
-    "founded": 1931,
-    "stadium": "Guillermo Laza",
-    "capacity": 4000,
-    "city": "Buenos Aires",
-    "lat": -34.6514,
-    "lng": -58.4425,
-    "aliases": [
-      "riestra"
-    ],
-    "logoPath": "/logos/deportivo-riestra.png"
-  },
-  {
-    "id": "estudiantes-lp",
-    "name": "Estudiantes de La Plata",
-    "country": "Arjantin",
-    "countryCode": "AR",
-    "region": "south_america",
-    "league": "Liga Profesional",
-    "leagueKey": "argentina",
-    "founded": 1905,
-    "stadium": "Estadio UNO",
-    "capacity": 32530,
-    "city": "La Plata",
-    "lat": -34.9119,
-    "lng": -57.9389,
-    "aliases": [
-      "estudiantes"
-    ],
-    "logoPath": "/logos/estudiantes-lp.png"
-  },
-  {
-    "id": "estudiantes-rc",
-    "name": "Estudiantes de Río Cuarto",
-    "country": "Arjantin",
-    "countryCode": "AR",
-    "region": "south_america",
-    "league": "Liga Profesional",
-    "leagueKey": "argentina",
-    "founded": 1912,
-    "stadium": "Antonio Candini",
-    "capacity": 12000,
-    "city": "Río Cuarto",
-    "lat": -33.1381,
-    "lng": -64.3556,
-    "aliases": [
-      "rio cuarto"
-    ],
-    "logoPath": "/logos/estudiantes-rc.png"
-  },
-  {
-    "id": "gimnasia-mendoza",
-    "name": "Gimnasia de Mendoza",
-    "country": "Arjantin",
-    "countryCode": "AR",
-    "region": "south_america",
-    "league": "Liga Profesional",
-    "leagueKey": "argentina",
-    "founded": 1908,
-    "stadium": "Víctor Legrotaglie",
-    "capacity": 14000,
-    "city": "Mendoza",
-    "lat": -32.8936,
-    "lng": -68.8625,
-    "aliases": [
-      "gimnasia mendoza"
-    ],
-    "logoPath": "/logos/gimnasia-mendoza.png"
-  },
-  {
-    "id": "gimnasia-lp",
-    "name": "Gimnasia La Plata",
-    "country": "Arjantin",
-    "countryCode": "AR",
-    "region": "south_america",
-    "league": "Liga Profesional",
-    "leagueKey": "argentina",
-    "founded": 1887,
-    "stadium": "Juan Carmelo Zerillo",
-    "capacity": 30973,
-    "city": "La Plata",
-    "lat": -34.9108,
-    "lng": -57.9325,
-    "aliases": [
-      "gimnasia"
-    ],
-    "logoPath": "/logos/gimnasia-lp.png"
-  },
-  {
-    "id": "huracan",
-    "name": "Huracán",
-    "country": "Arjantin",
-    "countryCode": "AR",
-    "region": "south_america",
-    "league": "Liga Profesional",
-    "leagueKey": "argentina",
-    "founded": 1908,
-    "stadium": "Tomás Adolfo Ducó",
-    "capacity": 48314,
-    "city": "Buenos Aires",
-    "lat": -34.6433,
-    "lng": -58.3964,
-    "aliases": [
-      "huracan"
-    ],
-    "logoPath": "/logos/huracan.png"
-  },
-  {
     "id": "independiente",
     "name": "Independiente",
     "country": "Arjantin",
@@ -4805,101 +4262,6 @@ export const CLUBS: readonly Club[] = [
       "cai"
     ],
     "logoPath": "/logos/independiente.png"
-  },
-  {
-    "id": "independiente-rivadavia",
-    "name": "Independiente Rivadavia",
-    "country": "Arjantin",
-    "countryCode": "AR",
-    "region": "south_america",
-    "league": "Liga Profesional",
-    "leagueKey": "argentina",
-    "founded": 1913,
-    "stadium": "Bautista Gargantini",
-    "capacity": 24000,
-    "city": "Mendoza",
-    "lat": -32.8911,
-    "lng": -68.8639,
-    "aliases": [
-      "rivadavia"
-    ],
-    "logoPath": "/logos/independiente-rivadavia.png"
-  },
-  {
-    "id": "instituto",
-    "name": "Instituto",
-    "country": "Arjantin",
-    "countryCode": "AR",
-    "region": "south_america",
-    "league": "Liga Profesional",
-    "leagueKey": "argentina",
-    "founded": 1918,
-    "stadium": "Juan Domingo Perón",
-    "capacity": 26000,
-    "city": "Córdoba",
-    "lat": -31.3842,
-    "lng": -64.1803,
-    "aliases": [
-      "instituto cordoba"
-    ],
-    "logoPath": "/logos/instituto.png"
-  },
-  {
-    "id": "lanus",
-    "name": "Lanús",
-    "country": "Arjantin",
-    "countryCode": "AR",
-    "region": "south_america",
-    "league": "Liga Profesional",
-    "leagueKey": "argentina",
-    "founded": 1915,
-    "stadium": "La Fortaleza",
-    "capacity": 47027,
-    "city": "Lanús",
-    "lat": -34.7178,
-    "lng": -58.3839,
-    "aliases": [
-      "lanus"
-    ],
-    "logoPath": "/logos/lanus.png"
-  },
-  {
-    "id": "newells-old-boys",
-    "name": "Newell's Old Boys",
-    "country": "Arjantin",
-    "countryCode": "AR",
-    "region": "south_america",
-    "league": "Liga Profesional",
-    "leagueKey": "argentina",
-    "founded": 1903,
-    "stadium": "Marcelo Bielsa",
-    "capacity": 42000,
-    "city": "Rosario",
-    "lat": -32.9558,
-    "lng": -60.6614,
-    "aliases": [
-      "newells"
-    ],
-    "logoPath": "/logos/newells-old-boys.png"
-  },
-  {
-    "id": "platense",
-    "name": "Platense",
-    "country": "Arjantin",
-    "countryCode": "AR",
-    "region": "south_america",
-    "league": "Liga Profesional",
-    "leagueKey": "argentina",
-    "founded": 1905,
-    "stadium": "Ciudad de Vicente López",
-    "capacity": 28530,
-    "city": "Vicente López",
-    "lat": -34.5403,
-    "lng": -58.4814,
-    "aliases": [
-      "platense"
-    ],
-    "logoPath": "/logos/platense.png"
   },
   {
     "id": "racing-club",
@@ -4941,25 +4303,6 @@ export const CLUBS: readonly Club[] = [
     "logoPath": "/logos/river-plate.png"
   },
   {
-    "id": "rosario-central",
-    "name": "Rosario Central",
-    "country": "Arjantin",
-    "countryCode": "AR",
-    "region": "south_america",
-    "league": "Liga Profesional",
-    "leagueKey": "argentina",
-    "founded": 1889,
-    "stadium": "Gigante de Arroyito",
-    "capacity": 46955,
-    "city": "Rosario",
-    "lat": -32.9142,
-    "lng": -60.6744,
-    "aliases": [
-      "rosario"
-    ],
-    "logoPath": "/logos/rosario-central.png"
-  },
-  {
     "id": "san-lorenzo",
     "name": "San Lorenzo",
     "country": "Arjantin",
@@ -4977,310 +4320,6 @@ export const CLUBS: readonly Club[] = [
       "casla"
     ],
     "logoPath": "/logos/san-lorenzo.png"
-  },
-  {
-    "id": "sarmiento",
-    "name": "Sarmiento",
-    "country": "Arjantin",
-    "countryCode": "AR",
-    "region": "south_america",
-    "league": "Liga Profesional",
-    "leagueKey": "argentina",
-    "founded": 1911,
-    "stadium": "Eva Perón",
-    "capacity": 22000,
-    "city": "Junín",
-    "lat": -34.5856,
-    "lng": -60.9289,
-    "aliases": [
-      "sarmiento junin"
-    ],
-    "logoPath": "/logos/sarmiento.png"
-  },
-  {
-    "id": "talleres",
-    "name": "Talleres",
-    "country": "Arjantin",
-    "countryCode": "AR",
-    "region": "south_america",
-    "league": "Liga Profesional",
-    "leagueKey": "argentina",
-    "founded": 1913,
-    "stadium": "Mario Alberto Kempes",
-    "capacity": 57000,
-    "city": "Córdoba",
-    "lat": -31.3689,
-    "lng": -64.2461,
-    "aliases": [
-      "talleres cordoba"
-    ],
-    "logoPath": "/logos/talleres.png"
-  },
-  {
-    "id": "tigre",
-    "name": "Tigre",
-    "country": "Arjantin",
-    "countryCode": "AR",
-    "region": "south_america",
-    "league": "Liga Profesional",
-    "leagueKey": "argentina",
-    "founded": 1902,
-    "stadium": "José Dellagiovanna",
-    "capacity": 26282,
-    "city": "Victoria",
-    "lat": -34.4492,
-    "lng": -58.5422,
-    "aliases": [
-      "ca tigre"
-    ],
-    "logoPath": "/logos/tigre.png"
-  },
-  {
-    "id": "union-santa-fe",
-    "name": "Unión de Santa Fe",
-    "country": "Arjantin",
-    "countryCode": "AR",
-    "region": "south_america",
-    "league": "Liga Profesional",
-    "leagueKey": "argentina",
-    "founded": 1907,
-    "stadium": "15 de Abril",
-    "capacity": 30000,
-    "city": "Santa Fe",
-    "lat": -31.6319,
-    "lng": -60.7158,
-    "aliases": [
-      "union santa fe"
-    ],
-    "logoPath": "/logos/union-santa-fe.png"
-  },
-  {
-    "id": "velez-sarsfield",
-    "name": "Vélez Sarsfield",
-    "country": "Arjantin",
-    "countryCode": "AR",
-    "region": "south_america",
-    "league": "Liga Profesional",
-    "leagueKey": "argentina",
-    "founded": 1910,
-    "stadium": "José Amalfitani",
-    "capacity": 49540,
-    "city": "Buenos Aires",
-    "lat": -34.6353,
-    "lng": -58.5208,
-    "aliases": [
-      "velez"
-    ],
-    "logoPath": "/logos/velez-sarsfield.png"
-  },
-  {
-    "id": "atlanta-united",
-    "name": "Atlanta United",
-    "country": "ABD",
-    "countryCode": "US",
-    "region": "north_america",
-    "league": "MLS",
-    "leagueKey": "mls",
-    "founded": 2014,
-    "stadium": "Mercedes-Benz Stadium",
-    "capacity": 42500,
-    "city": "Atlanta",
-    "lat": 33.7554,
-    "lng": -84.4008,
-    "aliases": [
-      "atlanta"
-    ],
-    "logoPath": "/logos/atlanta-united.png"
-  },
-  {
-    "id": "austin-fc",
-    "name": "Austin FC",
-    "country": "ABD",
-    "countryCode": "US",
-    "region": "north_america",
-    "league": "MLS",
-    "leagueKey": "mls",
-    "founded": 2018,
-    "stadium": "Q2 Stadium",
-    "capacity": 20738,
-    "city": "Austin",
-    "lat": 30.3877,
-    "lng": -97.7195,
-    "aliases": [
-      "austin"
-    ],
-    "logoPath": "/logos/austin-fc.png"
-  },
-  {
-    "id": "cf-montreal",
-    "name": "CF Montréal",
-    "country": "Kanada",
-    "countryCode": "CA",
-    "region": "north_america",
-    "league": "MLS",
-    "leagueKey": "mls",
-    "founded": 1992,
-    "stadium": "Stade Saputo",
-    "capacity": 19619,
-    "city": "Montréal",
-    "lat": 45.5631,
-    "lng": -73.5525,
-    "aliases": [
-      "montreal"
-    ],
-    "logoPath": "/logos/cf-montreal.png"
-  },
-  {
-    "id": "charlotte-fc",
-    "name": "Charlotte FC",
-    "country": "ABD",
-    "countryCode": "US",
-    "region": "north_america",
-    "league": "MLS",
-    "leagueKey": "mls",
-    "founded": 2019,
-    "stadium": "Bank of America Stadium",
-    "capacity": 38000,
-    "city": "Charlotte",
-    "lat": 35.2258,
-    "lng": -80.8528,
-    "aliases": [
-      "charlotte"
-    ],
-    "logoPath": "/logos/charlotte-fc.png"
-  },
-  {
-    "id": "chicago-fire",
-    "name": "Chicago Fire",
-    "country": "ABD",
-    "countryCode": "US",
-    "region": "north_america",
-    "league": "MLS",
-    "leagueKey": "mls",
-    "founded": 1997,
-    "stadium": "Soldier Field",
-    "capacity": 24955,
-    "city": "Chicago",
-    "lat": 41.8623,
-    "lng": -87.6167,
-    "aliases": [
-      "chicago"
-    ],
-    "logoPath": "/logos/chicago-fire.png"
-  },
-  {
-    "id": "colorado-rapids",
-    "name": "Colorado Rapids",
-    "country": "ABD",
-    "countryCode": "US",
-    "region": "north_america",
-    "league": "MLS",
-    "leagueKey": "mls",
-    "founded": 1995,
-    "stadium": "Dick's Sporting Goods Park",
-    "capacity": 18061,
-    "city": "Denver",
-    "lat": 39.8056,
-    "lng": -104.8919,
-    "aliases": [
-      "colorado"
-    ],
-    "logoPath": "/logos/colorado-rapids.png"
-  },
-  {
-    "id": "columbus-crew",
-    "name": "Columbus Crew",
-    "country": "ABD",
-    "countryCode": "US",
-    "region": "north_america",
-    "league": "MLS",
-    "leagueKey": "mls",
-    "founded": 1994,
-    "stadium": "Lower.com Field",
-    "capacity": 20371,
-    "city": "Columbus",
-    "lat": 39.9685,
-    "lng": -83.0171,
-    "aliases": [
-      "columbus"
-    ],
-    "logoPath": "/logos/columbus-crew.png"
-  },
-  {
-    "id": "dc-united",
-    "name": "D.C. United",
-    "country": "ABD",
-    "countryCode": "US",
-    "region": "north_america",
-    "league": "MLS",
-    "leagueKey": "mls",
-    "founded": 1995,
-    "stadium": "Audi Field",
-    "capacity": 20000,
-    "city": "Washington",
-    "lat": 38.8686,
-    "lng": -77.0128,
-    "aliases": [
-      "dc united"
-    ],
-    "logoPath": "/logos/dc-united.png"
-  },
-  {
-    "id": "fc-cincinnati",
-    "name": "FC Cincinnati",
-    "country": "ABD",
-    "countryCode": "US",
-    "region": "north_america",
-    "league": "MLS",
-    "leagueKey": "mls",
-    "founded": 2015,
-    "stadium": "TQL Stadium",
-    "capacity": 26000,
-    "city": "Cincinnati",
-    "lat": 39.1114,
-    "lng": -84.5222,
-    "aliases": [
-      "cincinnati"
-    ],
-    "logoPath": "/logos/fc-cincinnati.png"
-  },
-  {
-    "id": "fc-dallas",
-    "name": "FC Dallas",
-    "country": "ABD",
-    "countryCode": "US",
-    "region": "north_america",
-    "league": "MLS",
-    "leagueKey": "mls",
-    "founded": 1995,
-    "stadium": "Toyota Stadium",
-    "capacity": 19096,
-    "city": "Frisco",
-    "lat": 33.1544,
-    "lng": -96.8353,
-    "aliases": [
-      "dallas"
-    ],
-    "logoPath": "/logos/fc-dallas.png"
-  },
-  {
-    "id": "houston-dynamo",
-    "name": "Houston Dynamo",
-    "country": "ABD",
-    "countryCode": "US",
-    "region": "north_america",
-    "league": "MLS",
-    "leagueKey": "mls",
-    "founded": 2005,
-    "stadium": "Shell Energy Stadium",
-    "capacity": 20656,
-    "city": "Houston",
-    "lat": 29.7522,
-    "lng": -95.3522,
-    "aliases": [
-      "houston"
-    ],
-    "logoPath": "/logos/houston-dynamo.png"
   },
   {
     "id": "inter-miami",
@@ -5340,63 +4379,6 @@ export const CLUBS: readonly Club[] = [
     "logoPath": "/logos/lafc.png"
   },
   {
-    "id": "minnesota-united",
-    "name": "Minnesota United",
-    "country": "ABD",
-    "countryCode": "US",
-    "region": "north_america",
-    "league": "MLS",
-    "leagueKey": "mls",
-    "founded": 2010,
-    "stadium": "Allianz Field",
-    "capacity": 19400,
-    "city": "Saint Paul",
-    "lat": 44.9528,
-    "lng": -93.165,
-    "aliases": [
-      "minnesota"
-    ],
-    "logoPath": "/logos/minnesota-united.png"
-  },
-  {
-    "id": "nashville-sc",
-    "name": "Nashville SC",
-    "country": "ABD",
-    "countryCode": "US",
-    "region": "north_america",
-    "league": "MLS",
-    "leagueKey": "mls",
-    "founded": 2017,
-    "stadium": "Geodis Park",
-    "capacity": 30000,
-    "city": "Nashville",
-    "lat": 36.1302,
-    "lng": -86.7655,
-    "aliases": [
-      "nashville"
-    ],
-    "logoPath": "/logos/nashville-sc.png"
-  },
-  {
-    "id": "new-england-rev",
-    "name": "New England Revolution",
-    "country": "ABD",
-    "countryCode": "US",
-    "region": "north_america",
-    "league": "MLS",
-    "leagueKey": "mls",
-    "founded": 1995,
-    "stadium": "Gillette Stadium",
-    "capacity": 20000,
-    "city": "Foxborough",
-    "lat": 42.0909,
-    "lng": -71.2643,
-    "aliases": [
-      "new england"
-    ],
-    "logoPath": "/logos/new-england-rev.png"
-  },
-  {
     "id": "nycfc",
     "name": "New York City FC",
     "country": "ABD",
@@ -5416,139 +4398,6 @@ export const CLUBS: readonly Club[] = [
     "logoPath": "/logos/nycfc.png"
   },
   {
-    "id": "orlando-city",
-    "name": "Orlando City",
-    "country": "ABD",
-    "countryCode": "US",
-    "region": "north_america",
-    "league": "MLS",
-    "leagueKey": "mls",
-    "founded": 2010,
-    "stadium": "Inter&Co Stadium",
-    "capacity": 25500,
-    "city": "Orlando",
-    "lat": 28.5411,
-    "lng": -81.3894,
-    "aliases": [
-      "orlando"
-    ],
-    "logoPath": "/logos/orlando-city.png"
-  },
-  {
-    "id": "philadelphia-union",
-    "name": "Philadelphia Union",
-    "country": "ABD",
-    "countryCode": "US",
-    "region": "north_america",
-    "league": "MLS",
-    "leagueKey": "mls",
-    "founded": 2008,
-    "stadium": "Subaru Park",
-    "capacity": 18500,
-    "city": "Chester",
-    "lat": 39.8328,
-    "lng": -75.3789,
-    "aliases": [
-      "philadelphia"
-    ],
-    "logoPath": "/logos/philadelphia-union.png"
-  },
-  {
-    "id": "portland-timbers",
-    "name": "Portland Timbers",
-    "country": "ABD",
-    "countryCode": "US",
-    "region": "north_america",
-    "league": "MLS",
-    "leagueKey": "mls",
-    "founded": 2009,
-    "stadium": "Providence Park",
-    "capacity": 25218,
-    "city": "Portland",
-    "lat": 45.5214,
-    "lng": -122.6917,
-    "aliases": [
-      "portland"
-    ],
-    "logoPath": "/logos/portland-timbers.png"
-  },
-  {
-    "id": "real-salt-lake",
-    "name": "Real Salt Lake",
-    "country": "ABD",
-    "countryCode": "US",
-    "region": "north_america",
-    "league": "MLS",
-    "leagueKey": "mls",
-    "founded": 2004,
-    "stadium": "America First Field",
-    "capacity": 20213,
-    "city": "Sandy",
-    "lat": 40.5829,
-    "lng": -111.8934,
-    "aliases": [
-      "rsl"
-    ],
-    "logoPath": "/logos/real-salt-lake.png"
-  },
-  {
-    "id": "ny-red-bulls",
-    "name": "New York Red Bulls",
-    "country": "ABD",
-    "countryCode": "US",
-    "region": "north_america",
-    "league": "MLS",
-    "leagueKey": "mls",
-    "founded": 1994,
-    "stadium": "Sports Illustrated Stadium",
-    "capacity": 25000,
-    "city": "Harrison",
-    "lat": 40.7367,
-    "lng": -74.1503,
-    "aliases": [
-      "red bull ny"
-    ],
-    "logoPath": "/logos/ny-red-bulls.png"
-  },
-  {
-    "id": "san-diego-fc",
-    "name": "San Diego FC",
-    "country": "ABD",
-    "countryCode": "US",
-    "region": "north_america",
-    "league": "MLS",
-    "leagueKey": "mls",
-    "founded": 2023,
-    "stadium": "Snapdragon Stadium",
-    "capacity": 35000,
-    "city": "San Diego",
-    "lat": 32.7844,
-    "lng": -117.1228,
-    "aliases": [
-      "san diego"
-    ],
-    "logoPath": "/logos/san-diego-fc.png"
-  },
-  {
-    "id": "san-jose-earthquakes",
-    "name": "San Jose Earthquakes",
-    "country": "ABD",
-    "countryCode": "US",
-    "region": "north_america",
-    "league": "MLS",
-    "leagueKey": "mls",
-    "founded": 1994,
-    "stadium": "PayPal Park",
-    "capacity": 18000,
-    "city": "San Jose",
-    "lat": 37.3514,
-    "lng": -121.925,
-    "aliases": [
-      "san jose"
-    ],
-    "logoPath": "/logos/san-jose-earthquakes.png"
-  },
-  {
     "id": "seattle-sounders",
     "name": "Seattle Sounders",
     "country": "ABD",
@@ -5566,82 +4415,6 @@ export const CLUBS: readonly Club[] = [
       "seattle"
     ],
     "logoPath": "/logos/seattle-sounders.png"
-  },
-  {
-    "id": "sporting-kc",
-    "name": "Sporting Kansas City",
-    "country": "ABD",
-    "countryCode": "US",
-    "region": "north_america",
-    "league": "MLS",
-    "leagueKey": "mls",
-    "founded": 1995,
-    "stadium": "Children's Mercy Park",
-    "capacity": 18467,
-    "city": "Kansas City",
-    "lat": 39.1216,
-    "lng": -94.8231,
-    "aliases": [
-      "kansas city"
-    ],
-    "logoPath": "/logos/sporting-kc.png"
-  },
-  {
-    "id": "st-louis-city",
-    "name": "St. Louis CITY SC",
-    "country": "ABD",
-    "countryCode": "US",
-    "region": "north_america",
-    "league": "MLS",
-    "leagueKey": "mls",
-    "founded": 2019,
-    "stadium": "Energizer Park",
-    "capacity": 22423,
-    "city": "St. Louis",
-    "lat": 38.6311,
-    "lng": -90.2108,
-    "aliases": [
-      "st louis"
-    ],
-    "logoPath": "/logos/st-louis-city.png"
-  },
-  {
-    "id": "toronto-fc",
-    "name": "Toronto FC",
-    "country": "Kanada",
-    "countryCode": "CA",
-    "region": "north_america",
-    "league": "MLS",
-    "leagueKey": "mls",
-    "founded": 2005,
-    "stadium": "BMO Field",
-    "capacity": 28351,
-    "city": "Toronto",
-    "lat": 43.6332,
-    "lng": -79.4186,
-    "aliases": [
-      "toronto"
-    ],
-    "logoPath": "/logos/toronto-fc.png"
-  },
-  {
-    "id": "vancouver-whitecaps",
-    "name": "Vancouver Whitecaps",
-    "country": "Kanada",
-    "countryCode": "CA",
-    "region": "north_america",
-    "league": "MLS",
-    "leagueKey": "mls",
-    "founded": 2009,
-    "stadium": "BC Place",
-    "capacity": 22120,
-    "city": "Vancouver",
-    "lat": 49.2768,
-    "lng": -123.112,
-    "aliases": [
-      "vancouver"
-    ],
-    "logoPath": "/logos/vancouver-whitecaps.png"
   },
   {
     "id": "qarabag",
@@ -5722,63 +4495,6 @@ export const CLUBS: readonly Club[] = [
     "logoPath": "/logos/club-america.png"
   },
   {
-    "id": "atlante",
-    "name": "Atlante",
-    "country": "Meksika",
-    "countryCode": "MX",
-    "region": "north_america",
-    "league": "Liga MX",
-    "leagueKey": "world",
-    "founded": 1916,
-    "stadium": "Estadio Ciudad de los Deportes",
-    "capacity": 34253,
-    "city": "Meksiko",
-    "lat": 19.3834,
-    "lng": -99.1782,
-    "aliases": [
-      "atlante"
-    ],
-    "logoPath": "/logos/atlante.png"
-  },
-  {
-    "id": "atlas",
-    "name": "Atlas",
-    "country": "Meksika",
-    "countryCode": "MX",
-    "region": "north_america",
-    "league": "Liga MX",
-    "leagueKey": "world",
-    "founded": 1916,
-    "stadium": "Estadio Jalisco",
-    "capacity": 55020,
-    "city": "Guadalajara",
-    "lat": 20.705,
-    "lng": -103.3281,
-    "aliases": [
-      "atlas fc"
-    ],
-    "logoPath": "/logos/atlas.png"
-  },
-  {
-    "id": "atletico-san-luis",
-    "name": "Atlético San Luis",
-    "country": "Meksika",
-    "countryCode": "MX",
-    "region": "north_america",
-    "league": "Liga MX",
-    "leagueKey": "world",
-    "founded": 2013,
-    "stadium": "Estadio Alfonso Lastras",
-    "capacity": 27029,
-    "city": "San Luis Potosí",
-    "lat": 22.1422,
-    "lng": -100.9522,
-    "aliases": [
-      "san luis"
-    ],
-    "logoPath": "/logos/atletico-san-luis.png"
-  },
-  {
     "id": "cruz-azul",
     "name": "Cruz Azul",
     "country": "Meksika",
@@ -5796,25 +4512,6 @@ export const CLUBS: readonly Club[] = [
       "cruz azul"
     ],
     "logoPath": "/logos/cruz-azul.png"
-  },
-  {
-    "id": "fc-juarez",
-    "name": "FC Juárez",
-    "country": "Meksika",
-    "countryCode": "MX",
-    "region": "north_america",
-    "league": "Liga MX",
-    "leagueKey": "world",
-    "founded": 2015,
-    "stadium": "Olímpico Benito Juárez",
-    "capacity": 19703,
-    "city": "Ciudad Juárez",
-    "lat": 31.7478,
-    "lng": -106.4539,
-    "aliases": [
-      "juarez"
-    ],
-    "logoPath": "/logos/fc-juarez.png"
   },
   {
     "id": "chivas",
@@ -5837,102 +4534,6 @@ export const CLUBS: readonly Club[] = [
     "logoPath": "/logos/chivas.png"
   },
   {
-    "id": "club-leon",
-    "name": "Club León",
-    "country": "Meksika",
-    "countryCode": "MX",
-    "region": "north_america",
-    "league": "Liga MX",
-    "leagueKey": "world",
-    "founded": 1944,
-    "stadium": "Estadio León",
-    "capacity": 31297,
-    "city": "León",
-    "lat": 21.1156,
-    "lng": -101.6578,
-    "aliases": [
-      "leon"
-    ],
-    "logoPath": "/logos/club-leon.png"
-  },
-  {
-    "id": "monterrey",
-    "name": "CF Monterrey",
-    "country": "Meksika",
-    "countryCode": "MX",
-    "region": "north_america",
-    "league": "Liga MX",
-    "leagueKey": "world",
-    "founded": 1945,
-    "stadium": "Estadio BBVA",
-    "capacity": 53500,
-    "city": "Monterrey",
-    "lat": 25.6691,
-    "lng": -100.2444,
-    "aliases": [
-      "rayados",
-      "monterrey"
-    ],
-    "logoPath": "/logos/monterrey.png"
-  },
-  {
-    "id": "necaxa",
-    "name": "Club Necaxa",
-    "country": "Meksika",
-    "countryCode": "MX",
-    "region": "north_america",
-    "league": "Liga MX",
-    "leagueKey": "world",
-    "founded": 1923,
-    "stadium": "Estadio Victoria",
-    "capacity": 23851,
-    "city": "Aguascalientes",
-    "lat": 21.8806,
-    "lng": -102.2761,
-    "aliases": [
-      "necaxa"
-    ],
-    "logoPath": "/logos/necaxa.png"
-  },
-  {
-    "id": "pachuca",
-    "name": "CF Pachuca",
-    "country": "Meksika",
-    "countryCode": "MX",
-    "region": "north_america",
-    "league": "Liga MX",
-    "leagueKey": "world",
-    "founded": 1901,
-    "stadium": "Estadio Hidalgo",
-    "capacity": 25922,
-    "city": "Pachuca",
-    "lat": 20.1053,
-    "lng": -98.7561,
-    "aliases": [
-      "pachuca"
-    ],
-    "logoPath": "/logos/pachuca.png"
-  },
-  {
-    "id": "puebla",
-    "name": "Club Puebla",
-    "country": "Meksika",
-    "countryCode": "MX",
-    "region": "north_america",
-    "league": "Liga MX",
-    "leagueKey": "world",
-    "founded": 1944,
-    "stadium": "Estadio Cuauhtémoc",
-    "capacity": 47417,
-    "city": "Puebla",
-    "lat": 19.0781,
-    "lng": -98.1644,
-    "aliases": [
-      "puebla"
-    ],
-    "logoPath": "/logos/puebla.png"
-  },
-  {
     "id": "pumas-unam",
     "name": "Pumas UNAM",
     "country": "Meksika",
@@ -5952,44 +4553,6 @@ export const CLUBS: readonly Club[] = [
     "logoPath": "/logos/pumas-unam.png"
   },
   {
-    "id": "queretaro",
-    "name": "Querétaro FC",
-    "country": "Meksika",
-    "countryCode": "MX",
-    "region": "north_america",
-    "league": "Liga MX",
-    "leagueKey": "world",
-    "founded": 1950,
-    "stadium": "Estadio Corregidora",
-    "capacity": 34107,
-    "city": "Querétaro",
-    "lat": 20.5775,
-    "lng": -100.3661,
-    "aliases": [
-      "queretaro"
-    ],
-    "logoPath": "/logos/queretaro.png"
-  },
-  {
-    "id": "santos-laguna",
-    "name": "Santos Laguna",
-    "country": "Meksika",
-    "countryCode": "MX",
-    "region": "north_america",
-    "league": "Liga MX",
-    "leagueKey": "world",
-    "founded": 1983,
-    "stadium": "Estadio Corona",
-    "capacity": 29101,
-    "city": "Torreón",
-    "lat": 25.6286,
-    "lng": -103.3803,
-    "aliases": [
-      "santos laguna"
-    ],
-    "logoPath": "/logos/santos-laguna.png"
-  },
-  {
     "id": "tigres-uanl",
     "name": "Tigres UANL",
     "country": "Meksika",
@@ -6007,44 +4570,6 @@ export const CLUBS: readonly Club[] = [
       "tigres"
     ],
     "logoPath": "/logos/tigres-uanl.png"
-  },
-  {
-    "id": "tijuana",
-    "name": "Club Tijuana",
-    "country": "Meksika",
-    "countryCode": "MX",
-    "region": "north_america",
-    "league": "Liga MX",
-    "leagueKey": "world",
-    "founded": 2007,
-    "stadium": "Estadio Caliente",
-    "capacity": 27333,
-    "city": "Tijuana",
-    "lat": 32.5061,
-    "lng": -116.9936,
-    "aliases": [
-      "xolos"
-    ],
-    "logoPath": "/logos/tijuana.png"
-  },
-  {
-    "id": "toluca",
-    "name": "Deportivo Toluca",
-    "country": "Meksika",
-    "countryCode": "MX",
-    "region": "north_america",
-    "league": "Liga MX",
-    "leagueKey": "world",
-    "founded": 1917,
-    "stadium": "Estadio Nemesio Díez",
-    "capacity": 27273,
-    "city": "Toluca",
-    "lat": 19.2875,
-    "lng": -99.6669,
-    "aliases": [
-      "toluca"
-    ],
-    "logoPath": "/logos/toluca.png"
   },
   {
     "id": "al-hilal",

@@ -130,10 +130,16 @@ describe("Arma core quiz engine, geo telemetry & world datasets", () => {
     assert.equal(formatCapacityCompact(35000), "35k");
   });
 
-  it("verifies all 300+ world clubs have valid metadata and verified local PNG logos", () => {
-    assert.ok(CLUBS.length >= 300, `Expected >= 300 clubs, got ${CLUBS.length}`);
+  it("verifies all 245 world clubs have valid metadata, Americas top-5 limits, and verified local PNG logos", () => {
+    assert.equal(CLUBS.length, 245, `Expected 245 clubs, got ${CLUBS.length}`);
+    assert.equal(CLUBS.filter((c) => c.leagueKey === "brazil").length, 5);
+    assert.equal(CLUBS.filter((c) => c.leagueKey === "argentina").length, 5);
+    assert.equal(CLUBS.filter((c) => c.countryCode === "MX").length, 5);
+    assert.equal(CLUBS.filter((c) => c.leagueKey === "mls").length, 5);
+
     const ids = new Set<string>();
     const publicDir = path.resolve(process.cwd(), "public");
+    let zoomVariantCount = 0;
 
     for (const club of CLUBS) {
       assert.ok(!ids.has(club.id), `Duplicate club id: ${club.id}`);
@@ -148,7 +154,18 @@ describe("Arma core quiz engine, geo telemetry & world datasets", () => {
       const buf = fs.readFileSync(logoFile);
       assert.ok(buf.length > 2000, `Logo file too small: ${logoFile}`);
       assert.equal(buf.subarray(0, 4).toString("hex"), "89504e47", `Invalid PNG header: ${logoFile}`);
+
+      if (club.zoomLogoPath) {
+        zoomVariantCount++;
+        const zoomFile = path.join(publicDir, club.zoomLogoPath.replace(/^\//, ""));
+        assert.ok(fs.existsSync(zoomFile), `Missing Zoom-Out logo file: ${zoomFile}`);
+        const zbuf = fs.readFileSync(zoomFile);
+        assert.ok(zbuf.length > 2000, `Zoom-Out logo too small: ${zoomFile}`);
+        assert.equal(zbuf.subarray(0, 4).toString("hex"), "89504e47", `Invalid PNG header: ${zoomFile}`);
+      }
     }
+
+    assert.equal(zoomVariantCount, 9, `Expected 9 verified text-free Zoom-Out logos, got ${zoomVariantCount}`);
   });
 
   it("verifies all footballer portraits exist locally with valid image headers", () => {

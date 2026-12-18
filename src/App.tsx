@@ -605,6 +605,7 @@ export function App() {
                   <OpticalCrestVault
                     mediaKey={targetClub.id}
                     imagePath={targetClub.logoPath}
+                    zoomImagePath={targetClub.zoomLogoPath}
                     revealedLabel={`${targetClub.name} orijinal kulüp arması`}
                     mediaType="logo"
                     revealMode={revealMode}

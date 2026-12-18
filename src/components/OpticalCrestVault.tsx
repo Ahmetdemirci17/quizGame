@@ -77,6 +77,7 @@ function detectTightBounds(img: HTMLImageElement, mediaType: "logo" | "portrait"
 interface OpticalCrestVaultProps {
   mediaKey: string;
   imagePath: string;
+  zoomImagePath?: string;
   revealedLabel: string;
   mediaType?: "logo" | "portrait";
   revealMode: RevealMode;
@@ -104,7 +105,9 @@ const MODE_OPTIONS: ReadonlyArray<{
 ];
 
 export function OpticalCrestVault({
+  mediaKey,
   imagePath,
+  zoomImagePath,
   revealedLabel,
   mediaType = "logo",
   revealMode,
@@ -128,6 +131,8 @@ export function OpticalCrestVault({
   const prevZoomStateRef = useRef<{ key: string; radius: number } | null>(null);
 
   const isRevealed = roundStatus !== "playing";
+  const effectiveImagePath =
+    !isRevealed && revealMode === "zoom" && zoomImagePath ? zoomImagePath : imagePath;
   const clampedFocus = Math.min(Math.max(focusLevel, 1), MAX_ATTEMPTS);
   const remaining = Math.max(0, MAX_ATTEMPTS - attemptsUsed);
   const currentPotential = getPotentialPoints(attemptsUsed);
@@ -151,11 +156,11 @@ export function OpticalCrestVault({
       boundsRef.current = null;
       setImgLoaded(false);
     };
-    img.src = imagePath;
+    img.src = effectiveImagePath;
     return () => {
       cancelled = true;
     };
-  }, [imagePath, mediaType]);
+  }, [effectiveImagePath, mediaType]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -378,7 +383,7 @@ export function OpticalCrestVault({
       ctx.stroke();
     };
 
-    const stateKey = `${imagePath}:${mediaType}`;
+    const stateKey = `${mediaKey}:${mediaType}`;
     const prev = prevZoomStateRef.current;
     const prefersReducedMotion =
       typeof window !== "undefined" &&
@@ -415,7 +420,8 @@ export function OpticalCrestVault({
     prevZoomStateRef.current = { key: stateKey, radius: targetRadius };
   }, [
     imgLoaded,
-    imagePath,
+    mediaKey,
+    effectiveImagePath,
     isRevealed,
     revealMode,
     clampedFocus,

@@ -10,7 +10,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Tests](https://img.shields.io/badge/Tests-8%2F8_Passing-22C55E?style=flat-square)](#testler-ve-do%C4%9Frulama)
 
-*323 dünya kulübü · 20 ülke · 64 yıldız futbolcu · Piksel & Çember Halkalı Zoom-Out modları*
+*245 dünya kulübü · 19 ülke · 64 yıldız futbolcu · Piksel & Çember Halkalı Zoom-Out modları*
 
 </div>
 
@@ -39,7 +39,7 @@
 
 | # | Oyun | Durum | Açıklama |
 | :-: | :--- | :---: | :--- |
-| 1 | **Arma Bilmece** | Oynanabilir | 20 ülkeden **323 birinci lig kulübünün** armasını 5 hakta bul. Ülke, kuruluş yılı, stadyum kapasitesi, pusula yönü ve Haversine km mesafesi ipuçlarıyla hedefe yaklaş. |
+| 1 | **Arma Bilmece** | Oynanabilir | 19 ülkeden **245 kulübün** armasını 5 hakta bul. Ülke, kuruluş yılı, stadyum kapasitesi, pusula yönü ve Haversine km mesafesi ipuçlarıyla hedefe yaklaş. |
 | 2 | **Futbolcu Bilmece** | Oynanabilir | **64 dünya ve Süper Lig yıldızını** yüz portresinden 5 hakta tanı. Ülke, mevki, yaş, boy (cm), lig ve kulüp ipuçlarıyla çıkarım yap. |
 | 3 | **Stadyum Bilmece** | Yakında gelecek | Tribün detayları ve mimari kesitlerden ikonik stadyumları tahmin et. |
 | 4 | **Transfer Zinciri** | Yakında gelecek | Kariyer kulüp kronolojisinden gizli futbolcuyu adım adım çöz. |
@@ -52,7 +52,7 @@
 
 ### İki Farklı Görsel Gizleme Modu (Sol Panelden Anında Geçiş)
 - **Piksel Modu:** HTML5 `<canvas>` üzerinde `240×240` kaynaktan gerçek **alan ortalamalı (box-filter)** pikselizasyon. Logolar için `5×5 → 8×8 → 12×12 → 17×17 → 24×24`, futbolcu portreleri için `6×6 → 9×9 → 13×13 → 19×19 → 28×28` kademelerinde boyut sıçraması olmadan netleşir.
-- **Zoom-Out (Çember Halkaları):** Çemberin yalnızca tam ortası (`%22` yarıçap) görünür; her tahmin veya netleştirme adımında dışa doğru yeni halkalar (`%22 → %38 → %54 → %71 → %86 → %100`) akıcı geçişle açılır.
+- **Zoom-Out (Çember Halkaları):** Çemberin yalnızca tam ortası (`%22` yarıçap) görünür; her tahmin veya netleştirme adımında dışa doğru yeni halkalar (`%22 → %38 → %54 → %71 → %86 → %100`) akıcı geçişle açılır. Seçili büyük kulüplerde (`public/logos-zoom/`) Zoom-Out oynanışı sırasında yazısız arma varyantı kullanılır; tur sonunda orijinal arma gösterilir.
 
 ### Puanlama ve Oyun Akışı
 Her turda **5 hak** bulunur; erken tahmin yüksek puan kazandırır:
@@ -70,7 +70,7 @@ Her turda **5 hak** bulunur; erken tahmin yüksek puan kazandırır:
 
 ## Veri ve Lig Kapsamı
 
-Tüm **323 kulüp arması** (`public/logos/*.png`) ve **64 futbolcu portresi** (`public/players/*.jpg|png`) yerel olarak doğrulanmış dosyalardır; harici CDN kesintisi veya CORS hatası olmadan çalışır.
+Tüm **245 kulüp arması** (`public/logos/*.png`), **9 yazısız Zoom-Out varyantı** (`public/logos-zoom/*.png`) ve **64 futbolcu portresi** (`public/players/*.jpg|png`) yerel olarak doğrulanmış dosyalardır; harici CDN kesintisi veya CORS hatası olmadan çalışır.
 
 | Bölge / Lig | Kulüp Sayısı |
 | :--- | :---: |
@@ -80,13 +80,13 @@ Tüm **323 kulüp arması** (`public/logos/*.png`) ve **64 futbolcu portresi** (
 | İtalya — Serie A | 20 |
 | Almanya — Bundesliga | 19 |
 | Fransa — Ligue 1 | 18 |
-| Brezilya — Brasileirão Série A | 20 |
-| Arjantin — Liga Profesional | 30 |
-| ABD & Kanada — MLS | 30 |
-| Meksika — Liga MX | 18 |
+| Brezilya — Brasileirão (En Büyük 5) | 5 |
+| Arjantin — Liga Profesional (En Büyük 5) | 5 |
+| ABD — MLS (En Büyük 5) | 5 |
+| Meksika — Liga MX (En Büyük 5) | 5 |
 | Hollanda, Portekiz, Belçika (Eredivisie · Primeira Liga · Pro League) | 54 |
 | Yunanistan, İskoçya, Suudi Arabistan, Azerbaycan & Avrupa Devleri | 43 |
-| **Toplam Kulüp Havuzu** | **323** |
+| **Toplam Kulüp Havuzu** | **245** |
 
 ---
 
@@ -111,7 +111,7 @@ Uygulama varsayılan olarak `http://localhost:5173` adresinde açılır.
 
 ```bash
 npm run dev        # Geliştirme sunucusunu başlatır (Vite HMR)
-npm test           # Birim testleri + 323 logo / 64 portre bütünlük kontrolü
+npm test           # Birim testleri + 245 logo / 9 Zoom-Out logo / 64 portre bütünlük kontrolü
 npm run typecheck  # TypeScript tip kontrolü (tsc --noEmit)
 npm run build      # Üretim derlemesi (tsc -b && vite build)
 npm run preview    # Üretim derlemesini yerel önizler
@@ -125,7 +125,8 @@ npm run preview    # Üretim derlemesini yerel önizler
 quizGame/
 ├── docs/screenshots/          # README önizleme ekran görüntüleri
 ├── public/
-│   ├── logos/                 # 323 doğrulanmış 500×500 şeffaf PNG kulüp arması
+│   ├── logos/                 # 245 doğrulanmış 500×500 şeffaf PNG kulüp arması
+│   ├── logos-zoom/            # Zoom-Out modu için yazısız şeffaf PNG kulüp armaları
 │   ├── players/               # 64 doğrulanmış futbolcu portresi
 │   └── favicon.svg
 ├── src/
@@ -143,7 +144,7 @@ quizGame/
 │   │   ├── HowToPlayDialog.tsx       # Nasıl oynanır rehberi
 │   │   └── ui/                       # shadcn/ui (Radix) bileşenleri
 │   ├── data/
-│   │   ├── clubs.ts                  # 323 kulüp metaverisi (koordinat, kuruluş, kapasite)
+│   │   ├── clubs.ts                  # 245 kulüp metaverisi (koordinat, kuruluş, kapasite)
 │   │   └── players.ts                # 64 futbolcu metaverisi (ülke, mevki, yaş, boy, lig, kulüp)
 │   └── lib/
 │       ├── geo.ts                    # Haversine mesafe, pusula yönü, puanlama, isim araması
