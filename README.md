@@ -12,6 +12,8 @@
 
 *254 dünya kulübü · 19 ülke · 64 yıldız futbolcu · 48 Kariyer Zinciri · Piksel & Çember Halkalı Zoom-Out modları*
 
+[Ekran Görüntüleri](#-ekran-görüntüleri) · [Oyun Koleksiyonu](#-oyun-koleksiyonu) · [Özellikler](#-öne-çıkan-özellikler) · [Kurulum](#-kurulum-ve-çalıştırma) · [Mimari](#-proje-mimarisi)
+
 </div>
 
 ---
@@ -22,14 +24,15 @@
 ![Arma Ana Sayfa](docs/screenshots/home.png)
 
 <details open>
-<summary><b>Oyun İçi Görünümler (Piksel, Zoom-Out & Futbolcu Bilmece)</b></summary>
+<summary><b>Oyun İçi Görünümler (Arma Piksel, Zoom-Out, Futbolcu Bilmece & Kariyer Zinciri)</b></summary>
 
-| Arma Bilmece — Piksel Modu (`8×8` Alan Ortalamalı) | Arma Bilmece — Zoom-Out (`Çember Halkaları`) |
+| Arma Bilmece — Piksel Modu | Arma Bilmece — Zoom-Out Modu |
 | :---: | :---: |
 | ![Arma Bilmece Piksel Modu](docs/screenshots/arma-piksel.png) | ![Arma Bilmece Zoom-Out Modu](docs/screenshots/arma-zoom-out.png) |
 
-**Futbolcu Bilmece — 7 Sütunlu Çıkarım Tablosu**
-![Futbolcu Bilmece](docs/screenshots/futbolcu-bilmece.png)
+| Futbolcu Bilmece — 7 Sütunlu Çıkarım | Kariyer Zinciri — Transfer Kronolojisi |
+| :---: | :---: |
+| ![Futbolcu Bilmece](docs/screenshots/futbolcu-bilmece.png) | ![Kariyer Zinciri](docs/screenshots/kariyer-zinciri.png) |
 
 </details>
 
@@ -70,7 +73,7 @@ Her turda **5 hak** bulunur; erken tahmin yüksek puan kazandırır:
 
 ## Veri ve Lig Kapsamı
 
-Tüm **254 kulüp arması** (`public/logos/*.png`), **9 yazısız Zoom-Out varyantı** (`public/logos-zoom/*.png`) ve **64 futbolcu portresi** (`public/players/*.jpg|png`) yerel olarak doğrulanmış dosyalardır; harici CDN kesintisi veya CORS hatası olmadan çalışır.
+Tüm **254 kulüp arması** (`public/logos/*.png`), **211 yazısız Zoom-Out varyantı** (`public/logos-zoom/*.png`) ve **64 futbolcu portresi** (`public/players/*.jpg|png`) yerel olarak doğrulanmış dosyalardır; harici CDN kesintisi veya CORS hatası olmadan çalışır.
 
 | Bölge / Lig | Kulüp Sayısı |
 | :--- | :---: |
@@ -112,7 +115,7 @@ Uygulama varsayılan olarak `http://localhost:5173` adresinde açılır.
 
 ```bash
 npm run dev        # Geliştirme sunucusunu başlatır (Vite HMR)
-npm test           # Birim testleri + 254 logo / 9 Zoom-Out logo / 64 portre bütünlük kontrolü
+npm test           # Birim testleri + 254 logo / 211 Zoom-Out logo / 64 portre bütünlük kontrolü
 npm run typecheck  # TypeScript tip kontrolü (tsc --noEmit)
 npm run build      # Üretim derlemesi (tsc -b && vite build)
 npm run preview    # Üretim derlemesini yerel önizler
@@ -176,7 +179,7 @@ Test paketi (`npm test`) ek bir test çatısı gerektirmeden Node 22 yerel TypeS
 - Türkçe karakter normalizasyonu (`İ/ı/ş/ğ/ü/ö/ç`) ve yalnızca isim eşleşmesi (ülke/takım/lig sorgularının `0` sonuç döndürmesi)
 - Haversine mesafe ve pusula yön açısı hesaplamaları
 - Kulüp ve futbolcu çıkarım motoru (`leagueStatus` / `clubStatus` dahil)
-- 323 kulüp PNG başlığı ve 64 futbolcu portre dosya bütünlüğü
+- 254 kulüp PNG başlığı, 211 Zoom-Out varyantı ve 64 futbolcu portre dosya bütünlüğü
 
 ---
 
