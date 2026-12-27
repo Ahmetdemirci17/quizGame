@@ -1,13 +1,13 @@
-export interface CareerStop {
-  clubName: string;
-  clubId?: string;
-  years: string;
-  loan?: boolean;
-  monogram?: string;
-  tint?: string;
-}
+import { PLAYERS } from "./players.ts";
+import { EUROPE_ACTIVE_CAREER_PLAYERS } from "./careerRoster/europeActive.ts";
+import { GLOBAL_BRIDGE_CAREER_PLAYERS } from "./careerRoster/globalBridges.ts";
+import { LEGEND_CAREER_PLAYERS } from "./careerRoster/legends.ts";
+import { SUPER_LIG_CAREER_PLAYERS } from "./careerRoster/superLig.ts";
+import type { CareerPlayer, CareerStop } from "./careerRoster/types.ts";
 
-export const CAREER_PATHS: Readonly<Record<string, readonly CareerStop[]>> = {
+export type { CareerPlayer, CareerStop };
+
+const BASE_PORTRAIT_CAREER_PATHS: Readonly<Record<string, readonly CareerStop[]>> = {
   "lionel-messi": [
     { clubName: "Barcelona", clubId: "barcelona", years: "2004–2021" },
     { clubName: "Paris Saint-Germain", clubId: "psg", years: "2021–2023" },
@@ -161,7 +161,7 @@ export const CAREER_PATHS: Readonly<Record<string, readonly CareerStop[]>> = {
     { clubName: "Arsenal", clubId: "arsenal", years: "2025–" },
   ],
   "joshua-kimmich": [
-    { clubName: "VfB Stuttgart (Altyapı)", clubId: "vfb-stuttgart", years: "2007–2013" },
+    { clubName: "VfB Stuttgart (Altyapı)", clubId: "vfb-stuttgart", years: "2007–2013", youth: true },
     { clubName: "RB Leipzig", clubId: "rb-leipzig", years: "2013–2015" },
     { clubName: "Bayern Münih", clubId: "bayern-munich", years: "2015–" },
   ],
@@ -208,7 +208,7 @@ export const CAREER_PATHS: Readonly<Record<string, readonly CareerStop[]>> = {
     { clubName: "Liverpool", clubId: "liverpool", years: "2025–" },
   ],
   "arda-guler": [
-    { clubName: "Gençlerbirliği (Altyapı)", clubId: "genclerbirligi", years: "2014–2019" },
+    { clubName: "Gençlerbirliği (Altyapı)", clubId: "genclerbirligi", years: "2014–2019", youth: true },
     { clubName: "Fenerbahçe", clubId: "fenerbahce", years: "2021–2023" },
     { clubName: "Real Madrid", clubId: "real-madrid", years: "2023–" },
   ],
@@ -303,3 +303,30 @@ export const CAREER_PATHS: Readonly<Record<string, readonly CareerStop[]>> = {
     { clubName: "Beşiktaş", clubId: "besiktas", years: "2024–" },
   ],
 };
+
+const BASE_PORTRAIT_CAREER_PLAYERS: readonly CareerPlayer[] = PLAYERS.filter((player) =>
+  Boolean(BASE_PORTRAIT_CAREER_PATHS[player.id]?.length),
+).map((player) => ({
+  ...player,
+  isRetired: false,
+  stops: BASE_PORTRAIT_CAREER_PATHS[player.id],
+}));
+
+/**
+ * Full curated pool of active stars and retired legends covering all Top 100 world clubs.
+ */
+export const CAREER_ROSTER: readonly CareerPlayer[] = [
+  ...BASE_PORTRAIT_CAREER_PLAYERS,
+  ...EUROPE_ACTIVE_CAREER_PLAYERS,
+  ...LEGEND_CAREER_PLAYERS,
+  ...SUPER_LIG_CAREER_PLAYERS,
+  ...GLOBAL_BRIDGE_CAREER_PLAYERS,
+];
+
+/**
+ * Lookup map of chronological career stops by footballer ID.
+ */
+export const CAREER_PATHS: Readonly<Record<string, readonly CareerStop[]>> = Object.fromEntries(
+  CAREER_ROSTER.map((player) => [player.id, player.stops]),
+);
+

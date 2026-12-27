@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Check, Copy, RotateCcw, Trophy } from "lucide-react";
 import type { CompletedRound } from "@/components/RoundRail";
 import { CountryFlag } from "@/components/CountryFlag";
+import { PlayerAvatar } from "@/components/PlayerAvatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,7 +13,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { formatNumberTR, SCORE_BY_ATTEMPT, TOTAL_ROUNDS } from "@/lib/geo";
-import { cn } from "@/lib/utils";
 
 interface GameSummaryDialogProps {
   open: boolean;
@@ -135,18 +135,17 @@ export function GameSummaryDialog({
                 <span className="w-5 font-mono-num text-xs text-muted-foreground">
                   {item.roundIndex + 1}.
                 </span>
-                <img
-                  src={item.imagePath}
-                  alt=""
-                  width={28}
-                  height={28}
-                  className={cn(
-                    "h-7 w-7 shrink-0",
-                    item.isPortrait
-                      ? "rounded-full object-cover object-top"
-                      : "object-contain",
-                  )}
-                />
+                {item.isPortrait ? (
+                  <PlayerAvatar name={item.title} photoPath={item.imagePath} size="sm" />
+                ) : item.imagePath ? (
+                  <img
+                    src={item.imagePath}
+                    alt=""
+                    width={28}
+                    height={28}
+                    className="h-7 w-7 shrink-0 object-contain"
+                  />
+                ) : null}
                 <CountryFlag code={item.countryCode} className="h-3.5 w-5" />
                 <div className="min-w-0">
                   <p className="truncate font-semibold text-foreground">{item.title}</p>

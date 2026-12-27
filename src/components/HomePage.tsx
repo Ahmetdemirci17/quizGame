@@ -3,14 +3,18 @@ import {
   ArrowRight,
   Building2,
   CircleDot,
+  Flame,
   Grid2x2,
   Shirt,
-  Timer,
   Trophy,
+  Users,
+  X,
 } from "lucide-react";
 import { CLUBS } from "@/data/clubs";
 import { PLAYERS } from "@/data/players";
+import { TOP_100_CLUB_IDS } from "@/data/topClubs";
 import { CAREER_PLAYERS } from "@/lib/careerGame";
+import { PLAYABLE_COMMON_CLUBS } from "@/lib/commonPlayerGame";
 import { formatNumberTR } from "@/lib/geo";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -20,7 +24,8 @@ interface HomePageProps {
   clubBestScore: number;
   playerBestScore: number;
   careerBestScore: number;
-  onSelectGame: (game: "logo-quiz" | "player-quiz" | "career-chain") => void;
+  commonBestStreak: number;
+  onSelectGame: (game: "logo-quiz" | "player-quiz" | "career-chain" | "common-player") => void;
 }
 
 const SHOWCASE_CLUB_IDS = [
@@ -50,22 +55,16 @@ const UPCOMING_GAMES = [
     tag: "Tasarım & Sezon",
     icon: Shirt,
   },
-  {
-    id: "trivia-duel",
-    title: "Bilgi Düellosu",
-    description:
-      "Zamana karşı tek kişilik serilerde futbol tarihi, rekorlar ve istatistiklerle yarış.",
-    tag: "Hız & Seri",
-    icon: Timer,
-  },
 ] as const;
 
 const CAREER_PREVIEW_IDS = ["sporting-cp", "manchester-united", "real-madrid"] as const;
+const COMMON_PREVIEW_IDS = ["real-madrid", "juventus"] as const;
 
 export function HomePage({
   clubBestScore,
   playerBestScore,
   careerBestScore,
+  commonBestStreak,
   onSelectGame,
 }: HomePageProps) {
   const showcaseClubs = SHOWCASE_CLUB_IDS.map((id) =>
@@ -73,6 +72,10 @@ export function HomePage({
   ).filter((c): c is NonNullable<typeof c> => Boolean(c));
 
   const careerPreviewClubs = CAREER_PREVIEW_IDS.map((id) =>
+    CLUBS.find((c) => c.id === id),
+  ).filter((c): c is NonNullable<typeof c> => Boolean(c));
+
+  const commonPreviewClubs = COMMON_PREVIEW_IDS.map((id) =>
     CLUBS.find((c) => c.id === id),
   ).filter((c): c is NonNullable<typeof c> => Boolean(c));
 
@@ -89,7 +92,7 @@ export function HomePage({
         <div className="inline-flex items-center gap-2 rounded-full bg-card px-4 py-1.5 text-xs font-medium text-muted-foreground shadow-xs border border-border/70">
           <span className="h-2 w-2 rounded-full bg-status-exact" aria-hidden="true" />
           <span>
-            {CLUBS.length} kulüp · {countryCount} ülke · {PLAYERS.length} yıldız futbolcu
+            {CLUBS.length} kulüp · {countryCount} ülke · {CAREER_PLAYERS.length} kariyer futbolcusu
           </span>
         </div>
 
@@ -98,8 +101,8 @@ export function HomePage({
         </h2>
 
         <p className="mx-auto max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed">
-          Dünya 1. liglerinin kulüp armaları ve yıldız futbolcuları. Piksel ve çember
-          halkalı zoom-out modlarıyla 5 hakta doğru ismi bul, puanları topla.
+          Dünya liglerinin kulüp armaları, yüz portreleri, Top {TOP_100_CLUB_IDS.length} kariyer
+          zincirleri ve Bot&apos;a karşı tek haklı ortak oyuncu serisi.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
@@ -132,6 +135,17 @@ export function HomePage({
           >
             <ArrowLeftRight className="h-4 w-4 text-primary" aria-hidden="true" />
             <span>Kariyer Zinciri</span>
+          </Button>
+
+          <Button
+            type="button"
+            variant="outline"
+            size="lg"
+            onClick={() => onSelectGame("common-player")}
+            className="h-12 px-6 text-sm bg-card"
+          >
+            <Users className="h-4 w-4 text-primary" aria-hidden="true" />
+            <span>Ortak Oyuncu</span>
           </Button>
         </div>
 
@@ -182,7 +196,7 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 6-Card Apple Arcade-Inspired Games Grid */}
+      {/* 6-Card Apple Arcade-Inspired Games Grid (4 Playable + 2 Upcoming) */}
       <section aria-label="Oyunlar" className="space-y-5">
         <div className="flex items-end justify-between gap-4">
           <div>
@@ -190,11 +204,11 @@ export function HomePage({
               Oyunlar
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Tek kişilik, 5 haklı puan toplamalı futbol bilgi oyunları.
+              Tek kişilik futbol bilgi, kariyer çıkarımı ve hardcore seri oyunları.
             </p>
           </div>
           <span className="hidden sm:inline-block rounded-full bg-surface-well px-3 py-1 text-xs font-medium text-muted-foreground">
-            6 oyunluk koleksiyon
+            4 oynanabilir · 6 oyunluk koleksiyon
           </span>
         </div>
 
@@ -202,7 +216,6 @@ export function HomePage({
           {/* CARD 1: ARMA BİLMECE (ACTIVE) */}
           <Card className="group flex flex-col justify-between overflow-hidden p-6 transition-transform duration-200 hover:-translate-y-0.5">
             <div>
-              {/* Visual Preview Stage */}
               <div className="relative flex h-44 items-center justify-center gap-4 overflow-hidden rounded-2xl bg-surface-well p-5">
                 {showcaseClubs.slice(0, 3).map((club, idx) => (
                   <div
@@ -266,7 +279,6 @@ export function HomePage({
           {/* CARD 2: FUTBOLCU BİLMECE (ACTIVE) */}
           <Card className="group flex flex-col justify-between overflow-hidden p-6 transition-transform duration-200 hover:-translate-y-0.5">
             <div>
-              {/* Visual Preview Stage */}
               <div className="relative flex h-44 items-center justify-center gap-3 overflow-hidden rounded-2xl bg-surface-well p-5">
                 {previewPlayers.map((pl, idx) => (
                   <div
@@ -284,8 +296,8 @@ export function HomePage({
                     />
                   </div>
                 ))}
-                <Badge variant="accent" className="absolute top-3 left-3 text-[11px]">
-                  Yeni · Oynanabilir
+                <Badge variant="exact" className="absolute top-3 left-3 text-[11px]">
+                  Oynanabilir
                 </Badge>
               </div>
 
@@ -327,10 +339,9 @@ export function HomePage({
             </div>
           </Card>
 
-          {/* CARD 3: KARİYER ZİNCİRİ (ACTIVE) */}
+          {/* CARD 3: KARİYER ZİNCİRİ (ACTIVE — TOP 100 EXPANDED) */}
           <Card className="group flex flex-col justify-between overflow-hidden p-6 transition-transform duration-200 hover:-translate-y-0.5">
             <div>
-              {/* Visual Career Chain Preview Stage */}
               <div className="relative flex h-44 items-center justify-center gap-2.5 overflow-hidden rounded-2xl bg-surface-well p-5">
                 {careerPreviewClubs.map((club, idx) => (
                   <div key={club.id} className="flex items-center gap-2.5">
@@ -352,7 +363,7 @@ export function HomePage({
                   </div>
                 ))}
                 <Badge variant="accent" className="absolute top-3 left-3 text-[11px]">
-                  Yeni · Oynanabilir
+                  Top 100 · Güncellendi
                 </Badge>
               </div>
 
@@ -366,8 +377,8 @@ export function HomePage({
                   </span>
                 </div>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  Kariyerinde forma giydiği kulüplerin kronolojisinden gizli futbolcuyu 5 hakta
-                  bul; her tahminle ülke, lig ve yaş ipuçlarını değerlendir.
+                  Dünyanın en büyük 100 kulübünde oynamış efsaneleri ve aktif yıldızları kronolojik
+                  transfer geçmişinden 5 hakta bul.
                 </p>
               </div>
             </div>
@@ -394,7 +405,72 @@ export function HomePage({
             </div>
           </Card>
 
-          {/* CARDS 4–6: UPCOMING GAMES ("Yakında") */}
+          {/* CARD 4: ORTAK OYUNCU (NEW ACTIVE MODE) */}
+          <Card className="group flex flex-col justify-between overflow-hidden p-6 transition-transform duration-200 hover:-translate-y-0.5">
+            <div>
+              <div className="relative flex h-44 items-center justify-center gap-3 overflow-hidden rounded-2xl bg-surface-well p-5">
+                {commonPreviewClubs.map((club, idx) => (
+                  <div key={club.id} className="flex items-center gap-3">
+                    <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-card p-3 shadow-sm transition-transform duration-300 group-hover:scale-105">
+                      <img
+                        src={club.logoPath}
+                        alt=""
+                        width={52}
+                        height={52}
+                        className="h-13 w-13 object-contain"
+                      />
+                    </div>
+                    {idx === 0 && (
+                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-card text-primary shadow-xs">
+                        <X className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
+                      </div>
+                    )}
+                  </div>
+                ))}
+                <Badge variant="accent" className="absolute top-3 left-3 text-[11px]">
+                  Yeni · Tek Hak
+                </Badge>
+              </div>
+
+              <div className="mt-5 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-display text-xl font-bold tracking-tight text-foreground">
+                    Ortak Oyuncu
+                  </h3>
+                  <span className="font-mono-num text-xs font-medium text-muted-foreground">
+                    {PLAYABLE_COMMON_CLUBS.length} kulüp
+                  </span>
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Sen bir takım seç, Bot ortak oyunculu rastgele rakip kulübü versin. Tek hakta iki
+                  takımda da oynamış futbolcuyu bilerek seri rekorunu kır.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 flex items-center justify-between gap-3 pt-4 border-t border-border/70">
+              <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                <Flame className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                <span>
+                  En iyi seri:{" "}
+                  <strong className="font-mono-num text-foreground">
+                    {commonBestStreak}
+                  </strong>
+                </span>
+              </div>
+              <Button
+                type="button"
+                size="sm"
+                onClick={() => onSelectGame("common-player")}
+                className="px-5"
+              >
+                <span>Oyna</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Button>
+            </div>
+          </Card>
+
+          {/* CARDS 5–6: UPCOMING GAMES ("Yakında") */}
           {UPCOMING_GAMES.map((game) => {
             const Icon = game.icon;
             return (

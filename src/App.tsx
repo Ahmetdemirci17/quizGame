@@ -3,6 +3,7 @@ import {
   ArrowRight,
   CheckCircle2,
   CircleHelp,
+  Flame,
   Home,
   Infinity as InfinityIcon,
   MapPin,
@@ -31,6 +32,7 @@ import type { GameMode } from "@/lib/quizSession";
 import { BrandMark } from "@/components/BrandMark";
 import { CareerChainView } from "@/components/CareerChainView";
 import { ClubCombobox } from "@/components/ClubCombobox";
+import { CommonPlayerView } from "@/components/CommonPlayerView";
 import { CountryFlag } from "@/components/CountryFlag";
 import { DeductionTable } from "@/components/DeductionTable";
 import { GameSummaryDialog } from "@/components/GameSummaryDialog";
@@ -53,7 +55,7 @@ import {
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
-type ActivePage = "home" | "logo-quiz" | "player-quiz" | "career-chain";
+type ActivePage = "home" | "logo-quiz" | "player-quiz" | "career-chain" | "common-player";
 type PoolFilter = "all" | LeagueKey;
 
 const LEAGUE_FILTERS: ReadonlyArray<{ key: PoolFilter; label: string }> = [
@@ -96,6 +98,8 @@ const STORAGE_PLAYER_BEST = "arma_player_best_score_v1";
 const STORAGE_PLAYER_STREAK = "arma_player_best_streak_v1";
 const STORAGE_CAREER_BEST = "arma_career_best_score_v1";
 const STORAGE_CAREER_STREAK = "arma_career_best_streak_v1";
+const STORAGE_COMMON_BEST_SCORE = "arma_common_best_score_v1";
+const STORAGE_COMMON_BEST_STREAK = "arma_common_best_streak_v1";
 const STORAGE_THEME = "arma_theme_v2";
 const STORAGE_SOUND = "arma_sound_v1";
 
@@ -164,8 +168,16 @@ export function App() {
   const [careerBestStreak, setCareerBestStreak] = useState<number>(() =>
     readNumberStorage(STORAGE_CAREER_STREAK),
   );
+  const [commonBestScore, setCommonBestScore] = useState<number>(() =>
+    readNumberStorage(STORAGE_COMMON_BEST_SCORE),
+  );
+  const [commonBestStreak, setCommonBestStreak] = useState<number>(() =>
+    readNumberStorage(STORAGE_COMMON_BEST_STREAK),
+  );
   const [playerLiveScore, setPlayerLiveScore] = useState(0);
   const [careerLiveScore, setCareerLiveScore] = useState(0);
+  const [commonLiveScore, setCommonLiveScore] = useState(0);
+  const [commonLiveStreak, setCommonLiveStreak] = useState(0);
 
   const [helpOpen, setHelpOpen] = useState(false);
   const [announcement, setAnnouncement] = useState("");
@@ -238,7 +250,9 @@ export function App() {
           ? "Arma Bilmece — Kulüp Logosu Oyunu"
           : activePage === "player-quiz"
             ? "Futbolcu Bilmece — Yüzden İsim Tahmini"
-            : "Kariyer Zinciri — Transfer Geçmişinden Bul";
+            : activePage === "career-chain"
+              ? "Kariyer Zinciri — Transfer Geçmişinden Bul"
+              : "Ortak Oyuncu — İki Takım, Tek Hak";
   }, [activePage]);
 
   const targetClub = clubMetrics.target ?? poolClubs[0];
@@ -296,12 +310,24 @@ export function App() {
     writeStorage(STORAGE_CAREER_STREAK, String(st));
   }, []);
 
+  const handleCommonBestScore = useCallback((score: number) => {
+    setCommonBestScore(score);
+    writeStorage(STORAGE_COMMON_BEST_SCORE, String(score));
+  }, []);
+
+  const handleCommonBestStreak = useCallback((st: number) => {
+    setCommonBestStreak(st);
+    writeStorage(STORAGE_COMMON_BEST_STREAK, String(st));
+  }, []);
+
   const headerScore =
     activePage === "player-quiz"
       ? playerLiveScore
       : activePage === "career-chain"
         ? careerLiveScore
-        : clubSession.totalScore;
+        : activePage === "common-player"
+          ? commonLiveScore
+          : clubSession.totalScore;
 
   return (
     <TooltipProvider delayDuration={180}>
@@ -345,6 +371,7 @@ export function App() {
                   { key: "logo-quiz", label: "Arma Bilmece", icon: null },
                   { key: "player-quiz", label: "Futbolcu Bilmece", icon: null },
                   { key: "career-chain", label: "Kariyer Zinciri", icon: null },
+                  { key: "common-player", label: "Ortak Oyuncu", icon: null },
                 ] as const
               ).map(({ key, label, icon: Icon }) => {
                 const active = activePage === key;
@@ -373,7 +400,7 @@ export function App() {
 
             {/* Right Controls */}
             <div className="order-2 flex items-center gap-1.5 sm:order-3">
-              {activePage !== "home" && (
+              {activePage !== "home" && activePage !== "common-player" && (
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Button
@@ -411,6 +438,23 @@ export function App() {
                       : "Sınırsız mod (tıkla: 10 Tur)"}
                   </TooltipContent>
                 </Tooltip>
+              )}
+
+              {activePage === "common-player" && (
+                <div
+                  aria-label={`Aktif seri ${commonLiveStreak}`}
+                  className="hidden sm:flex h-9 items-center gap-1.5 rounded-full bg-surface-well px-3.5 text-xs font-semibold text-foreground"
+                >
+                  <Flame
+                    className={cn(
+                      "h-3.5 w-3.5",
+                      commonLiveStreak > 0 ? "text-status-exact" : "text-muted-foreground",
+                    )}
+                    aria-hidden="true"
+                  />
+                  <span className="font-mono-num">{commonLiveStreak}</span>
+                  <span className="text-muted-foreground font-medium">seri</span>
+                </div>
               )}
 
               <Tooltip>
@@ -537,6 +581,7 @@ export function App() {
               clubBestScore={clubBestScore}
               playerBestScore={playerBestScore}
               careerBestScore={careerBestScore}
+              commonBestStreak={commonBestStreak}
               onSelectGame={(game) => {
                 setActivePage(game);
                 window.scrollTo({ top: 0 });
@@ -752,6 +797,19 @@ export function App() {
               onBestScoreUpdate={handleCareerBestScore}
               onBestStreakUpdate={handleCareerBestStreak}
               onScoreChange={setCareerLiveScore}
+              onAnnounce={setAnnouncement}
+            />
+          )}
+
+          {activePage === "common-player" && (
+            <CommonPlayerView
+              soundEnabled={soundEnabled}
+              bestStreak={commonBestStreak}
+              bestScore={commonBestScore}
+              onBestStreakUpdate={handleCommonBestStreak}
+              onBestScoreUpdate={handleCommonBestScore}
+              onScoreChange={setCommonLiveScore}
+              onStreakChange={setCommonLiveStreak}
               onAnnounce={setAnnouncement}
             />
           )}

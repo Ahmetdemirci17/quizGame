@@ -11,6 +11,7 @@ interface SearchComboboxProps<T> {
   listboxLabel: string;
   placeholder: string;
   emptyLabel: string;
+  submitLabel?: string;
   getId: (item: T) => string;
   search: (items: readonly T[], query: string, excluded: ReadonlySet<string>, limit?: number) => T[];
   onSubmitItem: (item: T) => void;
@@ -31,6 +32,7 @@ export function SearchCombobox<T>({
   listboxLabel,
   placeholder,
   emptyLabel,
+  submitLabel = "Tahmin Et",
   getId,
   search,
   onSubmitItem,
@@ -112,7 +114,7 @@ export function SearchCombobox<T>({
   }
 
   function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
-    if (disabled) return;
+    if (disabled || e.nativeEvent.isComposing) return;
     if (e.key === "ArrowDown") {
       e.preventDefault();
       setOpen(true);
@@ -142,7 +144,7 @@ export function SearchCombobox<T>({
       : undefined;
 
   return (
-    <div ref={containerRef} className="relative">
+    <search ref={containerRef} className="relative block">
       <label htmlFor={inputId} className="sr-only">
         {label}
       </label>
@@ -156,10 +158,14 @@ export function SearchCombobox<T>({
           <input
             ref={inputRef}
             id={inputId}
+            name="search-guess"
             type="text"
             role="combobox"
             autoComplete="off"
+            autoCorrect="off"
+            autoCapitalize="none"
             spellCheck={false}
+            enterKeyHint="search"
             disabled={disabled}
             value={query}
             aria-expanded={open && !disabled}
@@ -176,7 +182,7 @@ export function SearchCombobox<T>({
               setOpen(true);
             }}
             onKeyDown={handleKeyDown}
-            className="h-12 w-full rounded-full bg-surface-well pl-11 pr-11 text-sm text-foreground placeholder:text-muted-foreground/80 transition-all focus:bg-card focus:ring-2 focus:ring-primary/35 disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-12 w-full rounded-full bg-surface-well pl-11 pr-11 text-base sm:text-sm text-foreground placeholder:text-muted-foreground/80 transition-all focus:bg-card focus:ring-2 focus:ring-primary/35 disabled:cursor-not-allowed disabled:opacity-50"
           />
           {!disabled && !query && (
             <kbd
@@ -194,7 +200,7 @@ export function SearchCombobox<T>({
           disabled={disabled || (suggestions.length === 0 && !selected)}
           className="h-12 px-6 shrink-0"
         >
-          <span>Tahmin Et</span>
+          <span>{submitLabel}</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Button>
       </form>
@@ -263,6 +269,6 @@ export function SearchCombobox<T>({
           )}
         </div>
       )}
-    </div>
+    </search>
   );
 }

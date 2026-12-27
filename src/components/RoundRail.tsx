@@ -1,20 +1,9 @@
 import { Check, Flame, SkipForward, X } from "lucide-react";
-import type { CountryCode } from "@/data/clubs";
 import { TOTAL_ROUNDS } from "@/lib/geo";
+import type { CompletedRoundSummary } from "@/lib/quizSession";
 import { cn } from "@/lib/utils";
 
-export interface CompletedRound {
-  roundIndex: number;
-  itemId: string;
-  title: string;
-  subtitle: string;
-  imagePath: string;
-  isPortrait?: boolean;
-  countryCode: CountryCode;
-  outcome: "won" | "lost" | "skipped";
-  attemptsUsed: number;
-  points: number;
-}
+export type CompletedRound = CompletedRoundSummary;
 
 interface RoundRailProps {
   mode: "classic" | "endless";

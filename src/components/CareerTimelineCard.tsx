@@ -1,15 +1,16 @@
 import { ArrowDown, SkipForward } from "lucide-react";
-import type { Player } from "@/data/players";
+import type { CareerPlayer } from "@/data/careers";
 import { getCareerStops, resolveCareerClubLogo } from "@/lib/careerGame";
 import { getPotentialPoints, MAX_ATTEMPTS } from "@/lib/geo";
 import type { RoundStatus } from "@/lib/quizSession";
+import { PlayerAvatar } from "@/components/PlayerAvatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 interface CareerTimelineCardProps {
-  player: Player;
+  player: CareerPlayer;
   attemptsUsed: number;
   roundStatus: RoundStatus;
   roundNumber: number;
@@ -95,22 +96,28 @@ export function CareerTimelineCard({
         </div>
       </div>
 
-      {/* Revealed Portrait Strip */}
+      {/* Revealed Portrait / Monogram Strip */}
       {isRevealed && (
-        <div className="mt-4 flex items-center gap-3 rounded-2xl bg-surface-well p-3 animate-row-enter">
-          <img
-            src={player.photoPath}
-            alt={player.name}
-            width={48}
-            height={48}
-            className="h-12 w-12 shrink-0 rounded-full object-cover object-top ring-2 ring-card shadow-xs"
-          />
-          <div className="min-w-0">
-            <p className="text-[11px] font-medium text-muted-foreground">Gizli Futbolcu</p>
-            <p className="truncate font-display text-base font-bold text-foreground">
-              {player.name}
-            </p>
+        <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-surface-well p-3 animate-row-enter">
+          <div className="flex items-center gap-3 min-w-0">
+            <PlayerAvatar
+              name={player.name}
+              photoPath={player.photoPath}
+              size="lg"
+              className="ring-2 ring-card shadow-xs"
+            />
+            <div className="min-w-0">
+              <p className="text-[11px] font-medium text-muted-foreground">Gizli Futbolcu</p>
+              <p className="truncate font-display text-base font-bold text-foreground">
+                {player.name}
+              </p>
+            </div>
           </div>
+          {player.isRetired && (
+            <Badge variant="secondary" className="shrink-0 text-[10px]">
+              Efsane · Emekli
+            </Badge>
+          )}
         </div>
       )}
 
@@ -132,7 +139,7 @@ export function CareerTimelineCard({
                 <div
                   className={cn(
                     "flex items-center justify-between gap-3 rounded-2xl px-3.5 py-2 transition-colors",
-                    isLast
+                    isLast && !player.isRetired
                       ? "bg-primary/8 ring-1 ring-primary/25"
                       : "bg-surface-well/90",
                   )}

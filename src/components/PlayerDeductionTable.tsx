@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUp, Check } from "lucide-react";
 import type { PlayerGuessEvaluation } from "@/lib/playerGame";
 import { MAX_ATTEMPTS, type MatchStatus, type NumericDirection } from "@/lib/geo";
 import { CountryFlag } from "@/components/CountryFlag";
+import { PlayerAvatar } from "@/components/PlayerAvatar";
 import { Card } from "@/components/ui/card";
 import {
   Table,
@@ -107,12 +108,10 @@ export function PlayerDeductionTable({
                 >
                   <TableCell className="py-3 pr-1.5">
                     <div className="flex items-center gap-2">
-                      <img
-                        src={ev.guess.photoPath}
-                        alt=""
-                        width={34}
-                        height={34}
-                        className="h-8.5 w-8.5 shrink-0 rounded-full object-cover object-top bg-surface-well"
+                      <PlayerAvatar
+                        name={ev.guess.name}
+                        photoPath={ev.guess.photoPath}
+                        size="md"
                       />
                       <p className="truncate text-sm font-semibold text-foreground leading-tight">
                         {ev.guess.name}
@@ -214,8 +213,12 @@ export function PlayerDeductionTable({
                       </TooltipTrigger>
                       <TooltipContent>
                         {ev.leagueStatus === "exact"
-                          ? `Aynı lig (${ev.guess.league})`
-                          : `Farklı lig (${ev.guess.league})`}
+                          ? ev.guess.isRetired
+                            ? "İkisi de emekli efsane"
+                            : `Aynı lig (${ev.guess.league})`
+                          : ev.guess.isRetired
+                            ? "Tahmin edilen futbolcu emekli"
+                            : `Farklı lig (${ev.guess.league})`}
                       </TooltipContent>
                     </Tooltip>
                   </TableCell>
@@ -234,8 +237,12 @@ export function PlayerDeductionTable({
                       </TooltipTrigger>
                       <TooltipContent>
                         {ev.clubStatus === "exact"
-                          ? "Aynı kulüp"
-                          : `Farklı kulüp (${ev.guess.club})`}
+                          ? ev.guess.isRetired
+                            ? "İkisi de emekli efsane"
+                            : "Aynı kulüp"
+                          : ev.guess.isRetired
+                            ? "Emekli futbolcu"
+                            : `Farklı kulüp (${ev.guess.club})`}
                       </TooltipContent>
                     </Tooltip>
                   </TableCell>
@@ -280,12 +287,11 @@ export function PlayerDeductionTable({
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <img
-                      src={ev.guess.photoPath}
-                      alt=""
-                      width={32}
-                      height={32}
-                      className="h-8 w-8 shrink-0 rounded-full object-cover object-top"
+                    <PlayerAvatar
+                      name={ev.guess.name}
+                      photoPath={ev.guess.photoPath}
+                      size="md"
+                      className="h-8 w-8"
                     />
                     <span className="truncate text-sm font-semibold text-foreground">
                       {ev.guess.name}

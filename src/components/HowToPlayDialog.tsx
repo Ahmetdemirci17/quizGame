@@ -80,7 +80,10 @@ export function HowToPlayDialog({ open, onOpenChange }: HowToPlayDialogProps) {
                 <strong className="text-foreground">Futbolcu Bilmece:</strong> Ülke, mevki, yaş, boy (cm) ve mevcut kulüp/lig ipuçları verilir.
               </li>
               <li>
-                <strong className="text-foreground">Kariyer Zinciri:</strong> Forma giydiği kulüplerin kronolojisi listelenir; kulüp geçmişine ve sağdaki tahmin tablosuna göre futbolcuyu bulursun.
+                <strong className="text-foreground">Kariyer Zinciri:</strong> En büyük 100 kulüpten aktif yıldız ve efsanelerin kronolojik kulüp geçmişi listelenir; Tümü, Aktif, Efsaneler veya Süper Lig filtreleriyle oynayabilirsin.
+              </li>
+              <li>
+                <strong className="text-foreground">Ortak Oyuncu (Hardcore · Tek Hak):</strong> Bir kulüp seçersin, Bot bu kulüple en az 1 ortak A Takım oyuncusu olan rastgele bir rakip kulüp verir. Tek hakta iki takımda da oynamış bir futbolcuyu bilerek seri rekoru ve nadirlik bonusu kazanırsın.
               </li>
               <li className="flex items-center gap-1.5 flex-wrap">
                 <strong className="text-foreground">Oklar:</strong>

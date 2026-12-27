@@ -299,5 +299,436 @@ export function CountryFlag({ code, label, className }: CountryFlagProps) {
           <rect x="22.4" y="14.4" width="2.6" height="2.6" fill="#FF0000" />
         </svg>
       );
+    case "WLS":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="10" fill="#FFFFFF" />
+          <rect y="10" width="30" height="10" fill="#00AB39" />
+          <circle cx="15" cy="10" r="4.2" fill="#D30731" />
+        </svg>
+      );
+    case "IE":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="10" height="20" fill="#169B62" />
+          <rect x="10" width="10" height="20" fill="#FFFFFF" />
+          <rect x="20" width="10" height="20" fill="#FF883E" />
+        </svg>
+      );
+    case "NIR":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="20" fill="#FFFFFF" />
+          <rect x="12.5" width="5" height="20" fill="#CF142B" />
+          <rect y="7.5" width="30" height="5" fill="#CF142B" />
+          <circle cx="15" cy="10" r="2.6" fill="#FFFFFF" />
+          <circle cx="15" cy="10" r="1.4" fill="#CF142B" />
+        </svg>
+      );
+    case "CO":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="10" fill="#FCD116" />
+          <rect y="10" width="30" height="5" fill="#003893" />
+          <rect y="15" width="30" height="5" fill="#CE1126" />
+        </svg>
+      );
+    case "CL":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="10" fill="#FFFFFF" />
+          <rect y="10" width="30" height="10" fill="#D52B1E" />
+          <rect width="10" height="10" fill="#0039A6" />
+          <circle cx="5" cy="5" r="2" fill="#FFFFFF" />
+        </svg>
+      );
+    case "EC":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="10" fill="#FFD100" />
+          <rect y="10" width="30" height="5" fill="#0033A0" />
+          <rect y="15" width="30" height="5" fill="#EF3340" />
+          <circle cx="15" cy="10" r="2.2" fill="#8B5A2B" />
+        </svg>
+      );
+    case "PY":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="6.67" fill="#D52B1E" />
+          <rect y="6.67" width="30" height="6.67" fill="#FFFFFF" />
+          <rect y="13.34" width="30" height="6.66" fill="#0038A8" />
+          <circle cx="15" cy="10" r="1.9" fill="#FCD116" />
+        </svg>
+      );
+    case "PE":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="10" height="20" fill="#D91023" />
+          <rect x="10" width="10" height="20" fill="#FFFFFF" />
+          <rect x="20" width="10" height="20" fill="#D91023" />
+        </svg>
+      );
+    case "VE":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="6.67" fill="#CF142B" />
+          <rect y="0" width="30" height="6.67" fill="#FFCC00" />
+          <rect y="6.67" width="30" height="6.67" fill="#00247D" />
+          <rect y="13.34" width="30" height="6.66" fill="#CF142B" />
+          <path d="M10,11.5 Q15,8 20,11.5" stroke="#FFFFFF" strokeWidth="1.2" strokeDasharray="1.5 1.5" fill="none" />
+        </svg>
+      );
+    case "CR":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="20" fill="#002B7F" />
+          <rect y="3.3" width="30" height="13.4" fill="#FFFFFF" />
+          <rect y="6.6" width="30" height="6.8" fill="#CE1126" />
+        </svg>
+      );
+    case "JM":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="20" fill="#009B3A" />
+          <polygon points="0,0 13,10 0,20" fill="#111111" />
+          <polygon points="30,0 17,10 30,20" fill="#111111" />
+          <path d="M0,0 L30,20 M30,0 L0,20" stroke="#FED100" strokeWidth="3.2" />
+        </svg>
+      );
+    case "CI":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="10" height="20" fill="#F77F00" />
+          <rect x="10" width="10" height="20" fill="#FFFFFF" />
+          <rect x="20" width="10" height="20" fill="#009E60" />
+        </svg>
+      );
+    case "CM":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="10" height="20" fill="#007A5E" />
+          <rect x="10" width="10" height="20" fill="#CE1126" />
+          <rect x="20" width="10" height="20" fill="#FCD116" />
+          <circle cx="15" cy="10" r="2.2" fill="#FCD116" />
+        </svg>
+      );
+    case "SN":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="10" height="20" fill="#00853F" />
+          <rect x="10" width="10" height="20" fill="#FDEF42" />
+          <rect x="20" width="10" height="20" fill="#E31B23" />
+          <circle cx="15" cy="10" r="2.2" fill="#00853F" />
+        </svg>
+      );
+    case "GH":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="6.67" fill="#CE1126" />
+          <rect y="6.67" width="30" height="6.67" fill="#FCD116" />
+          <rect y="13.34" width="30" height="6.66" fill="#006B3F" />
+          <circle cx="15" cy="10" r="2.1" fill="#111111" />
+        </svg>
+      );
+    case "DZ":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="15" height="20" fill="#006233" />
+          <rect x="15" width="15" height="20" fill="#FFFFFF" />
+          <circle cx="15" cy="10" r="4.2" fill="#D21034" />
+          <circle cx="16.3" cy="10" r="3.2" fill="#FFFFFF" />
+          <circle cx="17.2" cy="10" r="1.2" fill="#D21034" />
+        </svg>
+      );
+    case "GA":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="6.67" fill="#009E60" />
+          <rect y="6.67" width="30" height="6.67" fill="#FCD116" />
+          <rect y="13.34" width="30" height="6.66" fill="#3A75C4" />
+        </svg>
+      );
+    case "GN":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="10" height="20" fill="#CE1126" />
+          <rect x="10" width="10" height="20" fill="#FCD116" />
+          <rect x="20" width="10" height="20" fill="#009460" />
+        </svg>
+      );
+    case "ML":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="10" height="20" fill="#14B53A" />
+          <rect x="10" width="10" height="20" fill="#FCD116" />
+          <rect x="20" width="10" height="20" fill="#CE1126" />
+        </svg>
+      );
+    case "TG":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="20" fill="#006A4E" />
+          <rect y="4" width="30" height="4" fill="#FFCE00" />
+          <rect y="12" width="30" height="4" fill="#FFCE00" />
+          <rect width="12" height="12" fill="#D21034" />
+          <circle cx="6" cy="6" r="2.3" fill="#FFFFFF" />
+        </svg>
+      );
+    case "CD":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="20" fill="#007FFF" />
+          <path d="M0,18 L28,0" stroke="#F7D618" strokeWidth="6" />
+          <path d="M0,18 L28,0" stroke="#CE1021" strokeWidth="3.6" />
+          <circle cx="5.5" cy="5" r="2.1" fill="#F7D618" />
+        </svg>
+      );
+    case "TN":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="20" fill="#E70013" />
+          <circle cx="15" cy="10" r="5" fill="#FFFFFF" />
+          <circle cx="15.3" cy="10" r="3.4" fill="#E70013" />
+          <circle cx="16.3" cy="10" r="2.7" fill="#FFFFFF" />
+          <circle cx="17.2" cy="10" r="1.1" fill="#E70013" />
+        </svg>
+      );
+    case "LR":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="20" fill="#FFFFFF" />
+          {[0, 3.6, 7.2, 10.8, 14.4, 18].map((y) => (
+            <rect key={y} y={y} width="30" height="1.9" fill="#BF0A30" />
+          ))}
+          <rect width="11" height="10.8" fill="#002868" />
+          <circle cx="5.5" cy="5.4" r="2.2" fill="#FFFFFF" />
+        </svg>
+      );
+    case "DK":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="20" fill="#C60C30" />
+          <rect x="8.5" width="3.5" height="20" fill="#FFFFFF" />
+          <rect y="8.25" width="30" height="3.5" fill="#FFFFFF" />
+        </svg>
+      );
+    case "CH":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="20" fill="#D52B1E" />
+          <rect x="13" y="4.5" width="4" height="11" fill="#FFFFFF" />
+          <rect x="9.5" y="8" width="11" height="4" fill="#FFFFFF" />
+        </svg>
+      );
+    case "AT":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="6.67" fill="#ED2939" />
+          <rect y="6.67" width="30" height="6.67" fill="#FFFFFF" />
+          <rect y="13.34" width="30" height="6.66" fill="#ED2939" />
+        </svg>
+      );
+    case "CZ":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="10" fill="#FFFFFF" />
+          <rect y="10" width="30" height="10" fill="#D7141A" />
+          <polygon points="0,0 14,10 0,20" fill="#11457E" />
+        </svg>
+      );
+    case "SK":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="6.67" fill="#FFFFFF" />
+          <rect y="6.67" width="30" height="6.67" fill="#0B4EA2" />
+          <rect y="13.34" width="30" height="6.66" fill="#EE1C25" />
+          <rect x="7" y="5.5" width="5" height="7" rx="1.2" fill="#EE1C25" stroke="#FFFFFF" strokeWidth="0.9" />
+        </svg>
+      );
+    case "SI":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="6.67" fill="#FFFFFF" />
+          <rect y="6.67" width="30" height="6.67" fill="#005DA4" />
+          <rect y="13.34" width="30" height="6.66" fill="#ED1C24" />
+          <rect x="5.5" y="4.5" width="4.2" height="5" rx="1" fill="#005DA4" stroke="#FFFFFF" strokeWidth="0.8" />
+        </svg>
+      );
+    case "RO":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="10" height="20" fill="#002B7F" />
+          <rect x="10" width="10" height="20" fill="#FCD116" />
+          <rect x="20" width="10" height="20" fill="#CE1126" />
+        </svg>
+      );
+    case "BG":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="6.67" fill="#FFFFFF" />
+          <rect y="6.67" width="30" height="6.67" fill="#00966E" />
+          <rect y="13.34" width="30" height="6.66" fill="#D62612" />
+        </svg>
+      );
+    case "HU":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="6.67" fill="#CD2A3E" />
+          <rect y="6.67" width="30" height="6.67" fill="#FFFFFF" />
+          <rect y="13.34" width="30" height="6.66" fill="#436F4D" />
+        </svg>
+      );
+    case "FI":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="20" fill="#FFFFFF" />
+          <rect x="8.5" width="4.5" height="20" fill="#003580" />
+          <rect y="7.75" width="30" height="4.5" fill="#003580" />
+        </svg>
+      );
+    case "IS":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="20" fill="#02529C" />
+          <rect x="8" width="5" height="20" fill="#FFFFFF" />
+          <rect y="7.5" width="30" height="5" fill="#FFFFFF" />
+          <rect x="9.3" width="2.4" height="20" fill="#DC1E35" />
+          <rect y="8.8" width="30" height="2.4" fill="#DC1E35" />
+        </svg>
+      );
+    case "ME":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="20" fill="#D4AF37" />
+          <rect x="1.5" y="1.5" width="27" height="17" fill="#C40308" />
+          <circle cx="15" cy="10" r="3.4" fill="#D4AF37" />
+        </svg>
+      );
+    case "MK":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="20" fill="#D20000" />
+          <path d="M0,0 L30,20 M30,0 L0,20 M15,0 L15,20 M0,10 L30,10" stroke="#FFE600" strokeWidth="2.4" />
+          <circle cx="15" cy="10" r="4" fill="#FFE600" stroke="#D20000" strokeWidth="1" />
+        </svg>
+      );
+    case "AL":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="20" fill="#E41E20" />
+          <polygon points="15,4.5 19,10 15,15.5 11,10" fill="#111111" />
+        </svg>
+      );
+    case "XK":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="20" fill="#244AA5" />
+          <polygon points="15,6.5 19.5,11 15,15.5 10.5,11" fill="#D0A650" />
+          <path d="M10.5,5 Q15,3 19.5,5" stroke="#FFFFFF" strokeWidth="1.2" strokeDasharray="1.4 1.4" fill="none" />
+        </svg>
+      );
+    case "RU":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="6.67" fill="#FFFFFF" />
+          <rect y="6.67" width="30" height="6.67" fill="#0039A6" />
+          <rect y="13.34" width="30" height="6.66" fill="#D52B1E" />
+        </svg>
+      );
+    case "JP":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="20" fill="#FFFFFF" />
+          <circle cx="15" cy="10" r="5" fill="#BC002D" />
+        </svg>
+      );
+    case "AU":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="20" fill="#00008B" />
+          <rect width="13" height="9.5" fill="#012169" />
+          <rect x="5.5" width="2" height="9.5" fill="#FFFFFF" />
+          <rect y="3.75" width="13" height="2" fill="#FFFFFF" />
+          <rect x="6" width="1" height="9.5" fill="#C8102E" />
+          <rect y="4.25" width="13" height="1" fill="#C8102E" />
+          <circle cx="22.5" cy="6" r="1.2" fill="#FFFFFF" />
+          <circle cx="25" cy="10" r="1.2" fill="#FFFFFF" />
+          <circle cx="20.5" cy="11.5" r="1.2" fill="#FFFFFF" />
+          <circle cx="22.5" cy="15.5" r="1.2" fill="#FFFFFF" />
+          <circle cx="7" cy="14.5" r="1.7" fill="#FFFFFF" />
+        </svg>
+      );
+    case "NZ":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="20" fill="#00247D" />
+          <rect width="13" height="9.5" fill="#012169" />
+          <rect x="5.5" width="2" height="9.5" fill="#FFFFFF" />
+          <rect y="3.75" width="13" height="2" fill="#FFFFFF" />
+          <rect x="6" width="1" height="9.5" fill="#CC142B" />
+          <rect y="4.25" width="13" height="1" fill="#CC142B" />
+          <circle cx="22" cy="5.5" r="1.2" fill="#CC142B" stroke="#FFFFFF" strokeWidth="0.5" />
+          <circle cx="25" cy="9.5" r="1.2" fill="#CC142B" stroke="#FFFFFF" strokeWidth="0.5" />
+          <circle cx="19.5" cy="10.5" r="1.2" fill="#CC142B" stroke="#FFFFFF" strokeWidth="0.5" />
+          <circle cx="22" cy="15" r="1.4" fill="#CC142B" stroke="#FFFFFF" strokeWidth="0.5" />
+        </svg>
+      );
+    case "LY":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="5" fill="#E70013" />
+          <rect y="5" width="30" height="10" fill="#111111" />
+          <rect y="15" width="30" height="5" fill="#239E46" />
+          <circle cx="14.5" cy="10" r="2.6" fill="#FFFFFF" />
+          <circle cx="15.4" cy="10" r="2.1" fill="#111111" />
+          <circle cx="17.2" cy="10" r="0.9" fill="#FFFFFF" />
+        </svg>
+      );
+    case "IR":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="6.67" fill="#239F40" />
+          <rect y="6.67" width="30" height="6.67" fill="#FFFFFF" />
+          <rect y="13.34" width="30" height="6.66" fill="#DA0000" />
+          <circle cx="15" cy="10" r="1.9" fill="#DA0000" />
+        </svg>
+      );
+    case "UZ":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="6.3" fill="#0099B5" />
+          <rect y="6.3" width="30" height="0.7" fill="#CE1126" />
+          <rect y="7" width="30" height="6" fill="#FFFFFF" />
+          <rect y="13" width="30" height="0.7" fill="#CE1126" />
+          <rect y="13.7" width="30" height="6.3" fill="#1EB53A" />
+          <circle cx="5.5" cy="3.2" r="1.6" fill="#FFFFFF" />
+          <circle cx="6.2" cy="3.2" r="1.3" fill="#0099B5" />
+        </svg>
+      );
+    case "AM":
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="6.67" fill="#D90012" />
+          <rect y="6.67" width="30" height="6.67" fill="#0033A0" />
+          <rect y="13.34" width="30" height="6.66" fill="#F2A800" />
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 30 20" className={common} {...ariaProps}>
+          <rect width="30" height="20" fill="#6E6E73" />
+          <text
+            x="15"
+            y="13.5"
+            textAnchor="middle"
+            fontSize="8.5"
+            fontWeight="700"
+            fill="#FFFFFF"
+            fontFamily="system-ui, sans-serif"
+          >
+            {String(code).slice(0, 3)}
+          </text>
+        </svg>
+      );
   }
 }

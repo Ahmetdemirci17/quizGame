@@ -3,8 +3,13 @@ import { normalizeTurkish, type MatchStatus, type NumericDirection } from "./geo
 
 export const REFERENCE_YEAR = 2026;
 
-export interface PlayerGuessEvaluation {
-  guess: Player;
+export type PlayerLike = Omit<Player, "photoPath"> & {
+  photoPath?: string;
+  isRetired?: boolean;
+};
+
+export interface PlayerGuessEvaluation<T extends PlayerLike = PlayerLike> {
+  guess: T;
   isCorrect: boolean;
   countryStatus: MatchStatus;
   positionStatus: MatchStatus;
@@ -21,10 +26,10 @@ export function getPlayerAge(birthYear: number): number {
   return REFERENCE_YEAR - birthYear;
 }
 
-export function evaluatePlayerGuess(
-  guess: Player,
-  target: Player,
-): PlayerGuessEvaluation {
+export function evaluatePlayerGuess<T extends PlayerLike>(
+  guess: T,
+  target: T,
+): PlayerGuessEvaluation<T> {
   const isCorrect = guess.id === target.id;
 
   const countryStatus: MatchStatus =
@@ -76,19 +81,19 @@ export function evaluatePlayerGuess(
 /**
  * Searches footballers strictly by player name and known name aliases (never by country, club, or league).
  */
-export function searchPlayers(
-  players: readonly Player[],
+export function searchPlayers<T extends PlayerLike>(
+  players: readonly T[],
   query: string,
   excludedIds: ReadonlySet<string>,
   limit = 8,
-): Player[] {
+): T[] {
   const q = normalizeTurkish(query);
   const available = players.filter((pl) => !excludedIds.has(pl.id));
   if (!q) {
     return available.slice(0, limit);
   }
 
-  const scored: Array<{ player: Player; rank: number }> = [];
+  const scored: Array<{ player: T; rank: number }> = [];
   for (const player of available) {
     const nameNorm = normalizeTurkish(player.name);
     const aliasNorms = player.aliases.map(normalizeTurkish);

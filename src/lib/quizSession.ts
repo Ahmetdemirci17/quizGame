@@ -9,7 +9,7 @@ export interface CompletedRoundSummary {
   itemId: string;
   title: string;
   subtitle: string;
-  imagePath: string;
+  imagePath?: string;
   isPortrait?: boolean;
   countryCode: CountryCode;
   outcome: "won" | "lost" | "skipped";

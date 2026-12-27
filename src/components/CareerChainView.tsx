@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useMemo, useState } from "react";
 import {
   ArrowRight,
   CheckCircle2,
@@ -9,9 +9,13 @@ import {
   UserRound,
   XCircle,
 } from "lucide-react";
-import type { Player } from "@/data/players";
+import type { CareerPlayer } from "@/data/careers";
 import { useQuizSession } from "@/hooks/useQuizSession";
-import { CAREER_PLAYERS } from "@/lib/careerGame";
+import {
+  CAREER_PLAYERS,
+  filterCareerPlayers,
+  type CareerPoolFilter,
+} from "@/lib/careerGame";
 import { formatNumberTR, shuffleClubs, TOTAL_ROUNDS } from "@/lib/geo";
 import {
   evaluatePlayerGuess,
@@ -41,6 +45,17 @@ interface CareerChainViewProps {
   onAnnounce: (msg: string) => void;
 }
 
+const CAREER_POOL_FILTERS: ReadonlyArray<{
+  key: CareerPoolFilter;
+  label: string;
+  summaryLabel: string;
+}> = [
+  { key: "all", label: "Tümü (Top 100)", summaryLabel: "Top 100 Kulüp · Tümü" },
+  { key: "active", label: "Aktif Yıldızlar", summaryLabel: "Top 100 Kulüp · Aktif" },
+  { key: "legends", label: "Efsaneler", summaryLabel: "Top 100 Kulüp · Efsaneler" },
+  { key: "super_lig", label: "Süper Lig Bağlantılı", summaryLabel: "Süper Lig Bağlantılı" },
+];
+
 export function CareerChainView({
   mode,
   soundEnabled,
@@ -51,6 +66,20 @@ export function CareerChainView({
   onScoreChange,
   onAnnounce,
 }: CareerChainViewProps) {
+  const [poolFilter, setPoolFilter] = useState<CareerPoolFilter>("all");
+
+  const activePool = useMemo(() => filterCareerPlayers(poolFilter), [poolFilter]);
+
+  const filterCounts = useMemo(
+    () => ({
+      all: CAREER_PLAYERS.length,
+      active: filterCareerPlayers("active").length,
+      legends: filterCareerPlayers("legends").length,
+      super_lig: filterCareerPlayers("super_lig").length,
+    }),
+    [],
+  );
+
   const {
     session,
     metrics,
@@ -61,7 +90,7 @@ export function CareerChainView({
     submitGuess,
     skipRound,
     nextRound,
-  } = useQuizSession<Player, PlayerGuessEvaluation>({
+  } = useQuizSession<CareerPlayer, PlayerGuessEvaluation<CareerPlayer>>({
     initialDeck: shuffleClubs(CAREER_PLAYERS),
     initialMode: mode,
     soundEnabled,
@@ -75,7 +104,9 @@ export function CareerChainView({
       roundIndex,
       itemId: target.id,
       title: target.name,
-      subtitle: `${target.club} · ${target.position}`,
+      subtitle: target.isRetired
+        ? `Emekli · ${target.position}`
+        : `${target.club} · ${target.position}`,
       imagePath: target.photoPath,
       isPortrait: true,
       countryCode: target.countryCode,
@@ -89,18 +120,33 @@ export function CareerChainView({
     onAnnounce,
   });
 
-  const targetPlayer = metrics.target ?? CAREER_PLAYERS[0];
+  const targetPlayer = metrics.target ?? activePool[0] ?? CAREER_PLAYERS[0];
+
+  const handleSelectFilter = useCallback(
+    (nextFilter: CareerPoolFilter) => {
+      setPoolFilter(nextFilter);
+      const nextPool = filterCareerPlayers(nextFilter);
+      const label =
+        CAREER_POOL_FILTERS.find((item) => item.key === nextFilter)?.label ?? "Tümü";
+      startFresh(
+        shuffleClubs(nextPool),
+        mode,
+        `Kariyer Zinciri havuzu değişti: ${label} (${nextPool.length} futbolcu).`,
+      );
+    },
+    [mode, startFresh],
+  );
 
   const handleRestart = useCallback(() => {
-    startFresh(shuffleClubs(CAREER_PLAYERS), mode, "Yeni Kariyer Zinciri oyunu başladı.");
-  }, [mode, startFresh]);
+    startFresh(shuffleClubs(activePool), mode, "Yeni Kariyer Zinciri oyunu başladı.");
+  }, [activePool, mode, startFresh]);
 
   const handleGuessPlayer = useCallback(
-    (player: Player) => {
+    (player: CareerPlayer) => {
       submitGuess(
         player,
         (guess, _ev, rem) =>
-          `${guess.name} (${guess.country}, ${guess.club}). Kalan hak ${rem}.`,
+          `${guess.name} (${guess.country}, ${guess.isRetired ? "Emekli" : guess.club}). Kalan hak ${rem}.`,
       );
     },
     [submitGuess],
@@ -110,9 +156,48 @@ export function CareerChainView({
     nextRound();
   }, [nextRound]);
 
+  const activeFilterMeta =
+    CAREER_POOL_FILTERS.find((f) => f.key === poolFilter) ?? CAREER_POOL_FILTERS[0];
+
   return (
     <>
       <div className="mx-auto flex w-full max-w-[1160px] flex-1 flex-col gap-5 px-4 py-6 sm:px-6 sm:py-7">
+        {/* Top 100 Pool Filter Bar */}
+        <div
+          role="group"
+          aria-label="Kariyer havuzu filtresi"
+          className="flex items-center gap-1.5 overflow-x-auto pb-0.5"
+        >
+          {CAREER_POOL_FILTERS.map((item) => {
+            const active = poolFilter === item.key;
+            const count = filterCounts[item.key];
+            return (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => handleSelectFilter(item.key)}
+                aria-pressed={active}
+                className={cn(
+                  "inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 cursor-pointer whitespace-nowrap",
+                  active
+                    ? "bg-foreground text-background shadow-xs"
+                    : "bg-card text-muted-foreground border border-border/70 hover:bg-surface-well hover:text-foreground",
+                )}
+              >
+                <span>{item.label}</span>
+                <span
+                  className={cn(
+                    "font-mono-num text-[11px]",
+                    active ? "opacity-75" : "opacity-65",
+                  )}
+                >
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
         <RoundRail
           mode={session.mode}
           currentRoundIndex={session.roundIndex}
@@ -121,7 +206,7 @@ export function CareerChainView({
         />
 
         <div className="grid flex-1 grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch">
-          {/* LEFT 5 COLUMNS: Chronological Transfer Timeline & Progressive Bio Clues */}
+          {/* LEFT 5 COLUMNS: Chronological Transfer Timeline */}
           <section
             aria-label="Kariyer transfer zinciri"
             className="lg:col-span-5 flex flex-col"
@@ -145,7 +230,7 @@ export function CareerChainView({
             {!metrics.isRevealed ? (
               <Card className="p-4 sm:p-5">
                 <PlayerCombobox
-                  players={CAREER_PLAYERS}
+                  players={activePool}
                   guessedIds={guessedIds}
                   disabled={false}
                   onSubmitPlayer={handleGuessPlayer}
@@ -191,7 +276,9 @@ export function CareerChainView({
                     <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
                       <span className="inline-flex items-center gap-1">
                         <UserRound className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                        {targetPlayer.club} ({targetPlayer.league})
+                        {targetPlayer.isRetired
+                          ? "Emekli · Efsane Futbolcu"
+                          : `${targetPlayer.club} (${targetPlayer.league})`}
                       </span>
                       <span className="font-mono-num">
                         Yaş{" "}
@@ -248,9 +335,9 @@ export function CareerChainView({
               <strong className="font-mono-num text-foreground">{bestStreak}</strong>
             </span>
             <span className="hidden sm:inline">
-              Havuz{" "}
+              Aktif havuz{" "}
               <strong className="font-mono-num text-foreground">
-                {CAREER_PLAYERS.length} futbolcu
+                {activePool.length} futbolcu
               </strong>
             </span>
           </div>
@@ -290,7 +377,7 @@ export function CareerChainView({
         totalScore={session.totalScore}
         bestScore={bestScore}
         maxStreak={session.sessionMaxStreak}
-        poolLabel="Dünya & Süper Lig Kariyerleri"
+        poolLabel={activeFilterMeta.summaryLabel}
         onRestart={handleRestart}
       />
     </>

@@ -186,14 +186,20 @@ describe("Arma core quiz engine, geo telemetry & world datasets", () => {
     assert.equal(zoomVariantCount, 211, `Expected 211 verified Zoom-Out logos, got ${zoomVariantCount}`);
   });
 
-  it("verifies CareerChain dataset integrity, clubId links, and progressive clues", () => {
-    assert.ok(CAREER_PLAYERS.length >= 45, `Expected >= 45 career players, got ${CAREER_PLAYERS.length}`);
-    const playerIds = new Set(PLAYERS.map((p) => p.id));
+  it("verifies CareerChain Top 100 dataset integrity, clubId links, filters, and progressive clues", () => {
+    assert.ok(CAREER_PLAYERS.length >= 350, `Expected >= 350 career players, got ${CAREER_PLAYERS.length}`);
+    const careerPlayerIds = new Set(CAREER_PLAYERS.map((p) => p.id));
     const clubIds = new Set(CLUBS.map((c) => c.id));
+    assert.equal(careerPlayerIds.size, CAREER_PLAYERS.length, "Duplicate career player IDs detected");
+
+    const activeCount = CAREER_PLAYERS.filter((p) => !p.isRetired).length;
+    const retiredCount = CAREER_PLAYERS.filter((p) => p.isRetired).length;
+    assert.ok(activeCount >= 150, `Expected >= 150 active career players, got ${activeCount}`);
+    assert.ok(retiredCount >= 120, `Expected >= 120 retired legends, got ${retiredCount}`);
 
     for (const [pid, stops] of Object.entries(CAREER_PATHS)) {
-      assert.ok(playerIds.has(pid), `Career player ${pid} missing from PLAYERS`);
-      assert.ok(stops.length >= 3, `Expected >= 3 stops for ${pid}, got ${stops.length}`);
+      assert.ok(careerPlayerIds.has(pid), `Career path ${pid} missing from CAREER_PLAYERS`);
+      assert.ok(stops.length >= 2, `Expected >= 2 stops for ${pid}, got ${stops.length}`);
       for (const stop of stops) {
         assert.ok(stop.clubName.trim().length > 0, `Empty clubName in ${pid}`);
         assert.ok(stop.years.trim().length > 0, `Empty years in ${pid}`);
@@ -204,7 +210,7 @@ describe("Arma core quiz engine, geo telemetry & world datasets", () => {
       }
     }
 
-    const arda = PLAYERS.find((p) => p.id === "arda-guler")!;
+    const arda = CAREER_PLAYERS.find((p) => p.id === "arda-guler")!;
     assert.equal(getMaskedPlayerInitials("Hakan Çalhanoğlu"), "H•••• Ç•••••••••");
 
     const lvl1 = getCareerClues(arda, 1, false);
